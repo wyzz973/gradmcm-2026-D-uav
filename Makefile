@@ -7,7 +7,7 @@ help:
 	@echo "make setup       创建/同步 Python 环境（uv）"
 	@echo "make data        数据预处理与清洗 → data/processed/（含数据质量报告）"
 	@echo "make q1          问题一：求解 + 交叉验证 + 参数分析 + 校验 + 导出"
-	@echo "make figures-q1  问题一全部图表 → figures/q1/"
+	@echo "make figures-q1  问题一图表（待讨论后启用）"
 	@echo "make test        运行全部测试"
 	@echo "make lint        代码检查（ruff）"
 	@echo "make all         data → q1 → figures-q1 → test"
@@ -22,7 +22,7 @@ q1:
 	$(PY) scripts/run_q1.py
 
 figures-q1:
-	$(PY) scripts/make_figures_q1.py
+	@echo "图表待讨论后制作（草稿见 notebooks/viz_draft/）"
 
 test:
 	uv run pytest

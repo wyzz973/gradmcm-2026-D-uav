@@ -50,4 +50,34 @@ def run_all(inst: Q1Instance, plans: dict[str, Plan], fronts: dict, cfg: dict, t
     tables["q1_occupancy.csv"] = O.occupancy_table(sols)
     tables["q1_energy_time_rate.csv"] = O.energy_to_time_rate(inst)
     tables["q1_occupancy_s008.csv"] = O.area_alternatives(fronts["S008"])
+
+    # 口径稳健性："累计作业时间"改按纯飞行时间计
+    tables["q1_robust_timedef.csv"] = time_definition_check(inst)
     return tables
+
+
+def time_definition_check(inst: Q1Instance) -> pd.DataFrame:
+    """把架次时间改为纯飞行时间（去程 + 回程，不含准备、装载、交接），重算字典序方案与全局 Pareto。"""
+    from dataclasses import replace
+
+    from ...physics.energy import arc_time
+    from . import pattern_ilp as P
+
+    scn = inst.scn
+    alt = replace(inst, patterns={})
+    for a, pats in inst.patterns.items():
+        out, back = inst.arcs[(scn.depot_id, a)], inst.arcs[(a, scn.depot_id)]
+        alt.patterns[a] = [replace(p, duration_s=arc_time(scn.drone_types[p.type_id], out).total_s
+                                   + arc_time(scn.drone_types[p.type_id], back).total_s) for p in pats]
+    rows = []
+    for label, src in (("往返时间（含准备、装载、交接）", inst), ("纯飞行时间", alt)):
+        for order in (("sorties", "energy", "time"), ("energy", "sorties", "time"), ("time", "sorties", "energy")):
+            pl = P.solve_lex(src, order)
+            rows.append({"time_definition": label, "kind": "lex:" + "→".join(order), "sorties": pl.sorties,
+                         "energy_kwh": pl.energy, "time_h": pl.time / 3600,
+                         "mix": ",".join(f"{g}{k}" for g, k in pl.type_mix().items())})
+        fronts = {a: P.area_pareto(src, a) for a in scn.area_ids}
+        for g in P.global_pareto(fronts):
+            rows.append({"time_definition": label, "kind": "pareto", "sorties": g["sorties"],
+                         "energy_kwh": g["energy_kwh"], "time_h": g["time_s"] / 3600, "mix": ""})
+    return pd.DataFrame(rows)

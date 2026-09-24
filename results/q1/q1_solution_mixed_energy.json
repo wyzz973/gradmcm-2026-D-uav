@@ -4429,7 +4429,7 @@
  "meta": {
   "conventions_version": "v1.1",
   "rho": 0.2,
-  "created": "2026-09-24T21:37:12",
+  "created": "2026-09-24T21:44:18",
   "solver": "scipy.optimize.milp (HiGHS)"
  }
 }
