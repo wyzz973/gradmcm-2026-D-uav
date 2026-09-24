@@ -1,0 +1,221 @@
+{
+ "milp_min_stations": 3,
+ "greedy_stations": 5,
+ "full_cover_areas": {
+  "W": [
+   "S002",
+   "S003",
+   "S005",
+   "S007",
+   "S008",
+   "S009",
+   "S015"
+  ],
+  "E": [
+   "S002",
+   "S009",
+   "S010",
+   "S012",
+   "S013",
+   "S014"
+  ],
+  "N": [
+   "S002",
+   "S004",
+   "S005",
+   "S008",
+   "S009",
+   "S013"
+  ]
+ },
+ "n_maximal_masks": 10,
+ "pair_leftover_areas": [
+  "S004"
+ ],
+ "selected": [
+  {
+   "station_id": "W",
+   "lon": 109.2063888888889,
+   "lat": 23.043333333333333,
+   "ground_m": 444.580322265625,
+   "agl_m": 300.0,
+   "hover_alt_m": 744.580322265625,
+   "row": 653,
+   "col": 625,
+   "backhaul_visible": true,
+   "backhaul_d_m": 4638.620661751468,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 645.0029062710724
+  },
+  {
+   "station_id": "E",
+   "lon": 109.2788888888889,
+   "lat": 23.030833333333334,
+   "ground_m": 418.81597900390625,
+   "agl_m": 300.0,
+   "hover_alt_m": 718.8159790039062,
+   "row": 698,
+   "col": 886,
+   "backhaul_visible": false,
+   "backhaul_d_m": 5539.465822825867,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 878.0155803449215
+  },
+  {
+   "station_id": "N",
+   "lon": 109.24222222222222,
+   "lat": 23.0625,
+   "ground_m": 312.0970458984375,
+   "agl_m": 300.0,
+   "hover_alt_m": 612.0970458984375,
+   "row": 584,
+   "col": 754,
+   "backhaul_visible": true,
+   "backhaul_d_m": 6109.348589697676,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 446.05570828215883
+  }
+ ],
+ "alternates": [
+  {
+   "station_id": "ALT1",
+   "lon": 109.20805555555556,
+   "lat": 23.046666666666667,
+   "ground_m": 403.4178466796875,
+   "agl_m": 300.0,
+   "hover_alt_m": 703.4178466796875,
+   "row": 641,
+   "col": 631,
+   "backhaul_visible": true,
+   "backhaul_d_m": 4860.57605730466,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 567.9911123878554
+  },
+  {
+   "station_id": "ALT2",
+   "lon": 109.20722222222223,
+   "lat": 23.043333333333333,
+   "ground_m": 438.0249938964844,
+   "agl_m": 300.0,
+   "hover_alt_m": 738.0249938964844,
+   "row": 653,
+   "col": 628,
+   "backhaul_visible": true,
+   "backhaul_d_m": 4592.160374865311,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 585.4248677186026
+  },
+  {
+   "station_id": "ALT3",
+   "lon": 109.20722222222223,
+   "lat": 23.044166666666666,
+   "ground_m": 441.03204345703125,
+   "agl_m": 300.0,
+   "hover_alt_m": 741.0320434570312,
+   "row": 650,
+   "col": 628,
+   "backhaul_visible": true,
+   "backhaul_d_m": 4670.310071418172,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 585.4248677186026
+  },
+  {
+   "station_id": "ALT4",
+   "lon": 109.2063888888889,
+   "lat": 23.045833333333334,
+   "ground_m": 413.01800537109375,
+   "agl_m": 300.0,
+   "hover_alt_m": 713.0180053710938,
+   "row": 644,
+   "col": 625,
+   "backhaul_visible": true,
+   "backhaul_d_m": 4867.454551082496,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 600.8619724455468
+  },
+  {
+   "station_id": "ALT5",
+   "lon": 109.2063888888889,
+   "lat": 23.0475,
+   "ground_m": 427.0267028808594,
+   "agl_m": 300.0,
+   "hover_alt_m": 727.0267028808594,
+   "row": 638,
+   "col": 625,
+   "backhaul_visible": true,
+   "backhaul_d_m": 5026.726670692823,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 598.7193431647597
+  },
+  {
+   "station_id": "ALT6",
+   "lon": 109.2788888888889,
+   "lat": 23.031666666666666,
+   "ground_m": 428.667236328125,
+   "agl_m": 300.0,
+   "hover_alt_m": 728.667236328125,
+   "row": 695,
+   "col": 886,
+   "backhaul_visible": false,
+   "backhaul_d_m": 5582.267441760069,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 820.2421118532818
+  },
+  {
+   "station_id": "ALT7",
+   "lon": 109.27972222222223,
+   "lat": 23.03333333333333,
+   "ground_m": 370.9521179199219,
+   "agl_m": 300.0,
+   "hover_alt_m": 670.9521179199219,
+   "row": 689,
+   "col": 889,
+   "backhaul_visible": false,
+   "backhaul_d_m": 5738.205048462216,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 831.9091509294747
+  },
+  {
+   "station_id": "ALT8",
+   "lon": 109.27972222222223,
+   "lat": 23.0325,
+   "ground_m": 385.90362548828125,
+   "agl_m": 300.0,
+   "hover_alt_m": 685.9036254882812,
+   "row": 692,
+   "col": 889,
+   "backhaul_visible": false,
+   "backhaul_d_m": 5695.974573763478,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 831.9091509294747
+  },
+  {
+   "station_id": "ALT9",
+   "lon": 109.27972222222223,
+   "lat": 23.031666666666666,
+   "ground_m": 413.40118408203125,
+   "agl_m": 300.0,
+   "hover_alt_m": 713.4011840820312,
+   "row": 695,
+   "col": 889,
+   "backhaul_visible": false,
+   "backhaul_d_m": 5656.215491271724,
+   "backhaul_ok": true,
+   "backhaul_mva_m": 831.9091509294747
+  }
+ ],
+ "areas_need_relay": [
+  "S002",
+  "S003",
+  "S004",
+  "S005",
+  "S007",
+  "S008",
+  "S009",
+  "S010",
+  "S012",
+  "S013",
+  "S014",
+  "S015"
+ ]
+}
