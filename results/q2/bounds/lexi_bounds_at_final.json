@@ -1,0 +1,15 @@
+{
+ "energy": {
+  "status": "optimal",
+  "lp": 63.02348848928463,
+  "iterations": 4,
+  "columns": 1214
+ },
+ "sorties": {
+  "status": "optimal",
+  "lp": 20.41950590469763,
+  "iterations": 6,
+  "columns": 3132
+ },
+ "makespan_cap_s": 5929.668965153859
+}

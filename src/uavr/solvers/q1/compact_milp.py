@@ -143,8 +143,15 @@ def solve_area_compact(inst: Q1Instance, area: str, order: Sequence[str] = OBJEC
         c = cost[obj]
         res = milp(c=c, constraints=cons, integrality=integrality, bounds=Bounds(lo_b, hi_b),
                    options={"disp": False, "time_limit": time_limit})
+        retried = False
+        if res.x is None:
+            # HiGHS 预求解偶尔在大 M 约束上误判不可行（扩展实例"需求 ×2 的 S002"时间阶段复现）；
+            # 关闭预求解重试一次，模型不变，只换求解路径
+            res = milp(c=c, constraints=cons, integrality=integrality, bounds=Bounds(lo_b, hi_b),
+                       options={"disp": False, "time_limit": time_limit, "presolve": False})
+            retried = True
         stages.append({"objective": obj, "status": int(res.status), "message": str(res.message),
-                       "value": float(res.fun) if res.x is not None else None})
+                       "value": float(res.fun) if res.x is not None else None, "presolve_off_retry": retried})
         if res.x is None:
             raise RuntimeError(f"{area} 紧凑 MILP 在目标 {obj} 失败：{res.message}")
         slack = 0.5 if obj == "sorties" else max(_ABS, abs(res.fun) * _REL)

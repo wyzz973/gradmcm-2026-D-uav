@@ -1,0 +1,16 @@
+{
+ "main": {
+  "hard_viol_s": 0.0,
+  "tardiness": 0.0,
+  "makespan_s": 5929.7,
+  "energy_kwh": 66.7965,
+  "sorties": 25,
+  "wmean_delivery_s": 2950.3,
+  "n_A": 13,
+  "n_B": 6,
+  "n_C": 6
+ },
+ "pool_size": 6413,
+ "runtime_s": 3365.9,
+ "energy_scale": 10000.0
+}
