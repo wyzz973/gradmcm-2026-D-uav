@@ -13,6 +13,13 @@ from pathlib import Path
 import pandas as pd
 
 
+def _json_default(o):
+    """numpy 标量（np.bool_、np.int64 等）转为 Python 原生类型。"""
+    if hasattr(o, "item"):
+        return o.item()
+    raise TypeError(f"无法序列化的类型：{type(o).__name__}")
+
+
 @dataclass
 class Phase:
     kind: str                  # prep | load | climb | cruise | descent | handover（中继另有 link | service）
@@ -169,7 +176,7 @@ class Solution:
     # ---------- 序列化 ----------
     def to_json(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(asdict(self), ensure_ascii=False, indent=1), encoding="utf-8")
+        path.write_text(json.dumps(asdict(self), ensure_ascii=False, indent=1, default=_json_default), encoding="utf-8")
 
     @staticmethod
     def from_json(path: Path) -> Solution:

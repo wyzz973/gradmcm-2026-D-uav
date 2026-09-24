@@ -5,7 +5,9 @@
 3. 以 CP-SAT 解为起点再跑 ALNS 扩充候选池，再次 CP-SAT，直到不再改进（迭代记录存档）；
 4. 权衡分析（ε-约束，均在候选池内精确求解）：完成时间—能耗前沿、最少能耗 / 最少架次 / 最早送达三个单目标方案，
    以及放开"准时"约束后的完成时间，量化及时性的代价；
-5. 生成完整方案（资源编号、逐箱送达、时间线），导出与存档。
+5. 资源弹性：某机型无人机或电池 ±1 后在同一候选池上重解；
+6. 生成完整方案（资源编号、逐箱送达、时间线），导出与存档；方案分析（资源使用、送达进度、与问题一对照）
+   与"完成时间 ≤ 本方案"条件下的能耗、架次下界由 analyze()、final_bounds() 从存档结果生成。
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from ...config import get_paths
+from ...domain.solution import Solution
 from ...io.dataset import load_scenario
 from ...physics.arcs import get_arcs
 from .alns import ALNS, ALNSConfig, specs_to_tpls
@@ -23,7 +26,11 @@ from .cpsat import ENERGY_SCALE, solve_cpsat
 from .model import Q2Instance, Template, build_instance
 from .pool import single_stop
 from .schedule import Metrics, decode, metrics
-from .solution import build_solution, left_shift
+from .solution import build_solution, left_shift, templates_of
+
+# 资源弹性的情形：(机型, "drones" | "batt", 变化量)
+SENS_CASES = [("A", "drones", -1), ("A", "drones", 1), ("B", "drones", 1), ("C", "drones", 1),
+              ("A", "batt", -1), ("A", "batt", 1), ("B", "batt", -1), ("C", "batt", -1)]
 
 
 def out_dir() -> Path:
@@ -206,9 +213,66 @@ def run(quick: bool = False, log=print) -> dict:
     to = tradeoffs(inst, mh["pool"], mh["incumbent"], main_m, n_steps=4 if quick else 8,
                    limits=(40, 20) if quick else (90, 60), log=log)
     to["table"].to_csv(od / "q2_tradeoffs.csv", index=False, encoding="utf-8-sig")
+    if not quick:
+        log("资源弹性（无人机、电池 ±1）")
+        sensitivity(inst, list(mh["pool"].values()), mh["incumbent"], log=log)
     summary = {"main": _mrow(main_m), "pool_size": len(mh["pool"]), "runtime_s": round(time.perf_counter() - t0, 1),
                "energy_scale": ENERGY_SCALE}
     (od / "q2_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=float),
                                         encoding="utf-8")
     return {"inst": inst, "solution": sol, "alns_solution": sol_alns, "summary": summary, "tradeoffs": to,
             "matheuristic": mh}
+
+
+def load_saved(inst: Q2Instance) -> tuple[dict, list[tuple[Template, float]]]:
+    """读回存档的候选池（q2_pool.csv）与正式方案（模板 + 开始时刻）。"""
+    d = out_dir()
+    pool = {}
+    for r in pd.read_csv(d / "q2_pool.csv", encoding="utf-8-sig").itertuples():
+        t = inst.evaluate(r.type_id, [inst.area_index(a) for a in r.route.split("-")], json.loads(r.loads))
+        pool[t.key()] = t
+    main = templates_of(inst, Solution.from_json(d / "q2_solution_main.json"))
+    for t, _ in main:
+        pool.setdefault(t.key(), t)
+    return pool, main
+
+
+def sensitivity(inst: Q2Instance, pool: list[Template], incumbent, limits=(120, 60), log=print) -> pd.DataFrame:
+    """资源弹性：无人机或电池 ±1 后在同一候选池上重解（完成时间 → 能耗），写 q2_resource_sensitivity.csv。"""
+    from .analysis import resource_sensitivity
+    df = resource_sensitivity(inst, pool, incumbent, SENS_CASES, limits=limits, log=log)
+    df.to_csv(out_dir() / "q2_resource_sensitivity.csv", index=False, encoding="utf-8-sig")
+    return df
+
+
+def analyze(inst: Q2Instance | None = None) -> dict:
+    """由正式方案生成分析表：逐无人机与逐电池使用、按时刻的送达进度、机型构成、问题一方案在问题二条件下的表现。"""
+    from .analysis import delivery_progress, q1_baseline, resource_usage, type_mix
+    d = out_dir()
+    if inst is None:
+        scn = load_scenario()
+        inst = build_instance(scn, get_arcs(scn))
+    sol = Solution.from_json(d / "q2_solution_main.json")
+    du, bu = resource_usage(sol)
+    du.to_csv(d / "q2_drone_usage.csv", index=False, encoding="utf-8-sig")
+    bu.to_csv(d / "q2_battery_usage.csv", index=False, encoding="utf-8-sig")
+    delivery_progress(sol, inst.scn).to_csv(d / "q2_delivery_progress.csv", index=False, encoding="utf-8-sig")
+    type_mix(sol).to_csv(d / "q2_type_mix.csv", index=False, encoding="utf-8-sig")
+    q1b = {k: (float(v) if hasattr(v, "__float__") else v) for k, v in q1_baseline(inst).items() if k != "schedule"}
+    pd.DataFrame([q1b]).to_csv(d / "q2_q1_baseline.csv", index=False, encoding="utf-8-sig")
+    return {"q1_baseline": q1b}
+
+
+def final_bounds(inst: Q2Instance, makespan_s: float) -> dict:
+    """在"零延误且完成时间 ≤ 本方案"条件下，用全模板列生成求能耗与架次的 LP 下界（bounds/lexi_bounds_at_final.json）。"""
+    from . import bounds as B
+    cg = B.CG(inst, B.build_pool(inst))
+    out = {}
+    for name in ("energy", "sorties"):
+        r = cg.solve(B.LPSpec(f"lexi_{name}_at_final", name, True, makespan_s))
+        out[name] = {"status": r.status, "lp": r.objective, "iterations": r.n_iter, "columns": r.n_cols}
+    out["makespan_cap_s"] = makespan_s
+    f = out_dir() / "bounds" / "lexi_bounds_at_final.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    return out

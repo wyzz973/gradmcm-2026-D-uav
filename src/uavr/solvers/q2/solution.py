@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 from ...domain.solution import Solution, Sortie
+from ...io.schema import KIND_ORDER
 from ...physics.sortie import evaluate_sortie
 from .model import KINDS, Q2Instance, Template
 from .schedule import Scheduled, decode, metrics
@@ -61,3 +62,18 @@ def build_solution(inst: Q2Instance, sch: list[Scheduled], plan_id: str, descrip
         sorties.append(s)
     m = metrics(inst, sch)
     return Solution("Q2", plan_id, description, sorties, metrics=m.as_dict(), meta=dict(meta or {}))
+
+
+def templates_of(inst: Q2Instance, sol: Solution) -> list[tuple[Template, float]]:
+    """把已保存的方案还原成"模板 + 开始时刻"（资源弹性、问题三热启动等复用）。"""
+    out = []
+    for s in sol.sorties:
+        route = [inst.area_index(st.area_id) for st in s.stops]
+        loads = []
+        for st in s.stops:
+            ld = [0, 0, 0, 0]
+            for b in st.box_ids:
+                ld[KIND_ORDER.index(inst.scn.boxes[b].kind)] += 1
+            loads.append(ld)
+        out.append((inst.evaluate(s.type_id, route, loads), s.start_s))
+    return out

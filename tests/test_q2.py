@@ -78,3 +78,17 @@ def test_main_solution_passes_checker():
     rep = check_q2(sol)
     assert rep.passed, [i for i in rep.items if i["status"] != "PASS"]
     assert sol.metrics["tardiness"] == 0.0
+
+
+@pytest.mark.skipif(not (get_paths().results / "q2" / "q2_solution_main.json").exists(), reason="尚无问题二结果")
+def test_saved_solution_roundtrip(inst):
+    """存档方案还原成"模板 + 开始时刻"后，逐架次时长、能耗与原方案一致（资源弹性与问题三热启动依赖此还原）。"""
+    from uavr.domain.solution import Solution
+    from uavr.solvers.q2.solution import templates_of
+    sol = Solution.from_json(Path(get_paths().results / "q2" / "q2_solution_main.json"))
+    tp = templates_of(inst, sol)
+    assert len(tp) == len(sol.sorties)
+    for (t, start), s in zip(tp, sol.sorties, strict=True):
+        assert start == s.start_s
+        assert abs(t.duration_s - s.duration_s) < 1e-9 and abs(t.energy_kwh - s.energy_kwh) < 1e-12
+    assert abs(sum(t.energy_kwh for t, _ in tp) - sol.metrics["energy_kwh"]) < 1e-9
