@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import warnings
 
 import matplotlib
@@ -82,10 +83,24 @@ def fixed_figure(question: str, height_mm: float, width_mm: float = 160, left_mm
     return fig, ax, pal
 
 
+def _all_axes(fig):
+    """图中全部坐标区，含 inset_axes 等子坐标区（它们不在 fig.axes 里）。"""
+    out, stack = [], list(fig.axes)
+    while stack:
+        ax = stack.pop(0)
+        if ax in out:
+            continue
+        out.append(ax)
+        stack += list(getattr(ax, "child_axes", []))
+    return out
+
+
 def _drawn_texts(fig):
     """收集实际会绘制的文字（排除视野外刻度等不绘制的标签）。"""
     out = []
-    for ax in fig.axes:
+    for ax in _all_axes(fig):
+        if not ax.get_visible():
+            continue
         for axis, lim in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())):
             lo, hi = min(lim), max(lim)
             span = hi - lo if hi > lo else 1
@@ -97,7 +112,8 @@ def _drawn_texts(fig):
                     if lab.get_visible() and lab.get_text().strip():
                         out.append(lab)
         out += [t for t in (ax.xaxis.label, ax.yaxis.label, ax.title) if t.get_visible() and t.get_text().strip()]
-        out += [t for t in ax.texts if t.get_visible() and t.get_text().strip()]
+        if ax.name != "3d":                   # 三维文字的屏幕位置只在绘制时临时投影，事后取外接框不可靠
+            out += [t for t in ax.texts if t.get_visible() and t.get_text().strip()]
         leg = ax.get_legend()
         if leg is not None and leg.get_visible():
             out += [t for t in leg.get_texts() if t.get_text().strip()]
@@ -180,6 +196,27 @@ def _bar_boxes(ax, r):
     return out
 
 
+def _inside_text(pts, t, r, pad=0.5) -> int:
+    """文字覆盖的数据点数。旋转文字按真实的旋转矩形判断（外接矩形会把斜向文字两侧的空白也算进去）。"""
+    bb = _text_box(t, r)
+    ang = math.radians(t.get_rotation() % 180)
+    s, c = abs(math.sin(ang)), abs(math.cos(ang))
+    if not len(pts) or s < 1e-3 or c < 1e-3 or abs(c - s) < 0.05:
+        return _inside(pts, bb, pad)
+    # 由外接框尺寸 W、H 反解旋转前的宽 w、高 h：W = w·c + h·s，H = w·s + h·c
+    W, H = bb.width, bb.height
+    det = c * c - s * s
+    w, h = (W * c - H * s) / det, (H * c - W * s) / det
+    if w <= 0 or h <= 0:
+        return _inside(pts, bb, pad)
+    cx, cy = (bb.x0 + bb.x1) / 2, (bb.y0 + bb.y1) / 2
+    a = math.radians(t.get_rotation())
+    dx, dy = pts[:, 0] - cx, pts[:, 1] - cy
+    u = dx * math.cos(a) + dy * math.sin(a)
+    v = -dx * math.sin(a) + dy * math.cos(a)
+    return int(((np.abs(u) < w / 2 - pad) & (np.abs(v) < h / 2 - pad)).sum())
+
+
 def _inside(pts, bb, pad=1.0):
     if not len(pts):
         return 0
@@ -218,7 +255,7 @@ def audit_figure(fig):
             n = _inside(visible_points(ax), lb)
             n += sum(_box_overlap(lb, b) for b in _bar_boxes(ax, r))
             n += sum(_box_overlap(lb, im.get_window_extent(r), 20) for im in ax.images
-                     if _box_overlap(lb, ax.get_window_extent(r), 20))
+                     if im.get_gid() != "basemap" and _box_overlap(lb, ax.get_window_extent(r), 20))
             if n:
                 warns.append(f"审查: 图例遮挡数据（{n}）")
                 break
@@ -226,7 +263,7 @@ def audit_figure(fig):
         pts = visible_points(ax)
         for t in ax.texts:
             if t.get_visible() and t.get_text().strip():
-                n = _inside(pts, _text_box(t, r), pad=0.5)
+                n = _inside_text(pts, t, r, pad=0.5)
                 if n:
                     warns.append(f"审查: 文字压数据 {t.get_text()[:12]!r}（{n}）")
 
@@ -277,14 +314,23 @@ def save(fig, question: str, name: str, stats: dict | None = None, formats=("png
     out = C.OUTPUT / question
     out.mkdir(parents=True, exist_ok=True)
     # rc 里的 savefig.bbox="tight" 会覆盖 bbox_inches=None，所以固定画布时必须在 rc 层面改回 standard
-    with warnings.catch_warnings(record=True) as caught, \
-            matplotlib.rc_context({"savefig.bbox": "tight" if tight else "standard"}):
-        warnings.simplefilter("always")
-        issues = check_layout(fig, check_bounds=not tight) + audit_figure(fig)
-        for ext in formats:
-            fig.savefig(out / f"{name}.{ext}", dpi=DPI)
-    msgs = {str(w.message) for w in caught}
-    issues += [f"缺字: {g}" for g in sorted(m for m in msgs if "Glyph" in m or "missing from" in m)]
+    logs = _LogCapture()
+    loggers = [logging.getLogger(n) for n in ("matplotlib.mathtext", "matplotlib._mathtext", "matplotlib.font_manager")]
+    for lg in loggers:
+        lg.addHandler(logs)
+    try:
+        with warnings.catch_warnings(record=True) as caught, \
+                matplotlib.rc_context({"savefig.bbox": "tight" if tight else "standard"}):
+            warnings.simplefilter("always")
+            issues = check_layout(fig, check_bounds=not tight) + audit_figure(fig)
+            for ext in formats:
+                fig.savefig(out / f"{name}.{ext}", dpi=DPI)
+    finally:
+        for lg in loggers:
+            lg.removeHandler(logs)
+    msgs = {str(w.message) for w in caught} | set(logs.messages)
+    missing = ("Glyph", "missing from", "does not have a glyph", "substituting with a dummy symbol")
+    issues += [f"缺字: {g}" for g in sorted(m for m in msgs if any(k in m for k in missing))]
     issues += [f"布局: {g}" for g in sorted(m for m in msgs if "layout not applied" in m
                                              or "not compatible with tight_layout" in m)]
     plt.close(fig)
@@ -293,6 +339,17 @@ def save(fig, question: str, name: str, stats: dict | None = None, formats=("png
     status = "OK" if not issues else "检查: " + "；".join(issues[:8]) + (" …" if len(issues) > 8 else "")
     print(f"[{question}] {name}: {status}")
     return issues
+
+
+class _LogCapture(logging.Handler):
+    """收集 matplotlib 走 logging 的缺字提示（mathtext 里写中文等情况不会触发 warnings）。"""
+
+    def __init__(self):
+        super().__init__(level=logging.WARNING)
+        self.messages: list[str] = []
+
+    def emit(self, record):
+        self.messages.append(record.getMessage())
 
 
 def _update_stats(sf, name: str, value) -> None:
@@ -346,6 +403,22 @@ def legend_top(ax, ncol: int | None = None, handles=None, labels=None, center: b
                      borderaxespad=0, **kw)
 
 
+def legend_fig(fig, handles, labels=None, ncol: int | None = None, rowmajor: bool = True, **kw):
+    """图例放在整张图上方居中（constrained layout 的 "outside upper center"），不挤占坐标区宽度。
+
+    适用于图例比坐标区宽、或主图加边栏的图；多行时默认按行排列。
+    """
+    handles = list(handles)
+    labels = list(labels) if labels is not None else [h.get_label() for h in handles]
+    ncol = ncol or len(handles)
+    if rowmajor and ncol < len(handles):
+        order = [i for j in range(ncol) for i in range(j, len(handles), ncol)]
+        handles, labels = [handles[i] for i in order], [labels[i] for i in order]
+    style = dict(fontsize=7.5, columnspacing=1.3, handlelength=2.0)
+    style.update(kw)
+    return fig.legend(handles, labels, loc="outside upper center", ncol=ncol, **style)
+
+
 def clean_heatmap(ax, grid_color="white", lw=0.6):
     """热图：去边框、去刻度线，只在单元格之间画白色分隔线（外缘不画，避免露出细色边）。"""
     for s in ax.spines.values():
@@ -360,8 +433,8 @@ def clean_heatmap(ax, grid_color="white", lw=0.6):
 
 
 def colorbar(fig, mappable, ax, ticks=None, label=None, pad=0.02, orientation="vertical", shrink=1.0,
-             match_axes=False, width=0.035, width_mm=None):
-    """色条（必须写 label：量名，有单位时写单位）。
+             match_axes=False, width=0.035, width_mm=None, **kw):
+    """色条（必须写 label：量名，有单位时写单位）。kw 传给 fig.colorbar（如 extend="max"）。
 
     match_axes=True 时以内嵌坐标区贴在主图旁，与坐标区等高/等宽（适合等比例的三元图、方阵热图）；
     width_mm 给定时色条粗细按毫米固定，否则按坐标区尺寸的比例 width。
@@ -379,10 +452,10 @@ def colorbar(fig, mappable, ax, ticks=None, label=None, pad=0.02, orientation="v
             cax = ax.inset_axes([1 + pad, (1 - shrink) / 2, width, shrink])
         else:
             cax = ax.inset_axes([(1 - shrink) / 2, -pad - width, shrink, width])
-        cb = fig.colorbar(mappable, cax=cax, ticks=ticks, orientation=orientation)
+        cb = fig.colorbar(mappable, cax=cax, ticks=ticks, orientation=orientation, **kw)
     else:
         cb = fig.colorbar(mappable, ax=ax, ticks=ticks, fraction=0.05, pad=pad, aspect=24,
-                          orientation=orientation, shrink=shrink)
+                          orientation=orientation, shrink=shrink, **kw)
     cb.outline.set_visible(False)
     cb.ax.tick_params(length=0, pad=1.5)
     if label:

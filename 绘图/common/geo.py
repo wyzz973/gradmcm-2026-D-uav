@@ -111,6 +111,7 @@ def hillshade(ax, extent, cmap=None, vmin=None, vmax=None, vert_exag=4.0, zorder
     tint = cm(np.clip((z - vmin) / (vmax - vmin), 0, 1))[..., :3]
     rgb = np.clip(tint * (0.60 + 0.46 * shade[..., None] ** 1.15), 0, 1)
     im = ax.imshow(rgb, extent=ext, origin="upper", interpolation="bilinear", zorder=zorder, rasterized=True)
+    im.set_gid("basemap")                     # 底图：自动审查不把"图例盖住底图"当作遮挡数据
     if fade_outside:
         outer = [(ext[0], ext[2]), (ext[1], ext[2]), (ext[1], ext[3]), (ext[0], ext[3]), (ext[0], ext[2])]
         inner = boundary_xy()[::-1]

@@ -92,9 +92,10 @@ def palette(question: str = "default", scheme: str | None = None) -> Palette:
 def _rc(p: Palette, cycle: list) -> dict:
     fs = FONT_SIZES
     return {
-        "font.family": [FONTS["en"], FONTS["cn"]],
+        # 回退顺序：英文 Times New Roman → 中文宋体 → STIX（⌈ ⌉ 等两者都没有的符号）
+        "font.family": [FONTS["en"], FONTS["cn"], "STIXGeneral"],
         "mathtext.fontset": FONTS["math"],
-        "axes.unicode_minus": False,
+        "axes.unicode_minus": True,                  # 负号用 U+2212（Times New Roman 有此字形，已验证不缺字）
         "font.size": fs["label"],
         "axes.labelsize": fs["label"],
         "axes.titlesize": fs["label"],

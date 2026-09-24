@@ -28,7 +28,8 @@
    "S008",
    "S012"
   ],
-  "assumption": "参考地形：服务区与 O01 同高程，回程爬升 = 去程爬升 − 30 m",
+  "assumption": "参考地形：回程爬升 = max(去程爬升 − 152.1 m, 0)，152.1 m 为 15 区作业高度高出 O01 的中位数",
+  "ref_dz_m": 152.10000000000002,
   "full_load_max_km_at_climb0": {
    "A": 8.891551312649165,
    "B": 8.172983293556086,
@@ -241,6 +242,2134 @@
    "d_km": 8.079,
    "H_m": 372.9,
    "climb_m": 245.2
+  }
+ },
+ "Q1-15_需求华夫图": {
+  "boxes": 80,
+  "total_kg": 758.0,
+  "total_m3": 2.011,
+  "boxes_per_area": [
+   3,
+   15
+  ],
+  "kg_per_area": [
+   25.0,
+   154.0
+  ],
+  "S001_share_kg_pct": 20.3,
+  "by_kind": {
+   "FOD": {
+    "n": 19,
+    "kg": 152.0,
+    "kg_pct": 20.1
+   },
+   "HYG": {
+    "n": 9,
+    "kg": 54.0,
+    "kg_pct": 7.1
+   },
+   "MED": {
+    "n": 16,
+    "kg": 48.0,
+    "kg_pct": 6.3
+   },
+   "WAT": {
+    "n": 36,
+    "kg": 504.0,
+    "kg_pct": 66.5
+   }
+  },
+  "first_boxes": 30,
+  "hard_deadline_boxes": 31,
+  "medical_boxes": 16,
+  "box_weights_kg": [
+   3,
+   6,
+   8,
+   14
+  ]
+ },
+ "Q1-16_需求构成Marimekko图": {
+  "total_kg": 758.0,
+  "order": [
+   "S001",
+   "S002",
+   "S003",
+   "S004",
+   "S005",
+   "S006",
+   "S007",
+   "S008",
+   "S009",
+   "S010",
+   "S011",
+   "S012",
+   "S013",
+   "S014",
+   "S015"
+  ],
+  "area_kg": {
+   "S001": 154.0,
+   "S002": 81.0,
+   "S003": 81.0,
+   "S004": 59.0,
+   "S005": 59.0,
+   "S006": 59.0,
+   "S007": 45.0,
+   "S008": 45.0,
+   "S009": 25.0,
+   "S010": 25.0,
+   "S011": 25.0,
+   "S012": 25.0,
+   "S013": 25.0,
+   "S014": 25.0,
+   "S015": 25.0
+  },
+  "kind_share_pct": {
+   "MED": 6.3,
+   "WAT": 66.5,
+   "FOD": 20.1,
+   "HYG": 7.1
+  },
+  "share_range_pct": {
+   "MED": [
+    3.7,
+    12.0
+   ],
+   "WAT": [
+    56.0,
+    72.7
+   ],
+   "FOD": [
+    13.6,
+    32.0
+   ],
+   "HYG": [
+    0.0,
+    13.3
+   ]
+  },
+  "areas_without_HYG": [
+   "S009",
+   "S010",
+   "S011",
+   "S012",
+   "S013",
+   "S014",
+   "S015"
+  ]
+ },
+ "Q1-03_极坐标航线概览": {
+  "bearing_deg": {
+   "S001": 25.2,
+   "S002": 23.2,
+   "S003": 299.7,
+   "S004": 6.3,
+   "S005": 357.9,
+   "S006": 269.1,
+   "S007": 301.4,
+   "S008": 347.4,
+   "S009": 25.4,
+   "S010": 76.1,
+   "S011": 338.1,
+   "S012": 47.2,
+   "S013": 59.6,
+   "S014": 94.5,
+   "S015": 319.7
+  },
+  "d_km": {
+   "S001": 3.054,
+   "S002": 7.411,
+   "S003": 7.263,
+   "S004": 7.715,
+   "S005": 5.281,
+   "S006": 3.186,
+   "S007": 4.534,
+   "S008": 8.079,
+   "S009": 5.705,
+   "S010": 4.784,
+   "S011": 2.808,
+   "S012": 7.39,
+   "S013": 4.849,
+   "S014": 5.42,
+   "S015": 6.009
+  },
+  "climb_m": {
+   "S001": 145.4,
+   "S002": 181.3,
+   "S003": 434.1,
+   "S004": 270.5,
+   "S005": 198.7,
+   "S006": 238.4,
+   "S007": 384.3,
+   "S008": 245.2,
+   "S009": 165.5,
+   "S010": 307.9,
+   "S011": 167.7,
+   "S012": 285.6,
+   "S013": 271.5,
+   "S014": 464.2,
+   "S015": 444.1
+  },
+  "demand_kg": {
+   "S001": 154,
+   "S002": 81,
+   "S003": 81,
+   "S004": 59,
+   "S005": 59,
+   "S006": 59,
+   "S007": 45,
+   "S008": 45,
+   "S009": 25,
+   "S010": 25,
+   "S011": 25,
+   "S012": 25,
+   "S013": 25,
+   "S014": 25,
+   "S015": 25
+  },
+  "limited_C": [
+   "S002",
+   "S003",
+   "S004",
+   "S008",
+   "S012"
+  ],
+  "sector_NNE_0_30deg": [
+   "S001",
+   "S002",
+   "S004",
+   "S005",
+   "S008",
+   "S009",
+   "S011"
+  ]
+ },
+ "Q1-04_所需巡航海拔场": {
+  "H_inside_m": [
+   178.7,
+   445.1,
+   927.7
+  ],
+  "share_inside_above_500m": 0.356,
+  "share_inside_below_400m": 0.319,
+  "ray_vs_kernel_maxdem_diff_m": {
+   "S001": 0.0,
+   "S002": 0.0,
+   "S003": 0.0,
+   "S004": 0.0,
+   "S005": 0.0,
+   "S006": 0.0,
+   "S007": 0.0,
+   "S008": 0.0,
+   "S009": -0.0,
+   "S010": 0.0,
+   "S011": 0.0,
+   "S012": 0.0,
+   "S013": 0.0,
+   "S014": 0.0,
+   "S015": 0.0
+  },
+  "field_at_node_pixel_minus_arc_H_m": {
+   "S001": 0.0,
+   "S002": 0.0,
+   "S003": 0.0,
+   "S004": 0.0,
+   "S005": 0.0,
+   "S006": 0.0,
+   "S007": 0.0,
+   "S008": 0.0,
+   "S009": 0.0,
+   "S010": -0.0,
+   "S011": 0.0,
+   "S012": -0.08,
+   "S013": 0.0,
+   "S014": 0.0,
+   "S015": 0.0
+  },
+  "rays": 8192,
+  "step_px": 0.25
+ },
+ "Q1-05_可达载荷地图": {
+  "inside_share_C_full": 0.479,
+  "inside_share_C_limited": 0.371,
+  "inside_share_C_one_water_box": 0.83,
+  "inside_share_C_unreachable": 0.15,
+  "inside_share_full": {
+   "A": 0.705,
+   "B": 0.636,
+   "C": 0.479
+  },
+  "water_box_kg": 14.0,
+  "limited_C": [
+   "S002",
+   "S003",
+   "S004",
+   "S008",
+   "S012"
+  ]
+ },
+ "Q1-06_需求字形地图": {
+  "boxes_per_area": {
+   "S001": 15,
+   "S002": 8,
+   "S003": 8,
+   "S004": 6,
+   "S005": 6,
+   "S006": 6,
+   "S007": 5,
+   "S008": 5,
+   "S009": 3,
+   "S010": 3,
+   "S011": 3,
+   "S012": 3,
+   "S013": 3,
+   "S014": 3,
+   "S015": 3
+  },
+  "kind_totals": {
+   "FOD": 19,
+   "HYG": 9,
+   "MED": 16,
+   "WAT": 36
+  },
+  "areas_without_HYG": [
+   "S009",
+   "S010",
+   "S011",
+   "S012",
+   "S013",
+   "S014",
+   "S015"
+  ]
+ },
+ "Q1-08_载荷航程图": {
+  "climb_m": {
+   "min": 145.3566101074219,
+   "median": 270.53916625976564,
+   "max": 464.2473876953125
+  },
+  "ref_dz_m": 152.10000000000002,
+  "elbow_km_at_median_climb": {
+   "A": 8.572515010006672,
+   "B": 7.824683122081388,
+   "C": 6.384122748498999
+  },
+  "empty_reach_km_at_median_climb": {
+   "A": 9.706070713809206,
+   "B": 10.863242161440962,
+   "C": 10.225617078052036
+  },
+  "energy_limited_cells": {
+   "S002-C": 68.86,
+   "S003-C": 68.21,
+   "S004-C": 63.7,
+   "S008-B": 28.8,
+   "S008-C": 58.9,
+   "S012-C": 68.12
+  },
+  "n_full_cells": 39
+ },
+ "Q1-10_载荷缺口热图": {
+  "order_by_distance": [
+   "S011",
+   "S001",
+   "S006",
+   "S007",
+   "S010",
+   "S013",
+   "S005",
+   "S014",
+   "S009",
+   "S015",
+   "S003",
+   "S012",
+   "S002",
+   "S004",
+   "S008"
+  ],
+  "energy_limited": {
+   "S008-B": 28.8,
+   "S003-C": 68.21,
+   "S012-C": 68.12,
+   "S002-C": 68.86,
+   "S004-C": 63.7,
+   "S008-C": 58.9
+  },
+  "n_full": 39,
+  "max_gap_kg": 21.1,
+  "max_gap_cell": "S008-C"
+ },
+ "Q1-11_容量线点图": {
+  "order_by_distance": [
+   "S011",
+   "S001",
+   "S006",
+   "S007",
+   "S010",
+   "S013",
+   "S005",
+   "S014",
+   "S009",
+   "S015",
+   "S003",
+   "S012",
+   "S002",
+   "S004",
+   "S008"
+  ],
+  "energy_limited": {
+   "S008-B": 28.8,
+   "S003-C": 68.21,
+   "S012-C": 68.12,
+   "S002-C": 68.86,
+   "S004-C": 63.7,
+   "S008-C": 58.9
+  }
+ },
+ "Q1-12_颗粒度损失哑铃图": {
+  "cells": {
+   "S011-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S001-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 154.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S006-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 59.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S007-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 45.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S010-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S013-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S005-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 59.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S014-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S009-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S015-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S003-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 81.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S012-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 25.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S002-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 81.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S004-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 59.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S008-A": {
+    "q_star": 25.0,
+    "realizable": 22.0,
+    "demand": 45.0,
+    "granularity_loss": 3.0,
+    "demand_short": 0.0
+   },
+   "S011-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S001-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 154.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S006-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 59.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S007-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 45.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S010-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S013-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S005-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 59.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S014-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S009-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S015-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S003-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 81.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S012-B": {
+    "q_star": 30.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 5.0
+   },
+   "S002-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 81.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S004-B": {
+    "q_star": 30.0,
+    "realizable": 28.0,
+    "demand": 59.0,
+    "granularity_loss": 2.0,
+    "demand_short": 0.0
+   },
+   "S008-B": {
+    "q_star": 28.8,
+    "realizable": 28.0,
+    "demand": 45.0,
+    "granularity_loss": 0.8,
+    "demand_short": 0.0
+   },
+   "S011-C": {
+    "q_star": 80.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 55.0
+   },
+   "S001-C": {
+    "q_star": 80.0,
+    "realizable": 80.0,
+    "demand": 154.0,
+    "granularity_loss": 0.0,
+    "demand_short": 0.0
+   },
+   "S006-C": {
+    "q_star": 80.0,
+    "realizable": 59.0,
+    "demand": 59.0,
+    "granularity_loss": 0.0,
+    "demand_short": 21.0
+   },
+   "S007-C": {
+    "q_star": 80.0,
+    "realizable": 45.0,
+    "demand": 45.0,
+    "granularity_loss": 0.0,
+    "demand_short": 35.0
+   },
+   "S010-C": {
+    "q_star": 80.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 55.0
+   },
+   "S013-C": {
+    "q_star": 80.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 55.0
+   },
+   "S005-C": {
+    "q_star": 80.0,
+    "realizable": 59.0,
+    "demand": 59.0,
+    "granularity_loss": 0.0,
+    "demand_short": 21.0
+   },
+   "S014-C": {
+    "q_star": 80.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 55.0
+   },
+   "S009-C": {
+    "q_star": 80.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 55.0
+   },
+   "S015-C": {
+    "q_star": 80.0,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 55.0
+   },
+   "S003-C": {
+    "q_star": 68.21,
+    "realizable": 67.0,
+    "demand": 81.0,
+    "granularity_loss": 1.21,
+    "demand_short": 0.0
+   },
+   "S012-C": {
+    "q_star": 68.12,
+    "realizable": 25.0,
+    "demand": 25.0,
+    "granularity_loss": 0.0,
+    "demand_short": 43.12
+   },
+   "S002-C": {
+    "q_star": 68.86,
+    "realizable": 67.0,
+    "demand": 81.0,
+    "granularity_loss": 1.86,
+    "demand_short": 0.0
+   },
+   "S004-C": {
+    "q_star": 63.7,
+    "realizable": 59.0,
+    "demand": 59.0,
+    "granularity_loss": 0.0,
+    "demand_short": 4.7
+   },
+   "S008-C": {
+    "q_star": 58.9,
+    "realizable": 45.0,
+    "demand": 45.0,
+    "granularity_loss": 0.0,
+    "demand_short": 13.9
+   }
+  },
+  "loss_values_by_type": {
+   "A": {
+    "granularity_loss_kg": [
+     3.0
+    ]
+   },
+   "B": {
+    "granularity_loss_kg": [
+     0.0,
+     0.8,
+     2.0
+    ]
+   },
+   "C": {
+    "granularity_loss_kg": [
+     0.0,
+     1.21,
+     1.86
+    ]
+   }
+  },
+  "patterns": {
+   "A": [
+    "A[WAT1,FOD1]"
+   ],
+   "B": [
+    "B[MED1,WAT1,FOD1]",
+    "B[WAT2]"
+   ],
+   "C": [
+    "C[MED1,WAT1,FOD1]",
+    "C[MED1,WAT2,FOD1,HYG1]",
+    "C[MED1,WAT3,FOD1,HYG1]",
+    "C[MED1,WAT4,FOD1]",
+    "C[WAT4,FOD3]"
+   ]
+  }
+ },
+ "Q1-13_能量预算子弹图": {
+  "total_pct": {
+   "S011": 35.67,
+   "S001": 38.52,
+   "S006": 40.67,
+   "S007": 58.49,
+   "S010": 60.73,
+   "S013": 61.14,
+   "S005": 66.16,
+   "S014": 70.1,
+   "S009": 70.87,
+   "S015": 76.66,
+   "S003": 92.28,
+   "S012": 92.48,
+   "S002": 91.85,
+   "S004": 96.44,
+   "S008": 100.47
+  },
+  "over_available": {
+   "S003": 92.28,
+   "S012": 92.48,
+   "S002": 91.85,
+   "S004": 96.44,
+   "S008": 100.47
+  },
+  "climb_share_pct_range": [
+   1.72,
+   5.83
+  ],
+  "horizontal_share_pct_range": [
+   94.17,
+   98.28
+  ],
+  "max_total_pct": [
+   "S008",
+   100.47
+  ]
+ },
+ "Q1-14_能耗地毯图": {
+  "type": "C",
+  "ref_climb_m": 270.53916625976564,
+  "ref_back_climb_m": 118.43916625976561,
+  "shear_per_kg": 0.05,
+  "qstar_on_d_lines": {
+   "8": 59.78,
+   "10": 14.17
+  },
+  "full_load_pct": {
+   "S001": 38.52,
+   "S002": 91.85,
+   "S003": 92.28,
+   "S004": 96.44,
+   "S005": 66.16,
+   "S006": 40.67,
+   "S007": 58.49,
+   "S008": 100.47,
+   "S009": 70.87,
+   "S010": 60.73,
+   "S011": 35.67,
+   "S012": 92.48,
+   "S013": 61.14,
+   "S014": 70.1,
+   "S015": 76.66
+  }
+ },
+ "Q1-07_三维航线帘幕图": {
+  "vertical_exaggeration": 3.0,
+  "view": {
+   "elev": 32,
+   "azim": -60
+  },
+  "H_range_m": [
+   273.0566101074219,
+   591.9473876953125
+  ]
+ },
+ "Q1-34_机型构成阶梯面积图": {
+  "phase_bounds_pct": [
+   23.09,
+   27.94,
+   33.63,
+   35.27
+  ],
+  "segments_BC": {
+   "0.00": [
+    9,
+    9
+   ],
+   "23.09": [
+    10,
+    9
+   ],
+   "27.05": [
+    11,
+    9
+   ],
+   "27.94": [
+    10,
+    10
+   ],
+   "28.48": [
+    9,
+    11
+   ],
+   "31.19": [
+    8,
+    12
+   ],
+   "32.04": [
+    7,
+    13
+   ],
+   "32.48": [
+    6,
+    14
+   ],
+   "33.63": [
+    8,
+    13
+   ],
+   "33.90": [
+    9,
+    13
+   ],
+   "34.37": [
+    11,
+    12
+   ],
+   "34.39": [
+    13,
+    11
+   ],
+   "34.78": [
+    15,
+    10
+   ],
+   "35.12": [
+    14,
+    11
+   ],
+   "35.27": [
+    12,
+    13
+   ]
+  },
+  "phase1": {
+   "B": [
+    9,
+    11
+   ],
+   "C": 9
+  },
+  "phase2_end_BC": [
+   6,
+   14
+  ],
+  "max_B": 15,
+  "max_total": 25
+ },
+ "Q1-18_载重容积利用率散点": {
+  "sorties": 105,
+  "unique_points": 24,
+  "by_type": {
+   "A": {
+    "sorties": 52,
+    "volume_bound": 28,
+    "weight_bound": 24,
+    "max_xu": 88.0,
+    "max_yu": 91.7
+   },
+   "B": {
+    "sorties": 35,
+    "volume_bound": 29,
+    "weight_bound": 6,
+    "max_xu": 93.3,
+    "max_yu": 91.8
+   },
+   "C": {
+    "sorties": 18,
+    "volume_bound": 0,
+    "weight_bound": 18,
+    "max_xu": 97.5,
+    "max_yu": 82.4
+   }
+  },
+  "near_full_sorties": 34,
+  "points": [
+   {
+    "type": "A",
+    "xu": 36.0,
+    "yu": 78.3,
+    "elim": false,
+    "n": 9
+   },
+   {
+    "type": "A",
+    "xu": 44.0,
+    "yu": 66.7,
+    "elim": false,
+    "n": 7
+   },
+   {
+    "type": "A",
+    "xu": 56.0,
+    "yu": 45.0,
+    "elim": false,
+    "n": 24
+   },
+   {
+    "type": "A",
+    "xu": 88.0,
+    "yu": 91.7,
+    "elim": false,
+    "n": 12
+   },
+   {
+    "type": "B",
+    "xu": 56.7,
+    "yu": 53.4,
+    "elim": false,
+    "n": 5
+   },
+   {
+    "type": "B",
+    "xu": 66.7,
+    "yu": 69.9,
+    "elim": false,
+    "n": 1
+   },
+   {
+    "type": "B",
+    "xu": 66.7,
+    "yu": 84.9,
+    "elim": false,
+    "n": 8
+   },
+   {
+    "type": "B",
+    "xu": 69.4,
+    "yu": 84.9,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "B",
+    "xu": 73.3,
+    "yu": 75.3,
+    "elim": false,
+    "n": 10
+   },
+   {
+    "type": "B",
+    "xu": 83.3,
+    "yu": 91.8,
+    "elim": false,
+    "n": 8
+   },
+   {
+    "type": "B",
+    "xu": 86.8,
+    "yu": 91.8,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "B",
+    "xu": 93.3,
+    "yu": 74.0,
+    "elim": false,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 31.2,
+    "yu": 26.8,
+    "elim": false,
+    "n": 6
+   },
+   {
+    "type": "C",
+    "xu": 36.7,
+    "yu": 26.8,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 56.2,
+    "yu": 51.6,
+    "elim": false,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 56.6,
+    "yu": 52.0,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 57.2,
+    "yu": 52.0,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 61.0,
+    "yu": 32.4,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 61.6,
+    "yu": 32.4,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 73.8,
+    "yu": 62.4,
+    "elim": false,
+    "n": 2
+   },
+   {
+    "type": "C",
+    "xu": 76.4,
+    "yu": 51.6,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 92.6,
+    "yu": 62.4,
+    "elim": true,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 95.0,
+    "yu": 82.4,
+    "elim": false,
+    "n": 1
+   },
+   {
+    "type": "C",
+    "xu": 97.5,
+    "yu": 75.2,
+    "elim": false,
+    "n": 1
+   }
+  ]
+ },
+ "Q1-19_装载模式云图": {
+  "patterns": 732,
+  "by_type": {
+   "A": 113,
+   "B": 156,
+   "C": 463
+  },
+  "unique_points": {
+   "A": 13,
+   "B": 19,
+   "C": 169
+  },
+  "patterns_per_area": [
+   20,
+   201
+  ],
+  "used_patterns": {
+   "B:25kg/0.067m3": 9,
+   "C:59kg/0.156m3": 3,
+   "C:56kg/0.144m3": 2,
+   "C:45kg/0.129m3": 2,
+   "C:76kg/0.231m3": 1,
+   "C:78kg/0.163m3": 1
+  },
+  "C_energy_limit_kg": [
+   58.9,
+   68.86
+  ],
+  "slope_V_over_Q_m3_per_t": {
+   "A": 2.4,
+   "B": 2.433,
+   "C": 3.125
+  }
+ },
+ "Q1-35_服务区余量千层面图": {
+  "first_jump_pct": {
+   "S004": 23.09,
+   "S008": 27.05,
+   "S003": 33.9,
+   "S002": 34.39,
+   "S012": 38.47
+  },
+  "infeasible_from_pct": {
+   "S008": 35.27,
+   "S004": 37.8
+  },
+  "never_change_areas": [
+   "S011",
+   "S001",
+   "S006",
+   "S007",
+   "S010",
+   "S013",
+   "S005",
+   "S014",
+   "S009",
+   "S015"
+  ],
+  "max_sorties_per_area": 6,
+  "no_change_below_pct": 23.09,
+  "first_area": "S004",
+  "first_dead_area": "S008"
+ },
+ "Q1-24_目标空间图": {
+  "mixed_lex": {
+   "sorties": 18,
+   "energy_kwh": 59.1313,
+   "time_h": 9.1044
+  },
+  "mixed_energy": {
+   "sorties": 19,
+   "energy_kwh": 59.0339,
+   "time_h": 9.5667
+  },
+  "only_A": {
+   "sorties": 52,
+   "energy_kwh": 112.1802,
+   "time_h": 24.8127
+  },
+  "only_B": {
+   "sorties": 35,
+   "energy_kwh": 68.3507,
+   "time_h": 15.4604
+  },
+  "only_C": {
+   "sorties": 18,
+   "energy_kwh": 73.9349,
+   "time_h": 9.3997
+  },
+  "pareto_delta": {
+   "sorties": 1,
+   "energy_kwh": -0.0974,
+   "energy_pct": -0.165,
+   "time_h": 0.4622,
+   "time_pct": 5.077
+  },
+  "mixed_vs_onlyC_energy_pct": -20.02,
+  "mixed_vs_onlyB_energy_pct": -13.49
+ },
+ "Q1-25_权重空间分解三角图": {
+  "pct": {
+   "wE_threshold_left": 0.9712,
+   "wE_threshold_right": 0.9686,
+   "p2_area_pct": 0.09
+  },
+  "all": {
+   "wE_threshold_left": 0.9414,
+   "wE_threshold_right": 0.9414,
+   "p2_area_pct": 0.344
+  },
+  "front": {
+   "wE_threshold_left": 0.5,
+   "wE_threshold_right": 0.5,
+   "p2_area_pct": 25.0
+  },
+  "pct_coef": [
+   0.05556,
+   -0.00165,
+   0.05077
+  ],
+  "implied_rate": {
+   "sorties_per_kwh": 10.27,
+   "hours_per_kwh": 4.75
+  }
+ },
+ "Q1-26_ε约束扫描阶梯图": {
+  "K_min": 18,
+  "E_at_Kmin": 59.1313,
+  "E_at_Kmin_plus1": 59.0339,
+  "E_flat_from_K": 19,
+  "K_max_checked": 80,
+  "T_min_h": 9.1044,
+  "T_at_emin_h_K19": 9.5667
+ },
+ "Q1-27_差异显式矩阵": {
+  "areas_with_ideal_point": 14,
+  "non_ideal_areas": [
+   "S008"
+  ],
+  "gaps": {
+   "S008_energy_kwh": {
+    "gap": 0.0974,
+    "pct": 1.696
+   }
+  },
+  "S008_alt_delta": {
+   "energy_kwh": -0.0974,
+   "time_s": 1664.0,
+   "time_min": 27.7
+  }
+ },
+ "Q1-28_S008取舍哑铃图": {
+  "架次数": {
+   "1xC": 1.0,
+   "2xB": 2.0,
+   "pct": 100.0
+  },
+  "无人机占用时间": {
+   "1xC": 2199.7012,
+   "2xB": 3863.6629,
+   "pct": 75.645
+  },
+  "电池占用时间": {
+   "1xC": 4613.6211,
+   "2xB": 7683.7479,
+   "pct": 66.545
+  },
+  "充电时间": {
+   "1xC": 2413.9198,
+   "2xB": 3820.085,
+   "pct": 58.252
+  },
+  "总能耗": {
+   "1xC": 5.836,
+   "2xB": 5.7387,
+   "pct": -1.668
+  }
+ },
+ "Q1-29_方案平行坐标图": {
+  "mixed_lex": {
+   "sorties": 18.0,
+   "energy_kwh": 59.1313,
+   "time_h": 9.1044,
+   "battery_h": 18.1837
+  },
+  "mixed_energy": {
+   "sorties": 19.0,
+   "energy_kwh": 59.0339,
+   "time_h": 9.5667,
+   "battery_h": 19.0365
+  },
+  "only_A": {
+   "sorties": 52.0,
+   "energy_kwh": 112.1802,
+   "time_h": 24.8127,
+   "battery_h": 41.0371
+  },
+  "only_B": {
+   "sorties": 35.0,
+   "energy_kwh": 68.3507,
+   "time_h": 15.4604,
+   "battery_h": 30.1693
+  },
+  "only_C": {
+   "sorties": 18.0,
+   "energy_kwh": 73.9349,
+   "time_h": 9.3997,
+   "battery_h": 19.1286
+  }
+ },
+ "Q1-30_逐区节能瀑布图": {
+  "only_C_kwh": 73.9349,
+  "mixed_kwh": 59.1313,
+  "saving_kwh": 14.8036,
+  "saving_pct": 20.02,
+  "by_area": {
+   "S012": -2.1696,
+   "S002": -1.9849,
+   "S003": -1.9525,
+   "S015": -1.7679,
+   "S009": -1.6731,
+   "S014": -1.5984,
+   "S013": -1.4244,
+   "S010": -1.4068,
+   "S011": -0.8261
+  },
+  "unchanged": [
+   "S001",
+   "S004",
+   "S005",
+   "S006",
+   "S007",
+   "S008"
+  ],
+  "switched_to_B": {
+   "S012": "B1",
+   "S002": "B1,C1",
+   "S003": "B1,C1",
+   "S015": "B1",
+   "S009": "B1",
+   "S014": "B1",
+   "S013": "B1",
+   "S010": "B1",
+   "S011": "B1"
+  }
+ },
+ "Q1-31_同型拆分代价曲线": {
+  "A": {
+   "min_kwh": 1.0279,
+   "max_kwh": 3.0004,
+   "extra_time_s": [
+    1102.0,
+    2142.6
+   ]
+  },
+  "B": {
+   "min_kwh": 0.7064,
+   "max_kwh": 2.3937,
+   "extra_time_s": [
+    1008.4,
+    1900.5
+   ]
+  },
+  "C": {
+   "min_kwh": 1.1927,
+   "max_kwh": 5.0636,
+   "extra_time_s": [
+    1080.2,
+    2040.1
+   ]
+  },
+  "overall_min_kwh": 0.7064,
+  "overall_max_kwh": 5.0636,
+  "argmin": {
+   "type": "B",
+   "area": "S011",
+   "q": 30.0
+  },
+  "best_split_is_even": true
+ },
+ "Q1-32_能耗时间汇率图": {
+  "A": {
+   "sec_per_kwh": 288.89,
+   "fixed_charge_s": 500.0,
+   "E_max_kwh": 3.6,
+   "slow_only_below_kwh": 0.45
+  },
+  "B": {
+   "sec_per_kwh": 433.33,
+   "fixed_charge_s": 666.7,
+   "E_max_kwh": 3.2,
+   "slow_only_below_kwh": 0.4
+  },
+  "C": {
+   "sec_per_kwh": 270.83,
+   "fixed_charge_s": 833.3,
+   "E_max_kwh": 6.4,
+   "slow_only_below_kwh": 0.8
+  },
+  "plan_charge_min_range": [
+   18.87,
+   41.66
+  ]
+ },
+ "Q1-20_箱子去向冲积图": {
+  "paths": 59,
+  "total_kg": 758.0,
+  "kg_by_type": {
+   "B": 225.0,
+   "C": 533.0
+  },
+  "share_by_type_pct": {
+   "B": 29.7,
+   "C": 70.3
+  },
+  "kg_by_type_kind": {
+   "B-FOD": 72.0,
+   "B-MED": 27.0,
+   "B-WAT": 126.0,
+   "C-FOD": 80.0,
+   "C-HYG": 54.0,
+   "C-MED": 21.0,
+   "C-WAT": 378.0
+  },
+  "area_order": [
+   "S001",
+   "S004",
+   "S005",
+   "S006",
+   "S007",
+   "S008",
+   "S002",
+   "S003",
+   "S009",
+   "S010",
+   "S011",
+   "S012",
+   "S013",
+   "S014",
+   "S015"
+  ],
+  "mixed_areas": [
+   "S002",
+   "S003"
+  ]
+ },
+ "Q1-21_能量桑基图": {
+  "capacity_kwh": {
+   "C": 72.0,
+   "B": 36.0
+  },
+  "total_capacity_kwh": 108.0,
+  "used_kwh": {
+   "C": 39.6196,
+   "B": 19.5117
+  },
+  "used_total_kwh": 59.1313,
+  "reserve_kwh": 21.6,
+  "spare_kwh": 27.27,
+  "shares_of_capacity_pct": {
+   "use": 54.8,
+   "reserve": 20.0,
+   "spare": 25.2
+  },
+  "parts_kwh": {
+   "out-hor": 33.944,
+   "out-up": 2.001,
+   "back-hor": 22.632,
+   "back-up": 0.555
+  },
+  "parts_share_of_use_pct": {
+   "out-hor": 57.4,
+   "out-up": 3.4,
+   "back-hor": 38.3,
+   "back-up": 0.9
+  },
+  "climb_share_of_use_pct": 4.3
+ },
+ "Q1-36_最大安全载荷余量曲线族": {
+  "limited_at_20pct": {
+   "S002-C": {
+    "q_star_kg": 68.86,
+    "dq_drho_kg_per_pct": -1.204,
+    "rho_14kg_pct": 40.8,
+    "rho_empty_pct": 42.09
+   },
+   "S003-C": {
+    "q_star_kg": 68.21,
+    "dq_drho_kg_per_pct": -1.242,
+    "rho_14kg_pct": 40.52,
+    "rho_empty_pct": 41.96
+   },
+   "S012-C": {
+    "q_star_kg": 68.12,
+    "dq_drho_kg_per_pct": -1.236,
+    "rho_14kg_pct": 40.41,
+    "rho_empty_pct": 41.76
+   },
+   "S004-C": {
+    "q_star_kg": 63.7,
+    "dq_drho_kg_per_pct": -1.401,
+    "rho_14kg_pct": 37.8,
+    "rho_empty_pct": 39.2
+   },
+   "S008-C": {
+    "q_star_kg": 58.9,
+    "dq_drho_kg_per_pct": -1.587,
+    "rho_14kg_pct": 35.27,
+    "rho_empty_pct": 36.71
+   },
+   "S008-B": {
+    "q_star_kg": 28.8,
+    "dq_drho_kg_per_pct": -0.58,
+    "rho_14kg_pct": 35.27,
+    "rho_empty_pct": 40.16
+   }
+  },
+  "groups": [
+   [
+    "S002-C",
+    "S003-C",
+    "S012-C"
+   ],
+   [
+    "S004-C"
+   ],
+   [
+    "S008-C"
+   ],
+   [
+    "S008-B"
+   ]
+  ],
+  "same_area_both_types_14kg_pct": {
+   "area": "S008",
+   "B": 35.2663,
+   "C": 35.2678
+  }
+ },
+ "Q1-22a_架次高度时间剖面": {
+  "sortie": "Q1-S004-01",
+  "type": "C",
+  "area": "S004",
+  "duration_min": 38.35,
+  "cruise_alt_m": 398.2,
+  "ground_O01_m": 127.7,
+  "ground_area_m": 228.3,
+  "phase_s": {
+   "prep": 300.0,
+   "load": 180.0,
+   "hand": 396.0,
+   "fly": 1425.1
+  }
+ },
+ "Q1-22b_架次SOC时间曲线": {
+  "rho_pct": 20.0,
+  "key_sortie": "Q1-S004-01",
+  "key_soc_end_pct": 23.1,
+  "soc_end_range_pct": [
+   23.1,
+   73.2
+  ],
+  "margin_above_rho_pct": 3.1,
+  "max_duration_min": 39.5
+ },
+ "Q1-23_往返时间构成条": {
+  "total_time_s": 32776.0,
+  "total_time_h": 9.104,
+  "phase_total_s": {
+   "prep": 5400.0,
+   "load": 2400.0,
+   "hand": 5688.0,
+   "fly": 19288.0
+  },
+  "phase_share_pct": {
+   "prep": 16.5,
+   "load": 7.3,
+   "hand": 17.4,
+   "fly": 58.8
+  },
+  "ground_share_pct": 41.2,
+  "ground_share_range_pct": [
+   30.3,
+   63.5
+  ],
+  "duration_range_min": [
+   19.8,
+   39.5
+  ],
+  "fixed_per_sortie_s": {
+   "B": {
+    "prep": 300.0,
+    "handover_base": 150.0
+   },
+   "C": {
+    "prep": 300.0,
+    "handover_base": 180.0
+   }
+  }
+ },
+ "Q1-43_一致性指纹矩阵": {
+  "areas": 15,
+  "configs": 6,
+  "exact_all_match_main": true,
+  "exact_all_match_other_configs": true,
+  "nonzero_cells": 22,
+  "areas_differ": {
+   "heur_ffd": [
+    "S002",
+    "S003",
+    "S009",
+    "S010",
+    "S011",
+    "S012",
+    "S013",
+    "S014",
+    "S015"
+   ],
+   "heur_swap": [
+    "S002",
+    "S003"
+   ],
+   "heur_ls": []
+  },
+  "max_energy_dev_pct": {
+   "heur_ffd": 79.81,
+   "heur_swap": 2.46,
+   "heur_ls": 0.0
+  },
+  "max_time_dev_pct": {
+   "heur_ffd": 8.85,
+   "heur_swap": 0.16,
+   "heur_ls": 0.0
+  },
+  "total_energy_gap_pct": {
+   "heur_ffd": 27.03,
+   "heur_swap": 0.69,
+   "heur_ls": 0.0
+  }
+ },
+ "Q1-37_临界余量刻度尺": {
+  "order": [
+   "S008",
+   "S004",
+   "S012",
+   "S003",
+   "S002",
+   "S015",
+   "S009",
+   "S014",
+   "S005",
+   "S013",
+   "S010",
+   "S007",
+   "S006",
+   "S001",
+   "S011"
+  ],
+  "full_load_limited_at_20pct": [
+   "S002-C",
+   "S003-C",
+   "S004-C",
+   "S008-B",
+   "S008-C",
+   "S012-C"
+  ],
+  "min_rho_14kg": {
+   "S008-A": 30.08,
+   "S004-A": 32.55,
+   "S003-A": 34.86,
+   "S008-B": 35.27
+  },
+  "min_rho_empty": {
+   "S008-A": 33.32,
+   "S004-A": 35.69,
+   "S008-C": 36.71,
+   "S003-A": 38.02
+  },
+  "negative_rho_full": {
+   "S008-C": -0.47
+  },
+  "range_pct": [
+   -0.47,
+   78.4
+  ]
+ },
+ "Q1-38_抗风极坐标包线": {
+  "worst_sortie": "Q1-S004-01",
+  "plan_envelope_ms": {
+   "head_out_0deg": 1.855,
+   "cross_90deg": 4.185,
+   "tail_out_180deg": 4.816
+  },
+  "min_over_theta_all_at_0deg": true,
+  "head_out_range_ms": [
+   1.855,
+   11.92
+  ],
+  "max_cross_ms": 14.216,
+  "worst_is_min_everywhere": true
+ },
+ "Q1-44_启发式改进瀑布图": {
+  "energy_kwh": {
+   "heur_ffd": 75.1167,
+   "heur_swap": 59.542,
+   "heur_ls": 59.1313
+  },
+  "exact_kwh": 59.1313,
+  "swap_saving_kwh": 15.5747,
+  "ls_saving_kwh": 0.4107,
+  "swap_share_pct": 97.4,
+  "ffd_gap_pct": 27.03,
+  "swap_gap_pct": 0.69,
+  "time_h": {
+   "heur_ffd": 9.3997,
+   "heur_swap": 9.1078,
+   "heur_ls": 9.1044
+  },
+  "sorties": {
+   "heur_ffd": 18,
+   "heur_swap": 18,
+   "heur_ls": 18
+  }
+ },
+ "Q1-45_LP下界证书哑铃图": {
+  "fleets": {
+   "ABC": {
+    "lp_sum": 16.394444444444446,
+    "ceil_sum": 18,
+    "ip_sum": 18,
+    "global_ceil": 17,
+    "all_tight": true,
+    "n_fractional": 3
+   },
+   "B": {
+    "lp_sum": 32.0,
+    "ceil_sum": 35,
+    "ip_sum": 35,
+    "global_ceil": 32,
+    "all_tight": true,
+    "n_fractional": 6
+   },
+   "A": {
+    "lp_sum": 48.5,
+    "ceil_sum": 52,
+    "ip_sum": 52,
+    "global_ceil": 49,
+    "all_tight": true,
+    "n_fractional": 7
+   }
+  },
+  "C_only_equals_mixed": true
+ },
+ "Q1-46_求解耗时点图": {
+  "instances": 150,
+  "fits_loglog": {
+   "heur_ffd": {
+    "slope": 0.72,
+    "max_s": 3.075005952268839e-05,
+    "median_s": 5.62501372769475e-06
+   },
+   "heur_swap": {
+    "slope": 0.64,
+    "max_s": 3.541703335940838e-05,
+    "median_s": 7.562513928860426e-06
+   },
+   "heur_ls": {
+    "slope": 1.4,
+    "max_s": 0.0011086249724030495,
+    "median_s": 1.1166499461978674e-05
+   },
+   "label_dp": {
+    "slope": 3.35,
+    "max_s": 1.517439791932702,
+    "median_s": 0.0001712494995445013
+   },
+   "ilp_pattern": {
+    "slope": 1.26,
+    "max_s": 0.6921216659247875,
+    "median_s": 0.0036947294720448554
+   },
+   "compact_milp": {
+    "slope": 2.88,
+    "max_s": 49.025771207991056,
+    "median_s": 0.01005010399967432
+   }
+  },
+  "exact_max_s": {
+   "ilp_pattern": 0.6921216659247875,
+   "label_dp": 1.517439791932702,
+   "compact_milp": 49.025771207991056
+  },
+  "slowest": {
+   "instance": "scale|0.20|x3|ABC|S001",
+   "method": "compact_milp",
+   "runtime_s": 49.025771207991056
+  }
+ },
+ "Q1-47_性能剖面图": {
+  "instances": 150,
+  "families": {
+   "base": 15,
+   "fleet": 45,
+   "rho": 60,
+   "scale": 30
+  },
+  "share_optimal_at_tau1": {
+   "ilp_pattern": 1.0,
+   "label_dp": 1.0,
+   "compact_milp": 1.0,
+   "heur_ffd": 0.4133,
+   "heur_swap": 0.6533,
+   "heur_ls": 0.94
+  },
+  "share_within_1pct": {
+   "ilp_pattern": 1.0,
+   "label_dp": 1.0,
+   "compact_milp": 1.0,
+   "heur_ffd": 0.5533,
+   "heur_swap": 0.8,
+   "heur_ls": 0.9733
+  },
+  "max_finite_ratio": {
+   "ilp_pattern": 1.0,
+   "label_dp": 1.0,
+   "compact_milp": 1.0,
+   "heur_ffd": 1.7981,
+   "heur_swap": 1.2677,
+   "heur_ls": 1.0968
+  },
+  "failures_inf": {
+   "ilp_pattern": 0,
+   "label_dp": 0,
+   "compact_milp": 0,
+   "heur_ffd": 2,
+   "heur_swap": 2,
+   "heur_ls": 2
+  },
+  "compact_milp_failures": []
+ },
+ "Q1-48_实例空间足迹图": {
+  "instances": 45,
+  "stage_counts": {
+   "FFD 即为最优": 19,
+   "换型后达到最优": 7,
+   "局部搜索后达到最优": 10,
+   "三阶段后差距 < 0.1%": 5,
+   "三阶段后差距 ≥ 0.1%": 4
+  },
+  "ls_gap_pct_nonopt": {
+   "scale|0.20|x2|ABC|S001": 2.777,
+   "scale|0.20|x2|ABC|S002": 9.683,
+   "scale|0.20|x2|ABC|S003": 9.443,
+   "scale|0.20|x3|ABC|S001": 1.471,
+   "scale|0.20|x3|ABC|S002": 0.014,
+   "scale|0.20|x3|ABC|S003": 0.014,
+   "scale|0.20|x3|ABC|S004": 0.009,
+   "scale|0.20|x3|ABC|S008": 0.029,
+   "scale|0.20|x3|ABC|S012": 0.014
+  },
+  "stage_by_scale": {
+   "0": {
+    "1": 6,
+    "2": 7,
+    "3": 6
+   },
+   "1": {
+    "1": 7,
+    "2": 0,
+    "3": 0
+   },
+   "2": {
+    "1": 2,
+    "2": 5,
+    "3": 3
+   },
+   "3": {
+    "1": 0,
+    "2": 0,
+    "3": 5
+   },
+   "4": {
+    "1": 0,
+    "2": 3,
+    "3": 1
+   }
+  },
+  "extra_sortie_instances": [
+   "scale|0.20|x2|ABC|S001",
+   "scale|0.20|x3|ABC|S001"
+  ],
+  "base_ffd_fail_areas": [
+   "S002",
+   "S003",
+   "S009",
+   "S010",
+   "S011",
+   "S012",
+   "S013",
+   "S014",
+   "S015"
+  ]
+ },
+ "Q1-39_各架次抗风能力棒棒糖图": {
+  "min": {
+   "sortie": "Q1-S004-01",
+   "w_ms": 1.855
+  },
+  "max": {
+   "sortie": "Q1-S011-01",
+   "w_ms": 11.92
+  },
+  "level_counts": {
+   "5级": 7,
+   "3级": 6,
+   "4级": 2,
+   "6级": 2,
+   "2级": 1
+  },
+  "binding_direction_all_head_out": true,
+  "median_ms": 7.95
+ },
+ "Q1-40_能耗裕度条带图": {
+  "delta_star_pct": 4.015,
+  "binding_sortie": "Q1-S004-01",
+  "delta_pct": {
+   "Q1-S004-01": 4.02,
+   "Q1-S008-01": 9.66,
+   "Q1-S003-02": 11.02,
+   "Q1-S002-02": 11.86,
+   "Q1-S003-01": 15.11,
+   "Q1-S012-01": 16.26,
+   "Q1-S002-01": 17.93,
+   "Q1-S015-01": 38.68,
+   "Q1-S014-01": 49.51,
+   "Q1-S005-01": 51.58,
+   "Q1-S009-01": 52.65,
+   "Q1-S013-01": 75.37,
+   "Q1-S010-01": 75.52,
+   "Q1-S007-01": 87.63,
+   "Q1-S001-02": 113.63,
+   "Q1-S001-01": 119.36,
+   "Q1-S006-01": 146.34,
+   "Q1-S011-01": 197.96
+  },
+  "z95_cv_pct": {
+   "2%": 3.29,
+   "4%": 6.58,
+   "6%": 9.87,
+   "8%": 13.16
+  },
+  "sorties_below_z95cv": {
+   "2%": 0,
+   "4%": 1,
+   "6%": 2,
+   "8%": 4
+  },
+  "rho_eff_at_delta_star_pct": 23.088
+ },
+ "Q1-41_机会约束相图": {
+  "delta_bounds_pct": [
+   4.015,
+   9.664,
+   20.529,
+   21.023,
+   21.902,
+   21.936,
+   22.658,
+   23.586
+  ],
+  "rho_breaks_pct": [
+   23.088,
+   27.05,
+   33.626,
+   33.897,
+   34.374,
+   34.392,
+   34.778,
+   35.268
+  ],
+  "table_points": {
+   "cv2%_conf90%": 18,
+   "cv2%_conf95%": 18,
+   "cv2%_conf99%": 19,
+   "cv4%_conf90%": 19,
+   "cv4%_conf95%": 19,
+   "cv4%_conf99%": 19,
+   "cv6%_conf90%": 19,
+   "cv6%_conf95%": 20,
+   "cv6%_conf99%": 20,
+   "cv8%_conf90%": 20,
+   "cv8%_conf95%": 20,
+   "cv8%_conf99%": 20
+  },
+  "plan_feasible_points": 2
+ },
+ "Q1-42_参数敏感性龙卷风图": {
+  "base": {
+   "sorties": 18,
+   "energy_kwh": 59.1313
+  },
+  "order_top_to_bottom": [
+   "L0",
+   "LF",
+   "eta",
+   "m0",
+   "clear",
+   "rho"
+  ],
+  "variants": {
+   "rho-10%": {
+    "sorties": 18,
+    "dE_pct": 0.0,
+    "mix": "B9,C9"
+   },
+   "rho+10%": {
+    "sorties": 18,
+    "dE_pct": 0.0,
+    "mix": "B9,C9"
+   },
+   "rho-20%": {
+    "sorties": 18,
+    "dE_pct": 0.0,
+    "mix": "B9,C9"
+   },
+   "rho+20%": {
+    "sorties": 19,
+    "dE_pct": 3.28,
+    "mix": "B10,C9"
+   },
+   "eta-10%": {
+    "sorties": 18,
+    "dE_pct": 0.48,
+    "mix": "B9,C9"
+   },
+   "eta+10%": {
+    "sorties": 18,
+    "dE_pct": -0.39,
+    "mix": "B9,C9"
+   },
+   "eta-20%": {
+    "sorties": 18,
+    "dE_pct": 1.08,
+    "mix": "B9,C9"
+   },
+   "eta+20%": {
+    "sorties": 18,
+    "dE_pct": -0.72,
+    "mix": "B9,C9"
+   },
+   "L0-10%": {
+    "sorties": 19,
+    "dE_pct": 10.9,
+    "mix": "B10,C9"
+   },
+   "L0+10%": {
+    "sorties": 18,
+    "dE_pct": -6.09,
+    "mix": "B9,C9"
+   },
+   "L0-20%": {
+    "sorties": 22,
+    "dE_pct": 32.89,
+    "mix": "B13,C9"
+   },
+   "L0+20%": {
+    "sorties": 18,
+    "dE_pct": -11.37,
+    "mix": "B9,C9"
+   },
+   "LF-10%": {
+    "sorties": 18,
+    "dE_pct": 3.17,
+    "mix": "B9,C9"
+   },
+   "LF+10%": {
+    "sorties": 18,
+    "dE_pct": -2.82,
+    "mix": "B9,C9"
+   },
+   "LF-20%": {
+    "sorties": 19,
+    "dE_pct": 9.81,
+    "mix": "B10,C9"
+   },
+   "LF+20%": {
+    "sorties": 18,
+    "dE_pct": -5.36,
+    "mix": "B9,C9"
+   },
+   "m0-10%": {
+    "sorties": 18,
+    "dE_pct": -0.31,
+    "mix": "B9,C9"
+   },
+   "m0+10%": {
+    "sorties": 18,
+    "dE_pct": 0.31,
+    "mix": "B9,C9"
+   },
+   "m0-20%": {
+    "sorties": 18,
+    "dE_pct": -0.61,
+    "mix": "B9,C9"
+   },
+   "m0+20%": {
+    "sorties": 18,
+    "dE_pct": 0.61,
+    "mix": "B9,C9"
+   },
+   "clear-10%": {
+    "sorties": 18,
+    "dE_pct": -0.1,
+    "mix": "B9,C9"
+   },
+   "clear+10%": {
+    "sorties": 18,
+    "dE_pct": 0.1,
+    "mix": "B9,C9"
+   },
+   "clear-20%": {
+    "sorties": 18,
+    "dE_pct": -0.2,
+    "mix": "B9,C9"
+   },
+   "clear+20%": {
+    "sorties": 18,
+    "dE_pct": 0.2,
+    "mix": "B9,C9"
+   }
   }
  }
 }
