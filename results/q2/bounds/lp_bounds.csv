@@ -1,0 +1,7 @@
+﻿bound,objective,zero_tardy,c_cap,note,status,lp_value,int_bound,int_status,best_known,gap_lp_pct,gap_int_pct,iterations,columns,runtime_s,c_value,binding_ub_rows
+a_sorties,sorties,False,,容量松弛：架次数,optimal,9.872368421052633,10.0,too_many_columns（取整）,23.0,57.076659038901596,56.52173913043478,17,8652,2.88,,0
+b_energy,energy,False,,容量松弛：总能耗,optimal,56.28900397932477,56.28900397932477,too_many_columns,64.98,13.374878455948346,13.374878455948346,10,3677,1.54,,0
+c_makespan,makespan,False,,容量松弛：完成时间（无人机、电池总占用）,optimal,5362.116863780161,5362.116863780161,too_many_columns,6238.0,14.041089070532847,14.041089070532847,2,1016,0.33,5362.116863780161,3
+c0_makespan_ontime,makespan,True,,零延误：完成时间（加截止时刻运力约束）,optimal,5362.116863780163,5362.116863780163,too_many_columns,6238.0,14.041089070532816,14.041089070532816,4,971,0.67,5362.116863780163,3
+b0_energy_ontime_cap,energy,True,6238.0,零延误且完成时间 ≤ 6238 s：总能耗,optimal,61.95129644754079,61.95129644754079,too_many_columns,64.98,4.660978073960006,4.660978073960006,3,1220,0.47,,2
+a0_sorties_ontime_cap,sorties,True,6238.0,零延误且完成时间 ≤ 6238 s：架次数,optimal,19.72435899375944,20.0,too_many_columns（取整）,23.0,14.241917418437211,13.043478260869565,6,3377,1.04,,2
