@@ -1,7 +1,7 @@
 """问题一 F 组：方法验证（Q1-43 ~ Q1-48）。
 
-方法配色全组固定（见 METHODS）：模式 ILP（思路 1，本文主方法）金黄 ◆；标签 DP（思路 2）玫瑰 ▼；
-紧凑 MILP（思路 3）长春花蓝 ⬟；启发式三个阶段（思路 4）为由浅到深的暖灰（FFD ✕、+换型 ✚、+局部搜索 ⬢）。
+方法配色全组固定（见 METHODS）：模式 ILP（主方法）金黄 ◆；标签 DP玫瑰 ▼；
+紧凑 MILP长春花蓝 ⬟；启发式三个阶段为由浅到深的暖灰（FFD ✕、+换型 ✚、+局部搜索 ⬢）。
 本组图里不出现机型，因此不用机型的 ▲■● 标记。
 """
 from __future__ import annotations
@@ -24,9 +24,9 @@ from q1.calc_validation import EXACT, HEUR, instances, lp_bounds
 _HEUR_FILL = {"heur_ffd": "#DDD8D0", "heur_swap": "#BDB6AA", "heur_ls": "#978F82"}
 _HEUR_LINE = {"heur_ffd": "#A59E92", "heur_swap": "#7E776B", "heur_ls": "#57514A"}
 METHODS = {
-    "ilp_pattern": ("模式 ILP（思路 1）", "ours", "D"),
-    "label_dp": ("标签 DP（思路 2）", "alt", "v"),
-    "compact_milp": ("紧凑 MILP（思路 3）", "peri", "p"),
+    "ilp_pattern": ("模式 ILP", "ours", "D"),
+    "label_dp": ("标签 DP", "alt", "v"),
+    "compact_milp": ("紧凑 MILP", "peri", "p"),
     "heur_ffd": ("启发式：FFD", None, "X"),
     "heur_swap": ("启发式：FFD + 换型", None, "P"),
     "heur_ls": ("启发式：FFD + 换型 + 局部搜索", None, "h"),
@@ -114,7 +114,7 @@ def q1_43():
                 solid_capstyle="butt")
     # 块标题
     top = rows[0][0]
-    ax.text(-8.9, top + 1.25, "主配置：混合机队，字典序 架次 → 能耗 → 时间", ha="left", va="center", fontsize=8,
+    ax.text(-8.9, top + 1.25, "主配置：混合机队，架次 → 能耗 → 时间", ha="left", va="center", fontsize=8,
             color="#3A3A3A")
     ax.text(-8.9, y_b2 + 1.25, "其他 5 种配置：精确方法与模式 ILP 的一致性", ha="left", va="center", fontsize=8,
             color="#3A3A3A")
@@ -176,7 +176,7 @@ def q1_44():
     for x, yv in ((0, e["heur_ffd"]), (1, e["heur_swap"]), (2, e["heur_ls"])):     # 台阶连线
         ax.plot([x + w / 2, x + 1 - w / 2], [yv, yv], color="#9A9489", lw=0.6, ls=(0, (2, 1.5)), zorder=2)
     ax.axhline(e_opt, color=pal.line["ours"], lw=0.9, ls=(0, (4, 2)), zorder=2.5)
-    ax.text(2.0, e_opt - 0.6, f"精确最优 {e_opt:.2f}\n（模式 ILP）", color=pal.line["ours"], fontsize=7, ha="center",
+    ax.text(2.0, e_opt - 0.6, f"精确最优 {e_opt:.2f}", color=pal.line["ours"], fontsize=7, ha="center",
             va="top", linespacing=1.15)
     lab = dict(ha="center", fontsize=7.5, color="#3A3A3A")
     ax.text(0, e["heur_ffd"] + 0.4, f"{e['heur_ffd']:.2f}", va="bottom", **lab)
@@ -209,7 +209,7 @@ def q1_44():
 # ---------------------------------------------------------------------------
 # Q1-45 LP 下界证书哑铃图
 # ---------------------------------------------------------------------------
-_FLEETS = [("ABC", "混合机队（推荐）", "ours", "D"), ("B", "只用 B 型", "B", "s"), ("A", "只用 A 型", "A", "^")]
+_FLEETS = [("ABC", "混合机队", "ours", "D"), ("B", "只用 B 型", "B", "s"), ("A", "只用 A 型", "A", "^")]
 
 
 def q1_45():
@@ -252,7 +252,7 @@ def q1_45():
     hollow = tuple(Line2D([], [], ls="", marker=mk, ms=5, mfc="white", mec=pal.line[r], mew=0.9) for _, _, r, mk in _FLEETS)
     solid = tuple(Line2D([], [], ls="", marker=mk, ms=5, mfc=pal.fill[r], mec=pal.line[r], mew=0.9) for _, _, r, mk in _FLEETS)
     gap = Line2D([], [], color="#D9D4CC", lw=2.6)
-    fig.legend([hollow, solid, gap], ["架次数线性松弛下界 LP", "整数最优（各区均等于 ⌈LP⌉）", "取整缺口"],
+    fig.legend([hollow, solid, gap], ["线性松弛下界 LP", "整数最优 = ⌈LP⌉", "取整缺口"],
                loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, borderaxespad=0,
                prop=FontProperties(family=FAM_CEIL, size=7.5),
                handler_map={tuple: HandlerTuple(ndivide=None, pad=0.3)}, handlelength=3.2, columnspacing=1.6)
@@ -291,7 +291,7 @@ def q1_46():
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlim(2.6, 52)
     ax.set_ylim(1e-6, 2e2)
-    ax.set_xlabel("服务区货箱数（实例规模）")
+    ax.set_xlabel("服务区货箱数")
     ax.set_ylabel("单区求解耗时 / s")
     P.light_grid(ax, axis="y")
     handles = [Line2D([], [], ls="-", lw=1.1, marker=mstyle(m, pal)[2], ms=5, mfc=mstyle(m, pal)[0],
@@ -358,9 +358,9 @@ def q1_47():
     for sp in ("top", "right"):
         ins.spines[sp].set_visible(False)
     ins.patch.set_facecolor("white")
-    ins.text(0.02, 0.97, "顶部放大（纵轴 98%–100%）", transform=ins.transAxes, ha="left", va="top", fontsize=6.5,
+    ins.text(0.02, 0.97, "顶部放大", transform=ins.transAxes, ha="left", va="top", fontsize=6.5,
              color="#6B6B6B")
-    ax.set_xlabel("性能比 τ（方法能耗 / 同实例精确最优能耗）")
+    ax.set_xlabel("性能比 τ")
     ax.set_ylabel("τ 以内的实例比例")
     P.light_grid(ax, axis="y")
     handles = [Line2D([], [], color=mstyle(m, pal)[0] if m == "ilp_pattern" else mstyle(m, pal)[1],
@@ -424,7 +424,7 @@ def q1_48():
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlim(20, 520)
     ax.set_ylim(2.4, 8.7)
-    ax.set_xlabel("服务区需求质量 / kg（原始需求 ×1、×2、×3）")
+    ax.set_xlabel("服务区需求质量 / kg")
     ax.set_ylabel("单程水平距离 / km")
     handles = [Line2D([], [], ls="", marker="o", ms=6, mfc=c, mec=ec, mew=0.8, label=lab)
                for c, ec, lab in zip(cols, edges, _STAGE, strict=True)]

@@ -15,7 +15,7 @@ from common import io
 TYPES = ["A", "B", "C"]
 KINDS = ["MED", "WAT", "FOD", "HYG"]
 KIND_CN = {"MED": "医疗", "WAT": "饮用水", "FOD": "食品", "HYG": "卫生用品"}
-FLEET_CN = {"mixed": "混合（推荐）", "only_A": "只用 A 型", "only_B": "只用 B 型", "only_C": "只用 C 型"}
+FLEET_CN = {"mixed": "混合机队", "only_A": "只用 A 型", "only_B": "只用 B 型", "only_C": "只用 C 型"}
 
 
 # ---------------------------------------------------------------------------

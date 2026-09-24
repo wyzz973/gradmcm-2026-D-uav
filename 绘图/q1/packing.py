@@ -58,7 +58,7 @@ def q1_15():
     P.light_grid(mx, axis="x")
     handles = [Rectangle((0, 0), 1, 1, fc=pal.fill[k], ec="none", label=KIND_FULL[k]) for k in D.KINDS]
     handles += [Line2D([], [], ls="", marker="o", ms=3.0, mfc="#3A3A3A", mec="none", label="首批箱"),
-                Rectangle((0, 0), 1, 1, fc="white", ec="#4A4A4A", lw=1.1, label="带硬时限（首批或医疗）")]
+                Rectangle((0, 0), 1, 1, fc="white", ec="#4A4A4A", lw=1.1, label="有硬时限")]
     fig.legend(handles=handles, labels=[h.get_label() for h in handles], loc="outside upper center", ncol=6,
                fontsize=7.5, handlelength=1.2, handleheight=1.0, columnspacing=1.2, borderaxespad=0.2)
     by_area = bx_all.groupby("area_id").agg(n=("box_id", "size"), kg=("weight_kg", "sum"))
@@ -115,7 +115,7 @@ def q1_16():
     ticks = np.arange(0, total + 1e-9, 100)
     ax.set_xticks(ticks)
     ax.spines["bottom"].set_bounds(0, total)
-    ax.set_xlabel("各区需求质量（按列宽累计）/ kg")
+    ax.set_xlabel("累计需求质量 / kg")
     handles = [Rectangle((0, 0), 1, 1, fc=pal.fill[k], ec="none", label=KIND_FULL[k]) for k in D.KINDS]
     ax.legend(handles=handles, loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=7.5, handlelength=1.2,
               handleheight=1.0, labelspacing=0.6, borderaxespad=0)
@@ -188,7 +188,7 @@ def q1_17():
     types = [t for t in D.TYPES if t in set(rows.type)]
     kind_type_legend(ax, pal, types=types, bbox=(0.0, 1.02, 0.47, 0.035 * (len(types) + 1)))
     handles = [Line2D([], [], color="#4A4A4A", lw=1.1, label="最大载货质量"),
-               Line2D([], [], color="#4A4A4A", lw=1.1, ls=(0, (1.6, 1.2)), label="最大安全载荷（受能量限制）")]
+               Line2D([], [], color="#4A4A4A", lw=1.1, ls=(0, (1.6, 1.2)), label="最大安全载荷")]
     ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, 1.02), fontsize=7.5, borderaxespad=0,
               handlelength=1.6, labelspacing=0.35)
     stats = {"sorties": n, "total_kg": float(rows.weight.sum()), "mix": rows.type.value_counts().to_dict(),
@@ -241,7 +241,7 @@ def q1_18():
     ax.set_ylabel("容积利用率 / %")
     handles = [Line2D([], [], ls="", marker=pal.extra["markers"][t], ms=5.5, mfc=pal.fill[t], mec=pal.line[t],
                       label=f"只用 {t} 型") for t in D.TYPES]
-    handles.append(Line2D([], [], ls="", marker="o", ms=5.5, mfc="white", mec="#6B6B6B", label="能量受限区（按 q* 计）"))
+    handles.append(Line2D([], [], ls="", marker="o", ms=5.5, mfc="white", mec="#6B6B6B", label="能量受限区"))
     for n in (1, 10, 20):
         handles.append(Line2D([], [], ls="", marker="o", ms=np.sqrt(area(n)), mfc="#D9D5CE", mec="#9A9186", mew=0.6,
                               label=f"{n} 架次"))
@@ -265,7 +265,7 @@ def q1_18():
 # ---------------------------------------------------------------------------
 def q1_19():
     """装载模式云图：732 个可行装载模式在质量—体积平面上的位置（同坐标合并）；三机型容量框与其对角线；
-    远区 C 型能量上限带；推荐方案所用模式用金色圆环标出（环大小 = 使用次数）。右上内嵌 A/B 区域放大。"""
+    远区 C 型能量上限带；最优方案所用模式用金色圆环标出（环大小 = 使用次数）。右上内嵌 A/B 区域放大。"""
     import pandas as pd
     from matplotlib.patches import Rectangle as Rect
 
@@ -320,10 +320,10 @@ def q1_19():
     _count_labels(ins, [(w, v, n) for (t, w, v), n in used.items() if t != "C"], allpts, pal)
     handles = [Line2D([], [], ls="", marker=pal.extra["markers"][t], ms=4.5, mfc=pal.fill[t], mec=pal.line[t],
                       label=f"{t} 型可行模式") for t in D.TYPES]
-    handles += [Line2D([], [], color="#6B6B6B", lw=1.0, label="容量框（最大载货质量 × 最大容积）"),
-                Line2D([], [], color="#6B6B6B", lw=0.6, ls=(0, (1.2, 1.6)), label="对角线（其上容积先满）"),
+    handles += [Line2D([], [], color="#6B6B6B", lw=1.0, label="容量框"),
+                Line2D([], [], color="#6B6B6B", lw=0.6, ls=(0, (1.2, 1.6)), label="对角线"),
                 Line2D([], [], ls="", marker="o", ms=8, mfc="none", mec=pal.line["ours"], mew=1.3,
-                       label="推荐方案所用模式（×使用次数）")]
+                       label="所用模式（×次数）")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=3, center=True, fontsize=7.5,
                  columnspacing=1.2)
     stats = {"patterns": int(len(pat)), "by_type": pat.groupby("type_id").size().to_dict(),
@@ -337,7 +337,7 @@ def q1_19():
 
 
 def _count_labels(ax, items, pts, pal):
-    """给推荐模式圆环标使用次数：在圆环外 8 个方位中挑一个不压数据点、不压其他标签的位置（白色描边）。
+    """给最优方案所用模式圆环标使用次数：在圆环外 8 个方位中挑一个不压数据点、不压其他标签的位置（白色描边）。
 
     items = [(w, v, n), ...]；pts = 该坐标区全部数据点的 (x, y) 数组。
     """
@@ -740,7 +740,7 @@ def q1_22():
     ax.set_xlabel("自架次开始的时间 / min")
     ax.set_xticks(np.arange(0, xmax + 1, 5))
     P.light_grid(ax, axis="y")
-    handles = [Line2D([], [], color=pal.line[key.type_id], lw=1.5, label=f"{key.sortie_id.replace('Q1-', '')}\n（返航 SOC 最低）"),
+    handles = [Line2D([], [], color=pal.line[key.type_id], lw=1.5, label=f"{key.sortie_id.replace('Q1-', '')}（最低）"),
                Line2D([], [], color=pal.fill["C"], lw=0.8, label="其余 C 型架次"),
                Line2D([], [], color=pal.fill["B"], lw=0.8, label="其余 B 型架次"),
                Rectangle((0, 0), 1, 1, fc=pal.fill["band"], ec=pal.ref, lw=0.6, ls=(0, (4, 2.5)),

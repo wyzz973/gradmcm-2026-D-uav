@@ -109,17 +109,17 @@ def q1_08():
     P.light_grid(ax, axis="y")
     handles = [_type_handle(pal, t) for t in D.TYPES]
     handles += [Patch(fc="#DDD8D1", ec="none", label=f"色带：爬升 {h_lo:.0f}–{h_hi:.0f} m"),
-                Line2D([], [], color="#6B645C", lw=1.3, label=f"实线：爬升 {h_mid:.0f} m（中位数）"),
+                Line2D([], [], color="#6B645C", lw=1.3, label=f"实线：中位爬升 {h_mid:.0f} m"),
                 Line2D([], [], ls="", marker="o", ms=4.8, mfc="white", mec="#555555", mew=0.9, label="空心：可满载"),
                 Line2D([], [], ls="", marker="o", ms=4.8, mfc="#BDB6AC", mec="#555555", mew=0.9,
                        label="实心：受能量限制")]
     _fig_legend(fig, handles, ncol=4)
     # 两段的含义（只在 C 型曲线上标一次）
-    ax.text(0.35, 82.2, "水平段：最大载货质量限制（q* = Q）", fontsize=7, color=MUTED, va="bottom")
+    ax.text(0.35, 82.2, "水平段：载重限制", fontsize=7, color=MUTED, va="bottom")
     qc = CP.qstar("C", d, h_mid)
     qn = np.nan_to_num(qc, nan=-99)
     i1, i2 = int(np.argmin(np.abs(qn - 52))), int(np.argmin(np.abs(qn - 32)))
-    _label_along(ax, d, qc, i1, i2, "下降段：返航能量限制", offset_pt=10, fontsize=7, color=MUTED)
+    _label_along(ax, d, qc, i1, i2, "下降段：能量限制", offset_pt=10, fontsize=7, color=MUTED)
     lim_cells = {f"{a}-{t}": round(float(r.q_star_kg), 2) for (a, t), r in qs.iterrows() if not r.q_star_is_Q}
     stats = {"climb_m": {"min": h_lo, "median": h_mid, "max": h_hi}, "ref_dz_m": CP.ref_dz(),
              "elbow_km_at_median_climb": elbow, "empty_reach_km_at_median_climb": reach,
@@ -170,8 +170,8 @@ def q1_09():
     handles = [Line2D([], [], color=pal.line[t], lw=1.3, ls=styles[t], label=f"{t} 型满载边界") for t in D.TYPES]
     handles += [Line2D([], [], color="#3F3F3F", lw=0.9, label="C 型空载可达边界"),
                 Line2D([], [], ls=(0, (4, 3)), color="#6B645C", lw=0.6, label="C 型最大安全载荷等值线"),
-                Line2D([], [], ls="", marker="o", ms=5, mfc=pal.fill["C"], mec=pal.line["C"], label="服务区（C 型受能量限制）"),
-                Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec="#3A3A3A", label="服务区（C 型可满载）")]
+                Line2D([], [], ls="", marker="o", ms=5, mfc=pal.fill["C"], mec=pal.line["C"], label="C 型受限服务区"),
+                Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec="#3A3A3A", label="C 型可满载服务区")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=4, center=True, fontsize=7)
     P.colorbar(fig, cf, ax, ticks=[0, 20, 40, 60, 80], label="C 型载荷缺口 / kg")
     at0 = {t: float(dd[0][np.argmax(D.full_load_margin(t, dd[0], hh[0], back_offset_m=dz) > 0)]) for t in D.TYPES}
@@ -278,7 +278,7 @@ def q1_11():
     ax.set_xticks([20, 25, 30, 40, 50, 60, 70, 80])
     ax.set_xlabel("最大安全载荷 q* / kg")
     handles = [Line2D([], [], color=pal.line[t], lw=0.8, ls=(0, (4, 2.5)), marker=pal.extra["markers"][t], ms=5,
-                      mfc="white", mec=pal.line[t], mew=0.9, label=f"{t} 型（竖虚线：Q = {Qs[t]:.0f} kg）")
+                      mfc="white", mec=pal.line[t], mew=0.9, label=f"{t} 型，Q = {Qs[t]:.0f} kg")
                for t in D.TYPES]
     handles += [Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec="#555555", mew=0.9, label="空心：可满载"),
                 Line2D([], [], ls=(0, (1.2, 1.2)), color="#555555", lw=1.0, marker="o", ms=5, mfc="#BDB6AC",
@@ -337,8 +337,8 @@ def q1_12():
     axes[0].tick_params(axis="y", labelsize=7.5)
     axes[0].set_ylim(-0.7, len(order) - 0.3)
     g = "#6B6B6B"
-    handles = [Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec=g, mew=0.9, label="最大安全载荷 q*（连续上限）"),
-               Line2D([], [], ls="", marker="o", ms=5, mfc="#BDB6AC", mec=g, mew=0.9, label="实际可装最大质量（货箱组合）"),
+    handles = [Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec=g, mew=0.9, label="最大安全载荷 q*"),
+               Line2D([], [], ls="", marker="o", ms=5, mfc="#BDB6AC", mec=g, mew=0.9, label="实际最大装载"),
                Line2D([], [], color=g, lw=1.6, label="箱重颗粒度与容积造成的损失"),
                Line2D([], [], color="#A39B90", lw=1.0, ls=(0, (2.2, 1.6)), label="需求不足：该区货物总量小于 q*，可一次装完")]
     _fig_legend(fig, handles, ncol=2, columnspacing=2.5)
@@ -455,10 +455,10 @@ def q1_14():
     ax.spines["bottom"].set_visible(False)
     ax.set_ylabel("往返能耗 / 电池能量 %")
     P.light_grid(ax, axis="y")
-    handles = [Line2D([], [], color=cq, lw=1.1, label="等载荷线（去程载荷 q）"),
-               Line2D([], [], color=cd, lw=0.9, ls=(0, (4, 2)), label="等距离线（单程距离 d）"),
+    handles = [Line2D([], [], color=cq, lw=1.1, label="等载荷线 q"),
+               Line2D([], [], color=cd, lw=0.9, ls=(0, (4, 2)), label="等距离线 d"),
                Line2D([], [], ls="", marker="D", ms=4.2, mfc=pal.fill["ours"], mec=pal.line["ours"], mew=0.8,
-                      label="与 1 − ρ 线的交点（该距离的 q*）"),
+                      label="与 1 − ρ 的交点 = q*"),
                Line2D([], [], ls="", marker="o", ms=4.8, mfc="white", mec=cq, mew=0.9, label="服务区满载：可行"),
                Line2D([], [], ls="", marker="o", ms=4.8, mfc=pal.fill[t], mec=cq, mew=0.9, label="服务区满载：超出 1 − ρ"),
                Patch(fc=pal.fill["band"], ec=pal.line["band"], lw=0.5, label=f"返航安全余量 ρ = {100 * rho:.0f}%"),

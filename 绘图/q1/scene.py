@@ -26,7 +26,7 @@ LABEL_OFFSET = {
 
 
 def q1_01():
-    """研究区分层设色晕渲地形 + 推荐方案直达航线（线色 = 巡航海拔，线宽 = 架次数）；右侧上下两条色条。"""
+    """研究区分层设色晕渲地形 + 最优方案直达航线（线色 = 巡航海拔，线宽 = 架次数）；右侧上下两条色条。"""
     fig, ax, pal = P.figure("q1", (160, 132))
     ext = geo.basemap(ax)
     nd = D.nodes()
@@ -62,10 +62,10 @@ def q1_01():
     handles = [
         Line2D([], [], ls="", marker="*", ms=10, mfc=pal.fill["ours"], mec="#3A3A3A", mew=0.7, label="调度中心 O01"),
         Line2D([], [], ls="", marker="o", ms=3.2 + 0.055 * 25, mfc="white", mec="#2F2F2F", mew=0.9,
-               label="服务区（面积表示需求）"),
+               label="服务区（面积∝需求）"),
         Line2D([], [], ls="", marker="^", ms=4.2, mfc="#4A443C", mec="white", mew=0.5, label="航线最高地形像元"),
-        Line2D([], [], color=cmap(0.6), lw=1.3, label="推荐方案 1 架次"),
-        Line2D([], [], color=cmap(0.6), lw=2.6, label="推荐方案 2 架次"),
+        Line2D([], [], color=cmap(0.6), lw=1.3, label="1 架次航线"),
+        Line2D([], [], color=cmap(0.6), lw=2.6, label="2 架次航线"),
         Line2D([], [], color=geo.BOUNDARY, lw=1.0, label="镇龙乡边界"),
         Line2D([], [], color=geo.WATER_LINE, lw=0.8, label="河流"),
         Line2D([], [], color=geo.ROAD_MAJOR, lw=0.75, label="主要道路"),
@@ -130,7 +130,7 @@ def q1_02():
     ax.spines["bottom"].set_bounds(0, xmax)
     ax.set_xlabel("距 O01 的水平距离 / km")
     ax.set_xticks(np.arange(0, 9, 1))
-    handles = [Line2D([], [], color="#9A9186", lw=0.6, label="沿线 DEM（经过像元）"),
+    handles = [Line2D([], [], color="#9A9186", lw=0.6, label="沿线地形"),
                Line2D([], [], color="#5B544C", lw=0.8, label="飞行剖面：爬升—巡航—下降"),
                Line2D([], [], ls="", marker="^", ms=4, mfc="#4A443C", mec="white", label="航线最高地形像元")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=3, center=True)
@@ -353,7 +353,7 @@ def q1_05():
                 Line2D([], [], color="#3F3F3F", lw=0.8, ls=(0, (1.2, 1.3)), label=f"C 型一箱饮用水（{water:.0f} kg）边界"),
                 Line2D([], [], color="#3F3F3F", lw=0.8, label="C 型空载可达边界"),
                 Patch(fc=pal.fill["infeasible"], ec=pal.line["infeasible"], hatch="////", lw=0.4, label="空载也无法往返"),
-                Line2D([], [], ls="", marker="o", ms=4.6, mfc=pal.fill["C"], mec=pal.line["C"], label="服务区（C 型受能量限制）"),
+                Line2D([], [], ls="", marker="o", ms=4.6, mfc=pal.fill["C"], mec=pal.line["C"], label="C 型受限服务区"),
                 Line2D([], [], ls="", marker="*", ms=9, mfc=pal.fill["ours"], mec="#3A3A3A", mew=0.7, label="调度中心 O01")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=3, center=True, fontsize=7,
                  handlelength=2.0, columnspacing=1.2)

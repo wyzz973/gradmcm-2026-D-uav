@@ -68,7 +68,7 @@ def _max_wind(e_out, e_back, e_up, v, cap, theta, n_scan=2000):
 
 
 def wind_envelope(step_deg: float = 1.0) -> pd.DataFrame:
-    """推荐方案各架次的抗风包线：每个风向 θ（0–360°，步长 step_deg）下可承受的最大稳定风速。"""
+    """最优方案各架次的抗风包线：每个风向 θ（0–360°，步长 step_deg）下可承受的最大稳定风速。"""
     key = {"step": step_deg, "plan": _mtime("q1_plan_mixed_lex.csv"), "v": 2}
 
     def compute():
@@ -135,7 +135,7 @@ def _solve_variant(target: str, factor: float) -> dict:
 
 
 def tornado(fracs=(0.10, 0.20)) -> pd.DataFrame:
-    """逐个参数乘以 (1 ∓ f) 重解推荐口径（混合机队、架次→能耗→时间），f 取 fracs 中各值；另含基准行。"""
+    """逐个参数乘以 (1 ∓ f) 重解最优方案口径（混合机队、架次→能耗→时间），f 取 fracs 中各值；另含基准行。"""
     fracs = tuple(float(f) for f in fracs)
     key = {"fracs": fracs, "params": [p[2] for p in PARAMS], "data": _mtime("q1_plan_mixed_lex.csv"), "v": 2}
 

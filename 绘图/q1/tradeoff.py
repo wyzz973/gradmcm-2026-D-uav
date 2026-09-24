@@ -17,8 +17,8 @@ from q1 import data as D
 
 # 方案 → (配色角色, 标记, 名称)；mixed_time 与 mixed_lex 完全相同，不重复画
 PLANS = {
-    "mixed_lex": ("ours", "D", "推荐方案"),
-    "mixed_energy": ("alt", "D", "能耗优先方案"),
+    "mixed_lex": ("ours", "D", "最优方案"),
+    "mixed_energy": ("alt", "D", "能耗最低方案"),
     "only_A": ("A", "^", "只用 A 型"),
     "only_B": ("B", "s", "只用 B 型"),
     "only_C": ("C", "o", "只用 C 型"),
@@ -101,7 +101,7 @@ def q1_24():
         sp.set_visible(True)
         sp.set_color("#9A9A9A")
         sp.set_linewidth(0.6)
-    ins.text(0.03, 0.96, "Pareto 前沿（放大）", transform=ins.transAxes, fontsize=7, color=SUB, va="top")
+    ins.text(0.03, 0.96, "Pareto 前沿放大", transform=ins.transAxes, fontsize=7, color=SUB, va="top")
     ax.indicate_inset_zoom(ins, edgecolor="#9A9A9A", lw=0.6, alpha=1)
     stats = {pid: {"sorties": int(S.loc[pid, "sorties"]), "energy_kwh": round(float(S.loc[pid, "energy_kwh"]), 4),
                    "time_h": round(float(S.loc[pid, "time_h"]), 4)} for pid in PLANS}
@@ -145,7 +145,7 @@ def _draw_simplex(ax, pal, part, grid=True):
 
 
 def q1_25():
-    """权重空间分解：三目标（各除以推荐方案的目标值）加权和最小时，单纯形上哪个 Pareto 解最优。
+    """权重空间分解：三目标（各除以最优方案的目标值）加权和最小时，单纯形上哪个 Pareto 解最优。
 
     点线为按 Pareto 前沿极差归一化（最有利于能耗优先方案）时的分界；放大图中虚线为按 6 个方案极差归一化时的分界。
     """
@@ -181,9 +181,9 @@ def q1_25():
     ex, ey = _tern(1 / 3, 1 / 3, 1 / 3)
     ax.plot(ex, ey, ls="", marker="o", ms=5, mfc="white", mec=INK, mew=0.9, zorder=6)
     ax.text(ex + 0.03, ey, "等权重", fontsize=7.5, va="center", ha="left", color=INK, zorder=6)
-    ax.text(0.5, 0.17, f"推荐方案最优\n占权重空间 {100 * (1 - parts['pct']['p2_area_frac']):.2f}%", ha="center",
+    ax.text(0.5, 0.17, f"18 架次方案最优\n占权重空间 {100 * (1 - parts['pct']['p2_area_frac']):.2f}%", ha="center",
             va="center", fontsize=8, color=pal.line["ours"], linespacing=1.3, zorder=6)
-    ax.text(0.5, fy0 - 0.018, f"点线：按前沿极差归一化时的分界\n（此时推荐方案仍占 {100 * (1 - fr['p2_area_frac']):.0f}%）",
+    ax.text(0.5, fy0 - 0.018, f"点线：按前沿极差归一化\n18 架次方案占 {100 * (1 - fr['p2_area_frac']):.0f}%",
             fontsize=6.8, color=SUB, ha="center", va="top", linespacing=1.2, zorder=6)
     ax.set_xlim(-0.22, 1.22)
     ax.set_ylim(-0.16, H + 0.07)
@@ -209,10 +209,10 @@ def q1_25():
         sp.set_color("#9A9A9A")
         sp.set_linewidth(0.6)
     ax.indicate_inset_zoom(ins, edgecolor="#9A9A9A", lw=0.6, alpha=1)
-    handles = [Patch(fc=_alpha(pal.fill["ours"], 0.30), ec="none", label="推荐方案（18 架次）最优"),
-               Patch(fc=_alpha(pal.fill["alt"], 0.60), ec="none", label="能耗优先方案（19 架次）最优"),
-               Line2D([], [], color=INK, lw=1.0, label="分界：各目标除以推荐方案的值"),
-               Line2D([], [], color=INK, lw=0.8, ls=(0, (4, 2)), label="分界：按 6 个方案的极差归一化")]
+    handles = [Patch(fc=_alpha(pal.fill["ours"], 0.30), ec="none", label="18 架次方案最优"),
+               Patch(fc=_alpha(pal.fill["alt"], 0.60), ec="none", label="19 架次方案最优"),
+               Line2D([], [], color=INK, lw=1.0, label="分界：以 18 架次方案为基准归一化"),
+               Line2D([], [], color=INK, lw=0.8, ls=(0, (4, 2)), label="分界：按 6 个方案极差归一化")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=2, center=True, fontsize=7.2,
                  columnspacing=1.0, handlelength=1.8, pad=0.0)
     d = pp.iloc[1].to_numpy() - pp.iloc[0].to_numpy()
@@ -246,12 +246,12 @@ def q1_26():
     ax.annotate(f"S008 由 1×C 改 2×B\n能耗 {_num(e19 - e18, 3)} kWh", xy=(kmin + 1, e19), xytext=(kmin + 2.2, e18 - 0.01),
                 fontsize=7.2, color=INK, ha="left", va="center", linespacing=1.2,
                 arrowprops=dict(arrowstyle="-|>", color="#8A8A8A", lw=0.6, shrinkA=2, shrinkB=4, mutation_scale=6))
-    ax.text(kshow - 0.2, e19 + 0.012, f"K ≥ {kmin + 1} 后不再下降（已算至 K = {int(ep.K.max())}）", fontsize=7,
+    ax.text(kshow - 0.2, e19 + 0.012, f"K ≥ {kmin + 1} 后不再下降", fontsize=7,
             color=SUB, ha="right", va="bottom")
     ax.set_ylim(58.99, 59.17)
     ax.set_yticks([59.0, 59.05, 59.1, 59.15])
     ax.set_ylabel("最小总能耗 / kWh")
-    ax.text((15.5 + kmin - 0.5) / 2, 59.08, f"不可行\n（至少\n{kmin} 架次）", fontsize=7, color=SUB, ha="center",
+    ax.text((15.5 + kmin - 0.5) / 2, 59.08, "不可行", fontsize=7, color=SUB, ha="center",
             va="center", linespacing=1.15, bbox=dict(fc="white", ec="none", pad=1.2), zorder=3)
     # 下：时间
     th, tl = sub.t_min / 3600, sub.t_at_emin / 3600
@@ -284,7 +284,7 @@ def q1_26():
 # Q1-27 差异显式矩阵
 # ---------------------------------------------------------------------------
 def q1_27():
-    """3 目标 × 15 区：推荐方案是否达到该区各目标的最小值（✓），未达到的格写相对差；底行为各区 Pareto 点。"""
+    """3 目标 × 15 区：最优方案是否达到该区各目标的最小值（✓），未达到的格写相对差；底行为各区 Pareto 点。"""
     fig, ax, pal = P.figure("q1", (160, 72), layout=None)
     fr = io.q1_table("q1_pareto_area.csv")
     rec = io.q1_table("q1_plans_by_area.csv")
@@ -310,7 +310,7 @@ def q1_27():
                 ax.text(j + 0.5, y + 0.5, f"+{100 * gap / m:.1f}%", ha="center", va="center", fontsize=6.6,
                         color="#7A3A5C", zorder=2)
                 gaps[f"{a}_{c}"] = {"gap": round(float(gap), 4), "pct": round(float(100 * gap / m), 3)}
-        # Pareto 点：推荐方案所选的为金色，其余为玫瑰色
+        # Pareto 点：最优方案所选的为金色，其余为玫瑰色
         pts = f.sort_values("sorties")
         xs = j + 0.5 + 0.24 * (np.arange(len(pts)) - (len(pts) - 1) / 2)
         for x, (_, p) in zip(xs, pts.iterrows(), strict=True):
@@ -339,9 +339,9 @@ def q1_27():
     for sp in ax.spines.values():
         sp.set_visible(False)
     handles = [Line2D([], [], color=pal.line["ours"], lw=1.2, label="达到该区该目标的最小值"),
-               Patch(fc=rose, ec="none", label="高于该区最小值（格内为相对差）"),
+               Patch(fc=rose, ec="none", label="高于该区最小值"),
                Line2D([], [], ls="", marker="D", ms=4.6, mfc=pal.fill["ours"], mec=pal.line["ours"],
-                      label="推荐方案所选的 Pareto 点"),
+                      label="所选 Pareto 点"),
                Line2D([], [], ls="", marker="D", ms=4.6, mfc=pal.fill["alt"], mec=pal.line["alt"],
                       label="该区另一个 Pareto 点")]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=4, fontsize=7.2,
@@ -373,7 +373,7 @@ def q1_28():
         _mk(ax, 0, y, "ours", "D", pal, ms=6.5, z=4)
         _mk(ax, v, y, "alt", "D", pal, ms=6.5, z=5)
         txt = (f"{_num(v, 0 if abs(v - round(v)) < 1e-9 else 1)}%" if abs(v) >= 10
-               else f"{_num(v, 2)}%（唯一减少的一项）")
+               else f"{_num(v, 2)}%")
         ax.text(max(v, 0) + 3.2, y, txt, fontsize=7.5, ha="left", va="center", color=pal.line["alt"])
     ax.set_yticks(ys, [rows[k][0] for k in order])
     ax.tick_params(axis="y", length=0)
@@ -384,9 +384,9 @@ def q1_28():
     ax.set_ylim(-0.6, len(rows) - 0.4)
     P.light_grid(ax, axis="x")
     handles = [Line2D([], [], ls="", marker="D", ms=6, mfc=pal.fill["ours"], mec=pal.line["ours"],
-                      label="1×C（推荐方案在 S008 的选择）"),
+                      label="1×C"),
                Line2D([], [], ls="", marker="D", ms=6, mfc=pal.fill["alt"], mec=pal.line["alt"],
-                      label="2×B（能耗优先方案的选择）")]
+                      label="2×B")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=2, center=True, fontsize=7.5)
     stats = {r[0]: {"1xC": round(float(base[r[1]]), 4), "2xB": round(float(alt[r[1]]), 4),
                     "pct": round(float(vals[i]), 3)} for i, r in enumerate(rows)}
@@ -478,7 +478,7 @@ def q1_30():
     sec.set_yticks([60, 65, 70])
     sec.tick_params(labelsize=8)
     P.light_grid(ax, axis="y")
-    ax.text(n - 0.2, 0.45, f"其余 {len(zero)} 区（{'、'.join(zero)}）两方案相同", fontsize=7, color=SUB,
+    ax.text(n - 0.2, 0.45, f"其余 {len(zero)} 区两方案相同", fontsize=7, color=SUB,
             ha="right", va="center")
     handles = [Patch(fc=pal.fill["B"], ec=pal.line["B"], lw=0.6, label="改用 B 型的服务区节能"),
                Patch(fc=pal.fill["ours"], ec=pal.line["ours"], lw=0.6, label="混合方案合计节能")]
@@ -534,7 +534,7 @@ def q1_31():
 # Q1-32 能耗—时间"汇率"
 # ---------------------------------------------------------------------------
 def q1_32():
-    """两阶段充电下单架次能耗与充电时间的关系（线），叠推荐方案 18 个架次（标记）；斜率即每 kWh 折合的电池占用。"""
+    """两阶段充电下单架次能耗与充电时间的关系（线），叠最优方案 18 个架次（标记）；斜率即每 kWh 折合的电池占用。"""
     from uavr.physics.charging import charge_time_s
 
     fig, ax, pal = P.figure("q1", (107, 74))
@@ -567,10 +567,10 @@ def q1_32():
                       ms=4.5, mfc=pal.fill[t], mec=pal.line[t],
                       label=f"{t} 型：{rate.loc[t, 'sec_per_kwh']:.0f} s/kWh，固定 {rate.loc[t, 'fixed_charge_s']:.0f} s")
                for t in D.TYPES]
-    handles += [Line2D([], [], color="#6B6B6B", lw=0.8, ls=(0, (1.2, 1.4)), label="快充段外推（截距 = 固定时间）"),
+    handles += [Line2D([], [], color="#6B6B6B", lw=0.8, ls=(0, (1.2, 1.4)), label="快充段外推"),
                 Line2D([], [], ls="", marker="|", ms=7, mec="#6B6B6B", mew=1.2, label="ρ = 20% 时的单架次能耗上限")]
     ax.legend(handles=handles, loc="lower right", fontsize=7.2, borderaxespad=0.3, handlelength=2.2,
-              title="标记：推荐方案的 18 个架次", title_fontsize=7.2)
+              title="标记：18 个架次", title_fontsize=7.2)
     stats = {t: {"sec_per_kwh": round(float(rate.loc[t, "sec_per_kwh"]), 2),
                  "fixed_charge_s": round(float(rate.loc[t, "fixed_charge_s"]), 1),
                  "E_max_kwh": round((1 - rho) * float(tp.loc[t, "energy_kwh"]), 3),

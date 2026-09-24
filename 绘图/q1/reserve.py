@@ -55,8 +55,8 @@ def q1_33():
             fontsize=7, color=pal.line["A"], va="bottom", ha="center", linespacing=1.15)
     ax.text(0.6, label_y["only_A"] + 1.6, "只用 A 型", color=pal.line["A"], fontsize=8, va="bottom")
     ax.text(0.6, label_y["only_B"] + 1.6, "只用 B 型", color=pal.line["B"], fontsize=8, va="bottom")
-    ax.text(0.6, label_y["mixed"] + 1.6, "混合机队（推荐）", color=pal.line["ours"], fontsize=8, va="bottom")
-    ax.text(0.6, label_y["only_C"] - 1.6, "只用 C 型（与混合机队架次相同）", color=pal.line["C"], fontsize=8, va="top")
+    ax.text(0.6, label_y["mixed"] + 1.6, "混合机队", color=pal.line["ours"], fontsize=8, va="bottom")
+    ax.text(0.6, label_y["only_C"] - 1.6, "只用 C 型（与混合机队重合）", color=pal.line["C"], fontsize=8, va="top")
     ax.axvline(20, color=pal.ref, lw=0.8, ls=(0, (4, 2.5)), zorder=2)
     ax.text(20.35, 60.2, "当前 ρ = 20%", fontsize=7.5, color="#555555", va="top")
     ax.annotate(f"首个断点 {first_break:.2f}%", xy=(first_break, 18.4), xytext=(first_break + 1.2, 26.5),
@@ -371,9 +371,9 @@ def q1_37():
     handles = [Line2D([], [], color=pal.line[t], lw=1.1, marker=mk[t], ms=3.8, mfc=pal.line[t], mec=pal.line[t],
                       label=f"{t} 型") for t in D.TYPES]
     grey = "#5A5A5A"
-    handles += [Line2D([], [], ls="", marker="o", ms=3.8, mfc=grey, mec=grey, label="满载临界（以下可满载）"),
+    handles += [Line2D([], [], ls="", marker="o", ms=3.8, mfc=grey, mec=grey, label="满载临界"),
                 Line2D([], [], ls="", marker="|", ms=6, mec=grey, mew=1.1, label="一箱饮用水 14 kg 临界"),
-                Line2D([], [], ls="", marker="o", ms=3.8, mfc="white", mec=grey, mew=0.8, label="空载临界（以上到不了）"),
+                Line2D([], [], ls="", marker="o", ms=3.8, mfc="white", mec=grey, mew=0.8, label="空载临界"),
                 Line2D([], [], color=pal.ref, lw=0.8, ls=(0, (4, 2.5)), label="当前 ρ = 20%")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=4, center=True, fontsize=7.5,
                  columnspacing=1.2)
@@ -449,7 +449,7 @@ def q1_38():
     handles = [Line2D([], [], color=pal.line["C"], lw=0.8, label="C 型架次（右半圆）"),
                Line2D([], [], color=pal.line["B"], lw=0.8, label="B 型架次（左半圆）"),
                Patch(fc=pal.fill["ours"], alpha=0.45, ec=pal.line["ours"], lw=1.0,
-                     label=f"全部架次都能安全往返\n（边界即最紧架次 {worst.replace('Q1-', '')}）"),
+                     label="全部架次可安全往返"),
                Patch(fc="#F3F1ED", ec="#D9D5CE", lw=0.5, label="蒲福风级分带")]
     ax.legend(handles=handles, loc="center left", bbox_to_anchor=(1.12, 0.5), fontsize=7.5, borderaxespad=0,
               labelspacing=0.9)
@@ -502,15 +502,15 @@ def q1_39():
     ax.set_ylim(-0.7, n - 0.3)
     ax.set_xticks([0] + [lo for _, lo in BEAUFORT if lo < xmax] + [xmax])
     ax.set_xticklabels([f"{v:g}" for v in [0] + [lo for _, lo in BEAUFORT if lo < xmax] + [xmax]])
-    ax.set_xlabel("可承受的最大稳定风速（最不利风向：去程逆风）/ (m/s)")
+    ax.set_xlabel("可承受的最大逆风风速 / (m/s)")
     first = w.iloc[0]
-    ax.annotate(f"方案整体只能承受 {first.w_max_ms:.2f} m/s 的去程逆风（{first.beaufort.replace('<3级', '2级')}）",
+    ax.annotate(f"最紧架次仅 {first.w_max_ms:.2f} m/s（{first.beaufort.replace('<3级', '2级')}）",
                 xy=(first.w_max_ms, n - 1), xytext=(first.w_max_ms + 1.2, n - 1), ha="left", va="center",
                 fontsize=7.5, color="#555555",
                 arrowprops=dict(arrowstyle="-|>", color="#8A8A8A", lw=0.6, shrinkA=1, shrinkB=4, mutation_scale=6))
     handles = [Line2D([], [], color=pal.line[t], lw=1.0, marker=mk[t], ms=4.8, mfc=pal.fill[t], mec=pal.line[t],
                       label=f"{t} 型架次") for t in ("B", "C")]
-    handles += [Patch(fc="#F3F1ED", ec="none", label="蒲福风级分带（顶部为级别）")]
+    handles += [Patch(fc="#F3F1ED", ec="none", label="蒲福风级")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=3, pad=0.07)
     lv = w.beaufort.replace("<3级", "2级").value_counts().to_dict()
     stats = {"min": {"sortie": first.sortie_id, "w_ms": round(float(first.w_max_ms), 3)},
@@ -548,7 +548,7 @@ def q1_40():
                 zorder=3)
     dstar = float(rows.delta.iloc[0])
     ax.axvline(dstar, color=pal.line["ours"], lw=0.9, ls=(0, (4, 2.5)), zorder=1.5)
-    ax.text(dstar * 1.06, n - 1.0, f"方案鲁棒半径 δ* = {dstar:.2f}%（由 {rows.sortie.iloc[0].replace('Q1-', '')} 决定）",
+    ax.text(dstar * 1.06, n - 1.0, f"δ* = {dstar:.2f}%（{rows.sortie.iloc[0].replace('Q1-', '')}）",
             ha="left", va="center", fontsize=7.5, color=pal.line["ours"])
     cvs = io.q1_table("q1_robust_chance.csv").cv.unique()
     z95 = float(norm.ppf(0.95))
@@ -562,7 +562,7 @@ def q1_40():
     ax.xaxis.set_major_locator(FixedLocator([2, 5, 10, 20, 50, 100, 200]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    ax.set_xlabel("可承受的能耗相对偏差 δ / %（对数轴）")
+    ax.set_xlabel("可承受的能耗相对偏差 δ / %")
     ax.set_yticks(range(n), [s.replace("Q1-", "") for s in rows.sortie[::-1]])
     ax.tick_params(axis="y", length=0, labelsize=7.5)
     ax.spines["left"].set_visible(False)
@@ -572,7 +572,7 @@ def q1_40():
     top.xaxis.set_major_locator(FixedLocator([22, 25, 30, 40, 50, 60, 70]))
     top.xaxis.set_minor_locator(NullLocator())
     top.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    top.set_xlabel("等效返航余量阈值 / %（即该架次返航 SOC）", fontsize=8.5, color="#555555")
+    top.set_xlabel("等效返航余量 / %", fontsize=8.5, color="#555555")
     top.tick_params(labelsize=7.5, colors="#555555")
     P.light_grid(ax, axis="x")
     handles = [Line2D([], [], color=pal.line[t], lw=1.0, marker=mk[t], ms=4.8, mfc=pal.fill[t], mec=pal.line[t],
@@ -663,9 +663,9 @@ def q1_41():
     ax.set_ylim(z.min(), z.max())
     ax.set_xlim(0, 10)
     ax.set_xlabel("能耗变异系数 cv / %")
-    ax.set_ylabel("置信水平 1 − α（概率刻度）")
+    ax.set_ylabel("置信水平 1 − α")
     handles = [Line2D([], [], color=pal.line["ours"], lw=1.1, label=f"z·cv = δ* = {100 * deltas[0]:.2f}%"),
-               Line2D([], [], color="#BDBDBD", lw=0.8, label="架次跳变边界（z·cv = 常数）"),
+               Line2D([], [], color="#BDBDBD", lw=0.8, label="架次跳变边界"),
                Line2D([], [], ls="", marker="o", ms=4.2, mfc="white", mec="#3A3A3A", mew=0.7, label="结果表中的 12 个情景"),
                Patch(fc=pal.fill["infeasible"], ec=pal.line["infeasible"], hatch="////", lw=0, label="整题不可行")]
     P.legend_top(ax, handles=handles, labels=[h.get_label() for h in handles], ncol=4, center=True, fontsize=7.5)
@@ -681,7 +681,7 @@ _PARAM_TEX = {"rho": "返航安全余量 ρ", "eta": "爬升效率 η", "L0": "�
 
 
 def q1_42():
-    """龙卷风图：逐个参数乘以 (1 ± 10%)（深色）与 (1 ± 20%)（浅色）后重解推荐口径，横轴为总能耗相对基准的变化；
+    """龙卷风图：逐个参数乘以 (1 ± 10%)（深色）与 (1 ± 20%)（浅色）后重解最优方案口径，横轴为总能耗相对基准的变化；
     架次数变化直接标在条端。按 ±10% 下的最大影响排序。"""
     from q1 import calc_reserve as CR
 
@@ -716,7 +716,7 @@ def q1_42():
     hi = max(tor.de.max(), 1) * 1.15
     ax.set_xlim(lo - 3, hi + 3)
     ax.set_ylim(-0.6, len(order) - 0.4)
-    ax.set_xlabel(f"总能耗相对基准（{base.energy_kwh:.2f} kWh、{base.sorties:.0f} 架次）的变化 / %")
+    ax.set_xlabel("总能耗相对变化 / %")
     P.light_grid(ax, axis="x")
     handles = [Patch(fc=pal.fill["neg"], ec=pal.line["neg"], lw=0.6, label="参数 −10%"),
                Patch(fc=pal.fill["pos"], ec=pal.line["pos"], lw=0.6, label="参数 +10%"),

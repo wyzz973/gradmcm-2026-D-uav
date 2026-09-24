@@ -147,7 +147,7 @@ def split_cost() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# 权重空间划分（两个 Pareto 点：P1 推荐 18 架次、P2 能耗优先 19 架次）
+# 权重空间划分（两个 Pareto 点：P1 最优方案 18 架次、P2 能耗最低方案 19 架次）
 # ---------------------------------------------------------------------------
 def pareto_points() -> pd.DataFrame:
     g = io.q1_table("q1_pareto_global.csv").sort_values("sorties").reset_index(drop=True)
