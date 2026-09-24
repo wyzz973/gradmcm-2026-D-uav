@@ -1,7 +1,9 @@
 """地图公共层（四问共用）：DEM 晕渲底图、乡界、水系、道路、村镇、比例尺、指北针、经纬度刻度。
 
 坐标一律用经纬度（度）作数据坐标，坐标区纵横比设为 1/cos(φ0)，使东西、南北方向的 1 km 等长。
-地形底色用暖灰色系（色板暖灰派生）与晕渲柔光混合；水体用长春花蓝派生色；乡界外整体淡化，突出研究区。
+地形底色默认用淡雅的分层设色（HYPSO：低处浅灰绿 → 中部米黄 → 高处浅赭，高明度、低彩度，在 CIELAB 中平滑插值），
+与晕渲相乘混合；叠加数据栅格的地图用暖灰（tint="warm"），避免与数据色冲突。
+水体用长春花蓝派生色；乡界外整体淡化，突出研究区。
 """
 from __future__ import annotations
 
@@ -19,6 +21,27 @@ from common import io
 
 # 地图专用中性色（由色板暖灰、长春花蓝派生，不占用任何类别色）
 TERRAIN = ["#F8F6F3", "#ECE8E2", "#DDD6CC", "#C9BFB2", "#B3A798"]
+ELEV_RANGE = (100.0, 800.0)                      # 分层设色的高程范围（m），全篇地图统一，色条可比
+
+
+def _hypso_colors(n: int = 256) -> list[str]:
+    """淡雅分层设色：LCh 控制点（高程比例 t, L, C, h°）经 PCHIP 平滑插值；明度高、彩度低，不喧宾夺主。"""
+    from scipy.interpolate import PchipInterpolator
+
+    from style.palettes import lab_to_rgb
+
+    ctrl = np.array([(0.00, 94.0, 12.0, 126.0), (0.22, 93.0, 15.0, 110.0), (0.45, 92.0, 18.0, 94.0),
+                     (0.70, 88.5, 18.0, 78.0), (1.00, 84.0, 15.0, 64.0)])
+    t = np.linspace(0, 1, n)
+    L, Cc, h = (PchipInterpolator(ctrl[:, 0], ctrl[:, k])(t) for k in (1, 2, 3))
+    out = []
+    for Li, Ci, hi in zip(L, Cc, h, strict=True):
+        rgb, _ = lab_to_rgb(Li, Ci * math.cos(math.radians(hi)), Ci * math.sin(math.radians(hi)))
+        out.append(rgb)
+    return out
+
+
+HYPSO = LinearSegmentedColormap.from_list("hypso_soft", _hypso_colors())
 WATER_FILL, WATER_LINE = "#DDE6F5", "#8FA8D8"
 ROAD_MAJOR, ROAD_MINOR = "#B3ABA0", "#CFC9C0"
 BOUNDARY = "#5E574E"
@@ -74,7 +97,7 @@ def dem_crop(extent):
 
 
 def hillshade(ax, extent, cmap=None, vmin=None, vmax=None, vert_exag=4.0, zorder=0, fade_outside=0.55):
-    """DEM 晕渲 + 分层设色（柔光混合）；fade_outside > 0 时乡界外叠白色半透明层淡化。"""
+    """DEM 晕渲 + 分层设色（相乘混合）；fade_outside > 0 时乡界外叠白色半透明层淡化。"""
     z, ext = dem_crop(extent)
     lat0 = 0.5 * (ext[2] + ext[3])
     px = io.scenario().dem.px
@@ -147,10 +170,27 @@ def draw_settlements(ax, inside_only=True, zorder=2.2, size=2.2):
                 label="_legend_settle")
 
 
-def basemap(ax, extent=None, roads=True, water=True, settlements=True, fade_outside=0.55):
-    """常用底图：晕渲地形 + 水系 + 道路 + 村镇 + 乡界。返回使用的范围。"""
+FLAT_SHADE = 0.60 + 0.46 * math.sin(math.radians(40)) ** 1.15   # 平地的晕渲系数（与 hillshade 的混合公式一致）
+
+
+def elevation_mappable():
+    """分层设色对应的 ScalarMappable（给色条用）。色条颜色乘以平地晕渲系数，与图上平坦处的实际颜色一致。"""
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.colors import Normalize
+    cols = np.clip(HYPSO(np.linspace(0, 1, 256))[:, :3] * FLAT_SHADE, 0, 1)
+    return ScalarMappable(norm=Normalize(*ELEV_RANGE), cmap=LinearSegmentedColormap.from_list("hypso_bar", cols))
+
+
+def basemap(ax, extent=None, roads=True, water=True, settlements=True, fade_outside=0.55, tint="hypso"):
+    """常用底图：晕渲地形 + 水系 + 道路 + 村镇 + 乡界。返回使用的范围。
+
+    tint="hypso"：淡雅分层设色（需要高程色条时用 elevation_mappable()）；tint="warm"：暖灰晕渲（叠数据栅格时用）。
+    """
     extent = extent or study_extent()
-    hillshade(ax, extent, fade_outside=fade_outside)
+    if tint == "hypso":
+        hillshade(ax, extent, cmap=HYPSO, vmin=ELEV_RANGE[0], vmax=ELEV_RANGE[1], fade_outside=fade_outside)
+    else:
+        hillshade(ax, extent, fade_outside=fade_outside)
     if water:
         draw_water(ax)
     if roads:
@@ -197,3 +237,23 @@ def north_arrow(ax, loc=(0.95, 0.90), size=0.055, zorder=8):
     ax.add_patch(Polygon([(x, y + h), (x + w, y - 0.1 * h), (x, y + 0.18 * h)], closed=True, fc="white",
                          ec="#333333", lw=0.5, zorder=zorder))
     ax.text(x, y + h * 1.12, "N", ha="center", va="bottom", fontsize=8, zorder=zorder, path_effects=HALO)
+
+
+def side_colorbars(fig, ax, items, x: float = 1.035, width: float = 0.026, gap: float = 0.10, top: float = 0.98,
+                   bottom: float = 0.02):
+    """在坐标区右侧上下排列多个竖直色条（地图常用：航线属性 + 地面高程）。
+
+    items = [(mappable, ticks, label), ...]，自上而下。位置用坐标区比例，保存时紧凑裁边会把它们包含进来。
+    """
+    n = len(items)
+    h = (top - bottom - gap * (n - 1)) / n
+    cbs = []
+    for k, (m, ticks, label) in enumerate(items):
+        y0 = top - (k + 1) * h - k * gap
+        cax = ax.inset_axes([x, y0, width, h])
+        cb = fig.colorbar(m, cax=cax, ticks=ticks)
+        cb.outline.set_visible(False)
+        cb.ax.tick_params(length=0, pad=1.5, labelsize=7.5)
+        cb.set_label(label, fontsize=8)
+        cbs.append(cb)
+    return cbs

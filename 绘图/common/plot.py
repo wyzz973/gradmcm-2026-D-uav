@@ -56,6 +56,17 @@ def figure(question: str, size="S", layout: str | None = "constrained", **kw):
     return fig, ax, pal
 
 
+def subplots(question: str, size="L", nrows: int = 1, ncols: int = 1, layout: str | None = "constrained", **kw):
+    """一张图内的多个坐标区（共享行或列的主图 + 边栏，不是拼子图）。kw 传给 fig.subplots。返回 (fig, axes, pal)。"""
+    pal = theme.use(question)
+    w, h = SIZES[size] if isinstance(size, str) else size
+    fig = plt.figure(figsize=(w * MM, h * MM), layout=layout)
+    if layout == "constrained":
+        fig.get_layout_engine().set(w_pad=1.5 * MM, h_pad=1.5 * MM, wspace=0.02, hspace=0.02)
+    axes = fig.subplots(nrows, ncols, **kw)
+    return fig, axes, pal
+
+
 def fixed_figure(question: str, height_mm: float, width_mm: float = 160, left_mm: float = 24,
                  right_mm: float = 17, bottom_mm: float = 10, top_mm: float = 2, **kw):
     """固定画布与边距的单图（不用自动布局），返回 (fig, ax, pal)。
@@ -278,13 +289,23 @@ def save(fig, question: str, name: str, stats: dict | None = None, formats=("png
                                              or "not compatible with tight_layout" in m)]
     plt.close(fig)
     if stats is not None:
-        sf = out / "stats.json"
-        allstats = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
-        allstats[name] = _jsonable(stats)
-        sf.write_text(json.dumps(allstats, ensure_ascii=False, indent=1), encoding="utf-8")
+        _update_stats(out / "stats.json", name, _jsonable(stats))
     status = "OK" if not issues else "检查: " + "；".join(issues[:8]) + (" …" if len(issues) > 8 else "")
     print(f"[{question}] {name}: {status}")
     return issues
+
+
+def _update_stats(sf, name: str, value) -> None:
+    """读—改—写 stats.json，加文件锁：多个进程同时出图时不丢条目。"""
+    import fcntl
+    with open(sf.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        allstats = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+        allstats[name] = value
+        tmp = sf.with_suffix(".tmp")
+        tmp.write_text(json.dumps(allstats, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(sf)
+        fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def _jsonable(x):

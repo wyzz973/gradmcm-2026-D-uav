@@ -1,3 +1,5 @@
 cache/
 __pycache__/
 output/_预览/
+output/*/stats.lock
+output/*/stats.tmp

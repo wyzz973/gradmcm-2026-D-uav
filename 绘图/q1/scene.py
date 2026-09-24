@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import numpy as np
+from matplotlib.cm import ScalarMappable
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.lines import Line2D
 
@@ -19,7 +20,7 @@ LABEL_OFFSET = {
 
 
 def q1_01():
-    """研究区晕渲地形 + 推荐方案直达航线（线色 = 巡航海拔，线宽 = 架次数）。"""
+    """研究区分层设色晕渲地形 + 推荐方案直达航线（线色 = 巡航海拔，线宽 = 架次数）；右侧上下两条色条。"""
     fig, ax, pal = P.figure("q1", (160, 132))
     ext = geo.basemap(ax)
     nd = D.nodes()
@@ -65,8 +66,10 @@ def q1_01():
     ]
     ax.legend(handles=handles, loc="upper left", fontsize=7, borderpad=0.45, labelspacing=0.36, handlelength=1.8,
               framealpha=0.92)
-    sm = __import__("matplotlib").cm.ScalarMappable(norm=norm, cmap=cmap)
-    P.colorbar(fig, sm, ax, ticks=[250, 300, 350, 400, 450, 500, 550, 600], label="航线巡航海拔 / m", shrink=0.5)
+    sm = ScalarMappable(norm=norm, cmap=cmap)
+    geo.side_colorbars(fig, ax, [(sm, [250, 350, 450, 550], "航线巡航海拔 / m"),
+                                 (geo.elevation_mappable(), [100, 300, 500, 700], "地面高程 / m")],
+                       top=0.94, bottom=0.06, gap=0.12)
     stats = {"extent": [round(v, 4) for v in ext], "cruise_alt_range_m": [float(arcs.cruise_alt_m.min()),
              float(arcs.cruise_alt_m.max())], "d_range_km": [float(arcs.d_m.min() / 1000), float(arcs.d_m.max() / 1000)],
              "two_sortie_areas": [a for a, k in plan.items() if k == 2]}

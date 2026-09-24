@@ -12,7 +12,10 @@ palette_tool 检验要点：
 - 描边色对白底对比度 3.3–4.9:1。
 
 语义角色键（全篇固定）：
-- 机型 A / B / C；物资 MED / WAT / FOD / HYG（只在构成类图中用颜色，机型在这类图里用文字标注）；
+- 机型 A / B / C；物资 MED / WAT / FOD / HYG。
+  · 图中只有物资、没有机型时，物资用 MED 珊瑚、WAT 钢蓝、FOD 金黄、HYG 浅紫四色；
+  · 物资与机型同时出现时（如装箱条带图），颜色的色相表示机型、明度表示物资（extra["kind_shades"]：
+    医疗最深 → 饮用水 → 食品 → 卫生用品最浅），同一张图里一种颜色只表示一种含义，不用文字列标注机型；
 - 方法与方案 ours（本文、推荐、混合机队）/ alt（对照、替代方案）/ base、base2（基线、启发式）；
 - 有符号量 neg / neu / pos；状态 infeasible（不可行，配斜线纹理）、band（强调区域浅底）。
 """
@@ -127,6 +130,13 @@ def smooth_div(neg_hex: str, pos_hex: str, n: int = 257, L_end: float = 45.0, L_
     return left[::-1][:-1] + right
 
 
+def kind_shades(hue_hex: str, Ls=(56.0, 69.0, 80.0, 90.0), chroma: float = 48.0, power: float = 0.75) -> list[str]:
+    """同一色相、明度分级的一组颜色（深 → 浅），彩度随明度平滑变化并整体缩放到色域内。"""
+    _, a0, b0 = hex_to_lab(hue_hex)
+    H = _m.atan2(b0, a0)
+    return _ramp(H, list(Ls), [((97 - L) / 57) ** power for L in Ls], chroma)[0]
+
+
 # ---------------------------------------------------------------------------
 # 用户八色色板与派生色
 # ---------------------------------------------------------------------------
@@ -139,6 +149,9 @@ BLUE_L, CORAL_L, GOLD_L, ROSE_L, MAUVE_L, GREY_L = "#447AB1", "#D24642", "#AD890
 SEQ_BLUE = smooth_seq(BLUE, L_light=97, L_dark=40, chroma=46)
 SEQ_WARM = smooth_seq(CORAL, L_light=97, L_dark=44, chroma=56)
 DIV = smooth_div(BLUE, CORAL, L_end=45, L_mid=97, chroma=(46, 60))
+# 机型色相 × 物资明度（医疗、饮用水、食品、卫生用品：深 → 浅）
+KIND_SHADES = {t: dict(zip(("MED", "WAT", "FOD", "HYG"), kind_shades(h, chroma=c), strict=True))
+               for t, h, c in (("A", MAUVE, 40), ("B", BLUE, 46), ("C", CORAL, 56))}
 
 register(
     "keyan8", "科研八色（用户色板）",
@@ -160,6 +173,6 @@ register(
     },
     cycle=["A", "B", "C"],
     swatches=SWATCHES, swatch_names=SWATCH_NAMES, band_alpha=0.35, seq_warm=SEQ_WARM,
-    markers={"A": "^", "B": "s", "C": "o", "ours": "D"},
+    markers={"A": "^", "B": "s", "C": "o", "ours": "D"}, kind_shades=KIND_SHADES,
     hatches={},
 )
