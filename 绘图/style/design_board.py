@@ -15,14 +15,14 @@ import matplotlib
 import numpy as np
 
 matplotlib.use("Agg")
-import config as C
 import matplotlib.pyplot as plt
-from common import io
-from common import plot as P
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 
+import config as C
+from common import io
+from common import plot as P
 from style import palettes, theme  # noqa: F401  导入 palettes 以注册全部方案
 
 MM = 1 / 25.4

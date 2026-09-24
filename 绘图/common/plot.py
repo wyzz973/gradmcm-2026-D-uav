@@ -21,11 +21,13 @@ import numpy as np
 
 matplotlib.use("Agg")
 logging.getLogger("fontTools").setLevel(logging.ERROR)   # 屏蔽 PDF 子集化宋体时的 “MERG NOT subset” 提示
-import config as C
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 from matplotlib.collections import PathCollection
 from matplotlib.patches import Polygon, Rectangle
+from matplotlib.text import Text
+
+import config as C
 from style import theme
 
 MM = 1 / 25.4
@@ -94,6 +96,11 @@ def _drawn_texts(fig):
     return out
 
 
+def _text_box(t, r):
+    """文字本身的显示框。annotate 的外接框含箭头，箭头本来就指向数据，不应算作“文字压数据”。"""
+    return Text.get_window_extent(t, r)
+
+
 def check_layout(fig, min_gap_px: float = 0.5, check_bounds: bool = True):
     """返回文字重叠与越界问题列表。
 
@@ -103,7 +110,7 @@ def check_layout(fig, min_gap_px: float = 0.5, check_bounds: bool = True):
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     texts = _drawn_texts(fig)
-    boxes = [t.get_window_extent(r) for t in texts]
+    boxes = [_text_box(t, r) for t in texts]
     slanted = [abs(t.get_rotation() % 90) > 1e-6 for t in texts]
     fb = fig.bbox
     issues = []
@@ -208,7 +215,7 @@ def audit_figure(fig):
         pts = visible_points(ax)
         for t in ax.texts:
             if t.get_visible() and t.get_text().strip():
-                n = _inside(pts, t.get_window_extent(r), pad=0.5)
+                n = _inside(pts, _text_box(t, r), pad=0.5)
                 if n:
                     warns.append(f"审查: 文字压数据 {t.get_text()[:12]!r}（{n}）")
 
@@ -301,12 +308,20 @@ def _jsonable(x):
 # ---------------------------------------------------------------------------
 
 def legend_top(ax, ncol: int | None = None, handles=None, labels=None, center: bool = False,
-               pad: float = 0.02, **kw):
-    """图例放在坐标区正上方一行（最常用的“不遮挡数据”位置）。项多时传 ncol 分行。"""
+               pad: float = 0.02, rowmajor: bool = True, **kw):
+    """图例放在坐标区正上方一行（最常用的“不遮挡数据”位置）。项多时传 ncol 分行。
+
+    rowmajor=True 时多行图例按“先行后列”排列（matplotlib 默认先列后行），阅读顺序与传入顺序一致。
+    """
     if handles is None:
         handles, labels = ax.get_legend_handles_labels()
+    handles, labels = list(handles), list(labels)
+    ncol = ncol or len(handles)
+    if rowmajor and ncol < len(handles):
+        order = [i for j in range(ncol) for i in range(j, len(handles), ncol)]
+        handles, labels = [handles[i] for i in order], [labels[i] for i in order]
     loc, x = ("lower center", 0.5) if center else ("lower left", 0.0)
-    return ax.legend(handles, labels, loc=loc, bbox_to_anchor=(x, 1 + pad), ncol=ncol or len(handles),
+    return ax.legend(handles, labels, loc=loc, bbox_to_anchor=(x, 1 + pad), ncol=ncol,
                      borderaxespad=0, **kw)
 
 

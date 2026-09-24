@@ -16,7 +16,7 @@ from matplotlib.colors import LinearSegmentedColormap, to_hex, to_rgb
 MM = 1 / 25.4
 
 # 字体。目标期刊要求无衬线体时（如 Nature、Cell 要求 Arial/Helvetica），改这里并把中文换成黑体。
-# 字体按用户要求：英文 Times New Roman、中文宋体；版式采用用户样图风格（四边闭合坐标框、刻度朝内、图例无框）。
+# 字体按用户要求：英文 Times New Roman、中文宋体。版式：只保留左、下坐标轴（开放式），刻度朝外，图例白底无边框。
 FONTS = {"en": "Times New Roman", "cn": "SimSun", "math": "stix"}
 
 # 版心宽度（mm）：A4 论文正文约 160 mm。投期刊时按期刊栏宽改。
@@ -101,7 +101,7 @@ def _rc(p: Palette, cycle: list) -> dict:
         "xtick.labelsize": fs["tick"],
         "ytick.labelsize": fs["tick"],
         "legend.fontsize": fs["legend"],
-        "legend.frameon": False,                     # 样图风格：图例无底无框，放在图内空白处
+        "legend.frameon": True,                      # 白色不透明底、无边框：网格线与数据不会穿过图例
         "legend.facecolor": "white",
         "legend.edgecolor": "none",
         "legend.framealpha": 1.0,
@@ -115,26 +115,25 @@ def _rc(p: Palette, cycle: list) -> dict:
         "text.color": p.ink,
         "xtick.color": p.ink,
         "ytick.color": p.ink,
-        "axes.linewidth": 0.8,
-        "axes.spines.top": True,
-        "axes.spines.right": True,
+        "axes.linewidth": 0.6,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
         "axes.grid": False,
         "grid.color": p.grid,
         "grid.linewidth": 0.5,
-        "xtick.direction": "in",
-        "xtick.top": True,
-        "ytick.direction": "in",
-        "ytick.right": True,
-        "xtick.major.size": 3.0,
-        "ytick.major.size": 3.0,
-        "xtick.major.width": 0.8,
-        "ytick.major.width": 0.8,
+        "xtick.direction": "out",
+        "ytick.direction": "out",
+        "xtick.major.size": 2.5,
+        "ytick.major.size": 2.5,
+        "xtick.major.width": 0.6,
+        "ytick.major.width": 0.6,
         "xtick.minor.size": 1.5,
         "ytick.minor.size": 1.5,
-        "lines.linewidth": 1.3,
-        "lines.markersize": 4.5,
+        "lines.linewidth": 1.2,
+        "lines.markersize": 4.0,
         "patch.linewidth": 0.5,
         "hatch.linewidth": 0.5,
+        "hatch.color": p.line.get("infeasible", "#867E6F"),   # 斜线纹理统一用“不可行”的暖灰描边色
         "figure.dpi": 150,
         "savefig.dpi": 300,
         "savefig.bbox": "tight",

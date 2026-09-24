@@ -1,13 +1,23 @@
-"""问题一全部图：在 绘图/ 下运行 ``python -m q1.run [编号 ...]``，不带编号则全部重画。"""
+"""问题一全部图：在 绘图/ 下运行 ``uv run --project .. python -m q1.run [编号 ...]``，不带编号则全部重画。"""
+import importlib
 import sys
 
-from q1 import example  # 按类别拆分模块后在这里登记，例如 overview、quality、features
+_NAMES = ["scene", "payload", "packing", "tradeoff", "reserve", "validation"]
 
-MODULES = [example]
+
+def _modules():
+    out = []
+    for n in _NAMES:
+        try:
+            out.append(importlib.import_module(f"q1.{n}"))
+        except ModuleNotFoundError as e:
+            if e.name != f"q1.{n}":
+                raise
+    return out
 
 
 def all_figs():
-    for m in MODULES:
+    for m in _modules():
         yield from m.FIGS
 
 
