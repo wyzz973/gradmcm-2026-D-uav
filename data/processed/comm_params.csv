@@ -1,0 +1,15 @@
+﻿category,param,category_cn,param_cn,symbol,value
+propagation,freq_mhz,传播参数,载波频率（MHz）,f,2400
+propagation,l_sys_db,传播参数,系统损耗（dB）,Lsys,3
+propagation,l_obs_db,传播参数,地形遮挡附加损耗（dB）,Lobs,10
+receiver,rx_sens_dbm,接收参数,接收灵敏度（dBm）,Psens,-98
+receiver,fade_margin_db,接收参数,衰落裕量（dB）,M,8
+UAV,tx_power_dbm,运输无人机,发射功率（dBm）,Pt,20
+UAV,antenna_gain_dbi,运输无人机,天线增益（dBi）,G,3
+RELAY_ACCESS,tx_power_dbm,中继接入端,发射功率（dBm）,Pt,20
+RELAY_ACCESS,antenna_gain_dbi,中继接入端,天线增益（dBi）,G,6
+RELAY_BACKHAUL,tx_power_dbm,中继回传端,发射功率（dBm）,Pt,19
+RELAY_BACKHAUL,antenna_gain_dbi,中继回传端,天线增益（dBi）,G,8
+G01,tx_power_dbm,固定网关 G01,发射功率（dBm）,Pt,27
+G01,antenna_gain_dbi,固定网关 G01,天线增益（dBi）,G,12
+G01,antenna_agl_m,固定网关 G01,天线离地高度（m）,hG,20

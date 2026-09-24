@@ -1,0 +1,60 @@
+{
+ "title": "问题一结果校验：only_B",
+ "passed": true,
+ "items": [
+  {
+   "id": "C1",
+   "item": "每个货箱恰好安排一次",
+   "status": "PASS",
+   "detail": "80/80 箱"
+  },
+  {
+   "id": "C2",
+   "item": "每架次只服务一个服务区，且货箱属于该区",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "C3",
+   "item": "机型有效（A/B/C）",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "C4",
+   "item": "架次质量 ≤ 最大载货质量",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "C5",
+   "item": "架次体积 ≤ 可用装载体积",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "C6",
+   "item": "往返能耗 ≤ (1−ρ)·可用能量（返航 SOC ≥ ρ）",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "C7",
+   "item": "报告的质量、体积、能耗、往返时间、返航 SOC 与独立重算一致",
+   "status": "PASS",
+   "detail": "最大绝对偏差 < 1e-9（时间 < 1e-6 s）"
+  },
+  {
+   "id": "C8",
+   "item": "汇总指标（架次、总能耗、累计作业时间）与逐架次之和一致",
+   "status": "PASS",
+   "detail": "35 架次，68.3507 kWh，15.4604 h"
+  },
+  {
+   "id": "C9",
+   "item": "航段巡航海拔与水平距离：两套独立实现一致",
+   "status": "PASS",
+   "detail": "网格线交点法与 Amanatides–Woo 穿越结果相同"
+  }
+ ]
+}

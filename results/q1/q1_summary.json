@@ -1,0 +1,103 @@
+{
+ "rho": 0.2,
+ "n_patterns": 732,
+ "main": {
+  "plan_id": "mixed_lex",
+  "description": "混合机型，字典序：架次→能耗→时间（推荐方案）",
+  "sorties": 18,
+  "energy_kwh": 59.13129602205464,
+  "time_s": 32776.01574891603,
+  "time_h": 9.104448819143341,
+  "n_B": 9,
+  "n_C": 9
+ },
+ "plans": {
+  "mixed_lex": {
+   "plan_id": "mixed_lex",
+   "description": "混合机型，字典序：架次→能耗→时间（推荐方案）",
+   "sorties": 18,
+   "energy_kwh": 59.13129602205464,
+   "time_s": 32776.01574891603,
+   "time_h": 9.104448819143341,
+   "n_B": 9,
+   "n_C": 9
+  },
+  "mixed_energy": {
+   "plan_id": "mixed_energy",
+   "description": "混合机型，能耗优先",
+   "sorties": 19,
+   "energy_kwh": 59.033942092204114,
+   "time_s": 34439.97740715122,
+   "time_h": 9.56666039087534,
+   "n_B": 11,
+   "n_C": 8
+  },
+  "mixed_time": {
+   "plan_id": "mixed_time",
+   "description": "混合机型，时间优先",
+   "sorties": 18,
+   "energy_kwh": 59.13129602205464,
+   "time_s": 32776.01574891603,
+   "time_h": 9.104448819143341,
+   "n_B": 9,
+   "n_C": 9
+  },
+  "only_A": {
+   "plan_id": "only_A",
+   "description": "只用 A 型",
+   "sorties": 52,
+   "energy_kwh": 112.18015314076406,
+   "time_s": 89325.78041651829,
+   "time_h": 24.81271678236619,
+   "n_A": 52
+  },
+  "only_B": {
+   "plan_id": "only_B",
+   "description": "只用 B 型",
+   "sorties": 35,
+   "energy_kwh": 68.35065705976106,
+   "time_s": 55657.52839633716,
+   "time_h": 15.4604245545381,
+   "n_B": 35
+  },
+  "only_C": {
+   "plan_id": "only_C",
+   "description": "只用 C 型",
+   "sorties": 18,
+   "energy_kwh": 73.93490844547392,
+   "time_s": 33838.75410137371,
+   "time_h": 9.399653917048251,
+   "n_C": 18
+  }
+ },
+ "pareto_global": [
+  {
+   "sorties": 18,
+   "energy_kwh": 59.13129602205464,
+   "time_s": 32776.01574891603,
+   "time_h": 9.104448819143341
+  },
+  {
+   "sorties": 19,
+   "energy_kwh": 59.033942092204114,
+   "time_s": 34439.97740715122,
+   "time_h": 9.56666039087534
+  }
+ ],
+ "lp_bound_sum": 16.394444444444446,
+ "lp_ceil_sum": 18,
+ "timings_s": {
+  "qstar_patterns_s": 0.0018347910372540355,
+  "plans_s": 0.41527133400086313,
+  "pareto_s": 0.5287378330249339,
+  "xval_s": 17.744403082993813,
+  "rho_steps_s": 0.6139223329955712,
+  "total_s": 19.794563750037923
+ },
+ "meta": {
+  "conventions_version": "v1.1",
+  "rho": 0.2,
+  "created": "2026-09-24T21:37:12",
+  "solver": "scipy.optimize.milp (HiGHS)"
+ }
+}

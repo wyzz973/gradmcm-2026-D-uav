@@ -1,0 +1,42 @@
+# 公共口径参数（对应 docs/01_计算口径.md v1.1）
+# 装备、需求、通信等业务参数一律来自原始数据，这里只放"口径常数"和工程参数。
+conventions_version: "v1.1"
+
+paths:
+  # 相对项目根目录（uav_rescue/）
+  raw_root: ".."
+  basic_dir: "数据/无人机应急物资运输基础数据"
+  geo_dir: "数据/镇龙乡地理空间数据/镇龙乡及周边地理数据"
+  html_map: "数据/镇龙乡地理空间数据/镇龙乡地理空间详情地图.html"
+  template: "结果提交模板.xlsx"
+  processed: "data/processed"
+  interim: "data/interim"
+  results: "results"
+  figures: "figures"
+  experiments: "experiments"
+
+physics:
+  g: 9.81                    # m/s²
+  kwh_in_joule: 3600000.0   # 注意：PyYAML 中 3.6e6 会被读成字符串
+  cruise_clearance_m: 50.0   # 巡航海拔 = 经过像元最大 DEM + 50
+  service_op_agl_m: 30.0     # 服务区作业高度 = 地面海拔 + 30
+
+projection:
+  geographic: "EPSG:4326"
+  projected: "EPSG:32649"    # UTM 49N
+
+comm:
+  plan_step_horizontal_m: 5.0
+  plan_step_vertical_m: 1.0
+  check_step_s: 0.5
+
+tolerance:
+  time_s: 0.5
+  energy_kwh: 1.0e-4
+  weight_kg: 1.0e-9
+  volume_m3: 1.0e-9
+
+output:
+  time_decimals: 1
+  energy_decimals: 4
+  soc_decimals: 1

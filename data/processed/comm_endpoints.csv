@@ -1,0 +1,5 @@
+﻿endpoint,tx_power_dbm,antenna_gain_dbi,rx_sens_dbm,fade_margin_db,rx_threshold_dbm
+UAV,20.0,3.0,-98.0,8.0,-90.0
+RELAY_ACCESS,20.0,6.0,-98.0,8.0,-90.0
+RELAY_BACKHAUL,19.0,8.0,-98.0,8.0,-90.0
+G01,27.0,12.0,-98.0,8.0,-90.0

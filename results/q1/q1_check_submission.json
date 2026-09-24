@@ -1,0 +1,18 @@
+{
+ "title": "问题一提交表核对：结果提交.xlsx",
+ "passed": true,
+ "items": [
+  {
+   "id": "X1",
+   "item": "提交表架次数与解一致",
+   "status": "PASS",
+   "detail": "表 18 / 解 18"
+  },
+  {
+   "id": "X2",
+   "item": "逐行内容（服务区、机型、箱号、质量、体积、往返时间、能耗、SOC）与解一致",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

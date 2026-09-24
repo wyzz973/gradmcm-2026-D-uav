@@ -1,0 +1,43 @@
+[project]
+name = "uavr"
+version = "0.1.0"
+description = "2026 研究生数学建模 D 题：山区洪涝灾害下无人机运输与通信协同优化"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "pyproj>=3.6",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+    "highspy>=1.7",
+    "ortools>=9.10",
+    "networkx>=3.2",
+    "tifffile>=2024.1",
+    "shapely>=2.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uavr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

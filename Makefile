@@ -1,0 +1,36 @@
+# 一键命令（在 uav_rescue/ 目录下执行 make <目标>）
+PY := uv run python
+
+.PHONY: help setup data q1 figures-q1 test lint all clean-interim
+
+help:
+	@echo "make setup       创建/同步 Python 环境（uv）"
+	@echo "make data        数据预处理与清洗 → data/processed/（含数据质量报告）"
+	@echo "make q1          问题一：求解 + 交叉验证 + 参数分析 + 校验 + 导出"
+	@echo "make figures-q1  问题一全部图表 → figures/q1/"
+	@echo "make test        运行全部测试"
+	@echo "make lint        代码检查（ruff）"
+	@echo "make all         data → q1 → figures-q1 → test"
+
+setup:
+	uv sync --extra dev
+
+data:
+	$(PY) scripts/prepare_data.py
+
+q1:
+	$(PY) scripts/run_q1.py
+
+figures-q1:
+	$(PY) scripts/make_figures_q1.py
+
+test:
+	uv run pytest
+
+lint:
+	uv run ruff check src tests scripts
+
+all: data q1 figures-q1 test
+
+clean-interim:
+	rm -rf data/interim/* experiments/*

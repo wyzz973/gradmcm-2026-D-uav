@@ -1,0 +1,4 @@
+﻿type_id,type_name,empty_mass_kg,max_payload_kg,max_volume_m3,v_cruise_ms,range_empty_m,range_full_m,energy_kwh,return_soc_min_pct,prep_s,load_per_box_s,handover_base_s,handover_per_box_s,v_climb_ms,v_descent_ms,eta_climb,eta_descent,n_batteries,t_full_s,n_drones,return_soc_min,energy_avail_kwh,mtow_kg,kwh_per_km_empty,kwh_per_km_full
+A,中轻载标准测试多旋翼,70.0,25,0.06,12,25000,20000,4.5,20,300,30,150,30,3.0,2.5,0.72,0,6,1800,4,0.2,3.6,95.0,0.18000000000000002,0.225
+B,中载标准测试多旋翼,65.0,30,0.073,15,28000,16000,4.0,20,300,30,150,30,3.0,2.5,0.72,0,4,2400,2,0.2,3.2,95.0,0.14285714285714288,0.25
+C,重载标准测试多旋翼,69.9,80,0.25,15,26000,12000,8.0,20,300,30,180,36,2.5,2.0,0.72,0,4,3000,2,0.2,6.4,149.9,0.3076923076923077,0.6666666666666666
