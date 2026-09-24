@@ -1,0 +1,6 @@
+#!/bin/sh
+# 提交前检查：对暂存的 Python 文件运行 ruff（不通过则阻止提交）
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.py' | grep -v '^notebooks/' || true)
+[ -z "$files" ] && exit 0
+echo "$files" | tr '\n' '\0' | xargs -0 uv run ruff check || {
+  echo "ruff 检查未通过：请修正后再提交（或 uv run ruff check --fix）"; exit 1; }

@@ -14,6 +14,7 @@ help:
 
 setup:
 	uv sync --extra dev
+	git config core.hooksPath .githooks
 
 data:
 	$(PY) scripts/prepare_data.py
