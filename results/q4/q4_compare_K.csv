@@ -1,0 +1,3 @@
+﻿K,groups,need_total,joint_total,stock_total,redundancy_total,gap_total,max_share,min_share,spread,relay_duplicated_sorties,need_UA,need_UB,need_UC,need_BA,need_BB,need_BC,need_R,need_M,gap_UA,gap_UB,gap_UC,gap_BA,gap_BB,gap_BC,gap_R,gap_M,idle_UA,idle_UB,idle_UC,idle_BA,idle_BB,idle_BC,idle_R,idle_M
+2,"S001,S002,S003,S006,S007,S009,S010,S011,S013,S015 | S004,S005,S008,S012,S014",34,26,30,8,6,0.7358983038441368,0.26410169615586315,0.9435932153765473,3,4,4,3,6,4,5,4,4,0,2,1,0,0,1,2,0,0,0,0,0,0,0,0,2
+3,"S001,S002,S003,S004,S006,S009,S010,S013,S015 | S005,S007,S011 | S008,S012,S014",39,26,30,13,10,0.6387500791626101,0.17085814027271312,1.403675816669691,3,6,4,3,8,4,4,5,5,2,2,1,2,0,0,3,0,0,0,0,0,0,0,0,1

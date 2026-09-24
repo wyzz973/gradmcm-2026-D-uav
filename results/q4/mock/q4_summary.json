@@ -1,0 +1,253 @@
+{
+ "created": "2026-09-25T02:22:20",
+ "source": "results/q4/mock/q3_solution_mock.json",
+ "mock": true,
+ "params": {
+  "beta": 0.5,
+  "weights": "unit",
+  "workload": "busy_h",
+  "orphan_policy": "drop",
+  "random_starts": 30
+ },
+ "instance": {
+  "transport_sorties": 22,
+  "relay_sorties": 3,
+  "orphans": [],
+  "supernodes": [
+   [
+    "S001"
+   ],
+   [
+    "S002"
+   ],
+   [
+    "S003"
+   ],
+   [
+    "S004"
+   ],
+   [
+    "S005"
+   ],
+   [
+    "S006"
+   ],
+   [
+    "S007"
+   ],
+   [
+    "S008"
+   ],
+   [
+    "S009",
+    "S011"
+   ],
+   [
+    "S010",
+    "S013"
+   ],
+   [
+    "S012"
+   ],
+   [
+    "S014"
+   ],
+   [
+    "S015"
+   ]
+  ],
+  "joint_need": {
+   "UA": 4,
+   "UB": 2,
+   "UC": 2,
+   "BA": 6,
+   "BB": 4,
+   "BC": 4,
+   "R": 2,
+   "M": 3
+  },
+  "stock": {
+   "UA": 4,
+   "UB": 2,
+   "UC": 2,
+   "BA": 6,
+   "BB": 4,
+   "BC": 4,
+   "R": 2,
+   "M": 6
+  },
+  "surplus": {
+   "UA": 0,
+   "UB": 0,
+   "UC": 0,
+   "BA": 0,
+   "BB": 0,
+   "BC": 0,
+   "R": 0,
+   "M": 3
+  }
+ },
+ "K": {
+  "2": {
+   "feasible": true,
+   "n_partitions": 4095,
+   "groups": [
+    [
+     "S001",
+     "S005",
+     "S015"
+    ],
+    [
+     "S002",
+     "S003",
+     "S004",
+     "S006",
+     "S007",
+     "S008",
+     "S009",
+     "S010",
+     "S011",
+     "S012",
+     "S013",
+     "S014"
+    ]
+   ],
+   "need": {
+    "UA": 4,
+    "UB": 2,
+    "UC": 3,
+    "BA": 6,
+    "BB": 4,
+    "BC": 5,
+    "R": 3,
+    "M": 5
+   },
+   "gap": {
+    "UA": 0,
+    "UB": 0,
+    "UC": 1,
+    "BA": 0,
+    "BB": 0,
+    "BC": 1,
+    "R": 1,
+    "M": 0
+   },
+   "max_share": 0.74719842389269,
+   "min_share": 0.25280157610730997,
+   "causes": [
+    "C型运输无人机缺 1 架：分组后需求 3（联合 2），冗余 1（峰值错位 1 架），库存富余仅 0",
+    "C型电池缺 1 组：分组后需求 5（联合 4），冗余 1（峰值错位 1 组），库存富余仅 0",
+    "中继无人机缺 1 架：分组后需求 3（联合 2），冗余 1（共享复制 1 架），库存富余仅 0"
+   ],
+   "identities": {
+    "shapley_efficiency": true,
+    "excess_equals_redundancy": true,
+    "redundancy_decomposition": true,
+    "gap_identity": true,
+    "transport_no_duplication": true,
+    "k1_zero_redundancy": true,
+    "subadditive_pairs": true
+   }
+  },
+  "3": {
+   "feasible": true,
+   "n_partitions": 261625,
+   "groups": [
+    [
+     "S001",
+     "S003",
+     "S005",
+     "S008",
+     "S015"
+    ],
+    [
+     "S002",
+     "S004",
+     "S007",
+     "S009",
+     "S011",
+     "S014"
+    ],
+    [
+     "S006",
+     "S010",
+     "S012",
+     "S013"
+    ]
+   ],
+   "need": {
+    "UA": 4,
+    "UB": 3,
+    "UC": 3,
+    "BA": 6,
+    "BB": 4,
+    "BC": 5,
+    "R": 4,
+    "M": 6
+   },
+   "gap": {
+    "UA": 0,
+    "UB": 1,
+    "UC": 1,
+    "BA": 0,
+    "BB": 0,
+    "BC": 1,
+    "R": 2,
+    "M": 0
+   },
+   "max_share": 0.4129031542198851,
+   "min_share": 0.22024291020297926,
+   "causes": [
+    "B型运输无人机缺 1 架：分组后需求 3（联合 2），冗余 1（峰值错位 1 架），库存富余仅 0",
+    "C型运输无人机缺 1 架：分组后需求 3（联合 2），冗余 1（峰值错位 1 架），库存富余仅 0；且有 3 个组都要用到该类资源，超过库存 2，整数不可分必然缺口",
+    "C型电池缺 1 组：分组后需求 5（联合 4），冗余 1（峰值错位 1 组），库存富余仅 0",
+    "中继无人机缺 2 架：分组后需求 4（联合 2），冗余 2（共享复制 2 架），库存富余仅 0；且有 3 个组都要用到该类资源，超过库存 2，整数不可分必然缺口"
+   ],
+   "identities": {
+    "shapley_efficiency": true,
+    "excess_equals_redundancy": true,
+    "redundancy_decomposition": true,
+    "gap_identity": true,
+    "transport_no_duplication": true,
+    "k1_zero_redundancy": true,
+    "subadditive_pairs": true
+   }
+  }
+ },
+ "xval": {
+  "milp_all_match": true,
+  "heuristic_optimal_rate": {
+   "2": 0.4090909090909091,
+   "3": 0.5909090909090909
+  },
+  "optimal_rate_by_method": {
+   "2": {
+    "+局部搜索": 0.09375,
+    "+迭代局部搜索": 0.75
+   },
+   "3": {
+    "+局部搜索": 0.21875,
+    "+迭代局部搜索": 1.0
+   }
+  },
+  "spectral_ls_optimal": {
+   "2": false,
+   "3": false
+  },
+  "spectral_ils_optimal": {
+   "2": false,
+   "3": true
+  }
+ },
+ "check_passed": true,
+ "warnings": [],
+ "timing_s": {
+  "tables_s": 0.0009,
+  "shapley_s": 0.0014,
+  "enumerate_K2_s": 0.0009,
+  "heuristic_K2_s": 0.9533,
+  "enumerate_K3_s": 0.0675,
+  "heuristic_K3_s": 1.5137,
+  "total_s": 4.555
+ }
+}
