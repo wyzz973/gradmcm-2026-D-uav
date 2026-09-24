@@ -94,6 +94,43 @@ class Sortie:
 
 
 @dataclass
+class RelaySortie:
+    """中继架次（问题三）：一次出勤只在一个悬停点服务（口径 §5）。"""
+    relay_sortie_id: str
+    relay_id: str | None
+    module_id: str | None
+    station_id: str
+    lon: float
+    lat: float
+    ground_m: float            # 悬停点像元 DEM
+    hover_alt_m: float         # 悬停海拔 z_h（≤ ground + 300）
+    cruise_alt_m: float        # 转场巡航海拔 H_r = max(路径最大 DEM + 50, z_h)
+    start_s: float             # 工位准备开始
+    takeoff_s: float
+    arrive_s: float            # 到达悬停海拔（开始建链）
+    link_ready_s: float        # 建链完成 = 服务开始
+    service_end_s: float
+    return_s: float            # 落地 O01
+    energy_kwh: float
+    soc_end: float
+    charge_s: float            # 返回后能源组件充满所需时间
+    phases: list[Phase]
+    feasible: dict[str, bool]
+    tags: dict = field(default_factory=dict)
+
+
+@dataclass
+class CommSegment:
+    """运输架次某通信阶段的保障记录（对应模板 Q3_通信保障 的一行）。"""
+    sortie_id: str
+    phase: str                 # 如 "O01→S002 巡航"、"S002 投送"
+    t0_s: float
+    t1_s: float
+    mode: str                  # "直连" | "中继"
+    relay_sortie_id: str | None = None
+
+
+@dataclass
 class Solution:
     question: str              # "Q1" … "Q4"
     plan_id: str               # 方案标识，如 "mixed_lex"
@@ -101,6 +138,8 @@ class Solution:
     sorties: list[Sortie]
     metrics: dict = field(default_factory=dict)
     meta: dict = field(default_factory=dict)
+    relays: list[RelaySortie] = field(default_factory=list)      # 问题三
+    comm: list[CommSegment] = field(default_factory=list)        # 问题三
 
     # ---------- 表格视图（供导出与出图） ----------
     def sorties_frame(self) -> pd.DataFrame:
@@ -142,5 +181,19 @@ class Solution:
             s["legs"] = [Leg(**x) for x in s["legs"]]
             s["phases"] = [Phase(**x) for x in s["phases"]]
             sorties.append(Sortie(**s))
+        relays = []
+        for r in d.get("relays", []):
+            r = dict(r)
+            r["phases"] = [Phase(**x) for x in r["phases"]]
+            relays.append(RelaySortie(**r))
+        comm = [CommSegment(**c) for c in d.get("comm", [])]
         return Solution(d["question"], d["plan_id"], d["description"], sorties, d.get("metrics", {}),
-                        d.get("meta", {}))
+                        d.get("meta", {}), relays, comm)
+
+    def relays_frame(self) -> pd.DataFrame:
+        cols = [f for f in RelaySortie.__dataclass_fields__ if f not in ("phases", "feasible", "tags")]
+        return pd.DataFrame([{c: getattr(r, c) for c in cols} for r in self.relays], columns=cols)
+
+    def comm_frame(self) -> pd.DataFrame:
+        return pd.DataFrame([asdict(c) for c in self.comm],
+                            columns=["sortie_id", "phase", "t0_s", "t1_s", "mode", "relay_sortie_id"])
