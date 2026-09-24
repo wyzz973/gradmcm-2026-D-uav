@@ -1,0 +1,17 @@
+﻿K,res,res_cn,pool,dedicated,total,stock,status
+2,UA,A型运输无人机,0,"4,0",4,4,no_gap
+2,UB,B型运输无人机,2,"0,0",2,2,optimal
+2,UC,C型运输无人机,2,"0,0",2,2,optimal
+2,BA,A型电池,0,"6,0",6,6,no_gap
+2,BB,B型电池,0,"2,2",4,4,no_gap
+2,BC,C型电池,1,"2,1",4,4,optimal
+2,R,中继无人机,2,"0,0",2,2,optimal
+2,M,中继能源组件,0,"2,2",4,6,no_gap
+3,UA,A型运输无人机,3,"1,0,0",4,4,optimal
+3,UB,B型运输无人机,2,"0,0,0",2,2,optimal
+3,UC,C型运输无人机,1,"1,0,0",2,2,optimal
+3,BA,A型电池,2,"3,1,0",6,6,optimal
+3,BB,B型电池,0,"2,0,2",4,4,no_gap
+3,BC,C型电池,0,"3,1,0",4,4,no_gap
+3,R,中继无人机,2,"0,0,0",2,2,optimal
+3,M,中继能源组件,0,"2,1,2",5,6,no_gap
