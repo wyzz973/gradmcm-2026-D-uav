@@ -18,6 +18,12 @@ palette_tool 检验要点：
     医疗最深 → 饮用水 → 食品 → 卫生用品最浅），同一张图里一种颜色只表示一种含义，不用文字列标注机型；
 - 方法与方案 ours（本文、推荐、混合机队）/ alt（对照、替代方案）/ base、base2（基线、启发式）；
 - 有符号量 neg / neu / pos；状态 infeasible（不可行，配斜线纹理）、band（强调区域浅底）。
+- 问题三通信保障 direct（直连，暖灰）/ W、E、N（三个中继站：浅青、金黄、深玫瑰）；问题四分组 G1、G2、G3（同上三色）。
+  站点色与分组色不在同一张图里同时出现；站点色与机型色同框时（如联合甘特图），运输机改用中性色或只用标记区分机型。
+  检验：W/E/N/直连四色两两 ΔE00 正常视觉 ≥ 13、三类色盲下最差 13.6（W—N），配合站点字母标注；
+  含站点色的地图里，调度中心 O01 / 地面站 G01 用深灰五角星，不用金黄（避免与 E 站混淆）。
+- 作业阶段（extra["phase_shades"][机型]）：同一机型色相按明度区分 准备 prep（最深）→ 装载 load → 交接 hand → 飞行 fly（最浅），
+  与问题一 Q1-22/23 一致。
 """
 from __future__ import annotations
 
@@ -152,6 +158,12 @@ DIV = smooth_div(BLUE, CORAL, L_end=45, L_mid=97, chroma=(46, 60))
 # 机型色相 × 物资明度（医疗、饮用水、食品、卫生用品：深 → 浅）
 KIND_SHADES = {t: dict(zip(("MED", "WAT", "FOD", "HYG"), kind_shades(h, chroma=c), strict=True))
                for t, h, c in (("A", MAUVE, 40), ("B", BLUE, 46), ("C", CORAL, 56))}
+# 机型色相 × 作业阶段明度（准备、装载、交接、飞行：深 → 浅），与 Q1-22/23 相同
+PHASE_SHADES = {t: dict(zip(("prep", "load", "hand", "fly"), kind_shades(h, chroma=c), strict=True))
+                for t, h, c in (("A", MAUVE, 40), ("B", BLUE, 46), ("C", CORAL, 56))}
+# 问题三中继站 / 问题四分组的补充色（八色之外；2026-09-25 经 palette_tool 检验后选定）
+TEAL, ROSE_D = "#7DBFCB", "#C77096"
+TEAL_L, ROSE_D_L = "#3F8E9B", "#9E4570"
 
 register(
     "keyan8", "科研八色（用户色板）",
@@ -160,19 +172,26 @@ register(
           "MED": CORAL, "WAT": BLUE, "FOD": GOLD, "HYG": MAUVE,
           "ours": GOLD, "alt": ROSE, "base": GREY, "base2": "#F4F3F1",
           "neg": BLUE, "neu": GREY, "pos": CORAL,
-          "infeasible": GREY, "band": PINK_BG, "peri": PERI},
+          "infeasible": GREY, "band": PINK_BG, "peri": PERI,
+          "direct": GREY, "W": TEAL, "E": GOLD, "N": ROSE_D, "G1": TEAL, "G2": ROSE_D, "G3": GOLD},
     line={"A": MAUVE_L, "B": BLUE_L, "C": CORAL_L,
           "MED": CORAL_L, "WAT": BLUE_L, "FOD": GOLD_L, "HYG": MAUVE_L,
           "ours": GOLD_L, "alt": ROSE_L, "base": GREY_L, "base2": "#A9A397",
           "neg": BLUE_L, "neu": GREY_L, "pos": CORAL_L,
-          "infeasible": GREY_L, "band": "#E8AEB1", "peri": "#5B7BB9"},
+          "infeasible": GREY_L, "band": "#E8AEB1", "peri": "#5B7BB9",
+          "direct": GREY_L, "W": TEAL_L, "E": GOLD_L, "N": ROSE_D_L, "G1": TEAL_L, "G2": ROSE_D_L, "G3": GOLD_L},
     div=DIV,
     questions={
         "default": {"accent": GOLD_L, "seq": SEQ_BLUE},
         "q1": {"accent": GOLD_L, "seq": SEQ_BLUE},
+        "q2": {"accent": GOLD_L, "seq": SEQ_BLUE},
+        "q3": {"accent": GOLD_L, "seq": SEQ_BLUE},
+        "q4": {"accent": GOLD_L, "seq": SEQ_BLUE},
     },
     cycle=["A", "B", "C"],
     swatches=SWATCHES, swatch_names=SWATCH_NAMES, band_alpha=0.35, seq_warm=SEQ_WARM,
     markers={"A": "^", "B": "s", "C": "o", "ours": "D"}, kind_shades=KIND_SHADES,
-    hatches={},
+    phase_shades=PHASE_SHADES, phase_cn={"prep": "准备", "load": "装载", "hand": "交接", "fly": "飞行"},
+    station_cn={"W": "W 站", "E": "E 站", "N": "N 站", "direct": "直连"},
+    hatches={"charge": "////", "infeasible": "////", "shortage": "xxxx"},
 )

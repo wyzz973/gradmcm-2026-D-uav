@@ -1,6 +1,7 @@
-"""一键重绘全部论文插图：在 绘图/ 目录下运行 ``python make_all.py [q1 q2 ...]``。
+"""一键重绘全部论文插图：在 绘图/ 目录下运行 ``python make_all.py [q1 q2 ... 3d]``。
 
-不带参数时重画所有含 run.py 的问题目录。所有图都从数据实时计算，数据更新后重新运行即可。
+不带参数时重画所有含 run.py 的问题目录，再画三维组（scene3d，需可选组 viz；没装 pyvista 时跳过）。
+所有图都从数据实时计算，数据更新后重新运行即可。
 """
 import importlib
 import re
@@ -18,5 +19,8 @@ def discover():
 
 
 if __name__ == "__main__":
-    for q in sys.argv[1:] or discover():
+    args = sys.argv[1:]
+    for q in [a for a in args if a != "3d"] if args else discover():
         importlib.import_module(f"{q}.run").main([])     # 空列表 = 该问全部图
+    if not args or "3d" in args:
+        importlib.import_module("scene3d.run").main([])

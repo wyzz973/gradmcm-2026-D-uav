@@ -161,3 +161,34 @@ def q1_solution(plan_id: str = "mixed_lex"):
 @lru_cache(maxsize=1)
 def q1_summary() -> dict:
     return read_json(C.RESULTS["q1"] / "q1_summary.json")
+
+
+# ---------------------------------------------------------------------------
+# 问题二至四（正式版本：results/q2、q3、q4，git 标签 q2-v1.0、q3-v1.0、q4-v1.0）
+# ---------------------------------------------------------------------------
+@cache
+def table(question: str, name: str) -> pd.DataFrame:
+    """results/<question>/<name> 的 CSV（utf-8-sig）。question 取 config.RESULTS 的键：q2、q3、q3comm、q4。
+
+    例：table("q2", "q2_sorties.csv")、table("q2", "bounds/cg_history.csv")、table("q3comm", "direct_arcs.csv")。
+    """
+    return pd.read_csv(C.RESULTS[question] / name, encoding="utf-8-sig")
+
+
+@cache
+def result_json(question: str, name: str):
+    """results/<question>/<name> 的 JSON（如 q2_summary.json、station_selection.json、q4_summary.json）。"""
+    return read_json(C.RESULTS[question] / name)
+
+
+@cache
+def solution(question: str, plan_id: str = "main"):
+    """问题二、三的方案（uavr.domain.solution.Solution）：results/<q>/<q>_solution_<plan_id>.json。
+
+    问题二：main（正式）、alns；问题三：main（正式）、seq、joint、alt。
+    Solution.sorties[i].phases 为逐阶段时间线（kind、t0_s、t1_s、经纬度、高度、载荷、能耗、SOC）；
+    问题三另有 relays（中继架次）与 comm（通信保障记录）。
+    """
+    from uavr.domain.solution import Solution
+
+    return Solution.from_json(C.RESULTS[question] / f"{question}_solution_{plan_id}.json")

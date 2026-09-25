@@ -258,3 +258,77 @@ def side_colorbars(fig, ax, items, x: float = 1.035, width: float = 0.026, gap: 
         cb.set_label(label, fontsize=8)
         cbs.append(cb)
     return cbs
+
+
+# ---------------------------------------------------------------------------
+# 各问地图共用：调度中心、服务区、中继站（样式与 Q1-01 一致）
+# ---------------------------------------------------------------------------
+# 服务区标签偏移（经纬度），与 Q1-01 相同；个别图可在调用时覆盖
+AREA_LABEL_OFFSET = {
+    "S001": (0.004, -0.0045), "S002": (0.004, 0.003), "S003": (-0.004, 0.004), "S004": (0.004, 0.003),
+    "S005": (-0.0045, 0.0035), "S006": (-0.004, -0.005), "S007": (-0.0045, -0.005), "S008": (-0.004, 0.004),
+    "S009": (0.0045, -0.0035), "S010": (0.0045, -0.0035), "S011": (-0.0035, -0.0045), "S012": (0.004, 0.003),
+    "S013": (0.0045, 0.003), "S014": (0.0045, -0.004), "S015": (-0.0045, 0.004),
+}
+HUB_DARK = "#3A3A3A"
+
+
+def nodes_table():
+    """nodes.csv（node_id 为索引）：lon、lat、elev_m、population 等。"""
+    return io.processed("nodes.csv").set_index("node_id")
+
+
+def draw_hub(ax, face=None, label: str | None = "O01 / G01", ms: float = 12.0, zorder: float = 7.5,
+             offset=(0.004, -0.005), fontsize: float = 7.5):
+    """调度中心 O01（与地面站 G01 同址）：五角星。face 默认金黄（同 Q1-01）；含站点色的地图传 HUB_DARK。"""
+    from style import theme
+    o = nodes_table().loc["O01"]
+    fc = face or theme.CURRENT.fill["ours"]
+    h = ax.plot(o.lon, o.lat, ls="", marker="*", ms=ms, mfc=fc, mec="#2F2F2F" if fc != HUB_DARK else "white",
+                mew=0.7, zorder=zorder)[0]
+    if label:
+        ax.text(o.lon + offset[0], o.lat + offset[1], label, fontsize=fontsize, ha="left", va="top", zorder=zorder,
+                path_effects=HALO)
+    return h
+
+
+def draw_areas(ax, areas=None, face="white", edge="#2F2F2F", ms=None, labels: bool = True, offsets=None,
+               zorder: float = 6.0, fontsize: float = 7.5, mew: float = 0.9):
+    """服务区圆点与编号标签。face / edge / ms 可为单值或 {area: 值}；offsets 覆盖默认标签偏移。"""
+    nd = nodes_table()
+    areas = areas or [a for a in nd.index if a.startswith("S")]
+    off = {**AREA_LABEL_OFFSET, **(offsets or {})}
+    pick = lambda v, a, d: v.get(a, d) if isinstance(v, dict) else (d if v is None else v)  # noqa: E731
+    for a in areas:
+        s = nd.loc[a]
+        ax.plot(s.lon, s.lat, ls="", marker="o", ms=pick(ms, a, 4.6), mfc=pick(face, a, "white"),
+                mec=pick(edge, a, "#2F2F2F"), mew=mew, zorder=zorder)
+        if labels:
+            dx, dy = off[a]
+            ax.text(s.lon + dx, s.lat + dy, a, fontsize=fontsize, ha="left" if dx > 0 else "right", va="center",
+                    zorder=zorder + 1, path_effects=HALO)
+
+
+def stations():
+    """问题三选定的中继站 W、E、N（station_selection.json）：DataFrame，索引为站号，含 lon、lat、ground_m、hover_alt_m 等。"""
+    import pandas as pd
+    sel = io.result_json("q3comm", "station_selection.json")["selected"]
+    return pd.DataFrame(sel).set_index("station_id")
+
+
+def draw_stations(ax, face=None, ms: float = 8.5, labels: bool = True, zorder: float = 7.2, fontsize: float = 7.5,
+                  offsets=None):
+    """中继站悬停点：倒三角，默认用站点色（W 浅青、E 金黄、N 深玫瑰），标签写站号。face 可传单色（如分区图里用中性色）。"""
+    from style import theme
+    pal = theme.CURRENT
+    st = stations()
+    off = {"W": (0.0035, 0.004), "E": (0.004, -0.0045), "N": (0.004, 0.004), **(offsets or {})}
+    for sid, r in st.iterrows():
+        fc = face or pal.fill[sid]
+        ec = pal.line[sid] if face is None else "#2F2F2F"
+        ax.plot(r.lon, r.lat, ls="", marker="v", ms=ms, mfc=fc, mec=ec, mew=0.9, zorder=zorder)
+        if labels:
+            dx, dy = off[sid]
+            ax.text(r.lon + dx, r.lat + dy, f"{sid} 站", fontsize=fontsize, ha="left" if dx > 0 else "right",
+                    va="center", zorder=zorder + 0.5, path_effects=HALO)
+    return st
