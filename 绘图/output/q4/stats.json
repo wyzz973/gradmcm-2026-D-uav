@@ -2766,6 +2766,23 @@
    }
   },
   "n_subsets": 1023,
+  "redundancy_decomposition": {
+   "K2": {
+    "group_excess": [
+     4.9167,
+     3.0833
+    ],
+    "redundancy_total": 8
+   },
+   "K3": {
+    "group_excess": [
+     5.4833,
+     4.2,
+     3.3167
+    ],
+    "redundancy_total": 13
+   }
+  },
   "excess_range": [
    0.0,
    11.1667

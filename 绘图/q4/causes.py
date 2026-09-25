@@ -229,8 +229,6 @@ def q4_12():
     ax.set_axisbelow(True)
     tb = D.tables()
     tot = float((tb.joint / tb.stock).sum())
-    ax.text(0.985, 0.04, f"各行 Shapley 值合计 {st.norm_total.sum():.2f} = 联合需求（按库存归一化）",
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="#555555")
     handles = [Patch(fc=col[r][0], ec="white", lw=0.5) for r in ("UA", "UB", "UC", "R", "BA", "BB", "BC", "M")]
     labels = [D.RES_SHORT[r] for r in ("UA", "UB", "UC", "R", "BA", "BB", "BC", "M")]
     handles.insert(4, Line2D([], [], ls="", marker="D", ms=4.6, mfc="white", mec="#5B544C", mew=0.9))
@@ -342,12 +340,9 @@ def q4_14():
     ax.set_xlabel("子集包含的超节点数")
     ax.set_ylabel("子集超额 / 件")
     P.light_grid(ax, "y")
-    lines = []
-    for k in (2, 3):
-        cmpk = int(CA.compare_k().loc[k, "redundancy_total"])
-        lines.append(f"K = {k}：" + " + ".join(f"{v:.2f}" for v in text[k]) + f" = {cmpk}")
-    ax.text(0.99, 0.955, "\n".join(lines), transform=ax.transAxes, ha="right", va="top", fontsize=7,
-            linespacing=1.35, color="#3A3A3A")
+    # 冗余 = 各组超额之和：只记入 stats，写进图注与正文，图内不写
+    decomp = {f"K{k}": {"group_excess": [round(v, 4) for v in text[k]],
+                        "redundancy_total": int(CA.compare_k().loc[k, "redundancy_total"])} for k in (2, 3)}
     handles = [Line2D([], [], ls="", marker="o", ms=4, mfc="#B3ABA0", mec="none", alpha=0.7)]
     labels = ["全部子集"]
     for g in (1, 2, 3):
@@ -357,7 +352,7 @@ def q4_14():
                 Line2D([], [], ls="", marker="o", ms=6, mfc="white", mec="#5B544C", mew=1.1)]
     labels += ["实心 K = 2", "空心 K = 3"]
     P.legend_fig(fig, handles, labels, ncol=6, fontsize=7.2, handlelength=1.0, columnspacing=0.9)
-    stats = {"groups": marks, "n_subsets": int(len(se)),
+    stats = {"groups": marks, "n_subsets": int(len(se)), "redundancy_decomposition": decomp,
              "excess_range": [round(float(se.excess.min()), 4), round(float(se.excess.max()), 4)],
              "median_by_size": {int(s_): round(float(v), 3) for s_, v in se.groupby("size").excess.median().items()},
              "min_by_size": {int(s_): round(float(v), 3) for s_, v in se.groupby("size").excess.min().items()}}

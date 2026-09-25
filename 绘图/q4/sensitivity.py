@@ -313,8 +313,6 @@ def _mds_fig(k: int, size):
     ev1, ev2 = float(m.ev1.iloc[0]), float(m.ev2.iloc[0])
     ax.set_xlabel("MDS 第 1 维 / bit")
     ax.set_ylabel("MDS 第 2 维 / bit")
-    ax.text(0.99, 0.015, f"两维解释 {100 * ev1:.0f}% + {100 * ev2:.0f}%", transform=ax.transAxes, ha="right",
-            va="bottom", fontsize=7.2, color=G.SUB)
     G.minus_axis(ax.xaxis)
     G.minus_axis(ax.yaxis)
     gl, gh = int(ev.f_gap.min()), int(ev.f_gap.max())
