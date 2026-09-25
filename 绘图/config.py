@@ -13,9 +13,14 @@ REPO = PLOT.parent                              # uav_rescue/
 OUTPUT = PLOT / "output"                        # 成图：output/q1/*.png|pdf 与 stats.json
 CACHE = PLOT / "cache"                          # 中间缓存（不入库，可随时删除）
 
-# 正式结果（仓库内）。问题一正式版本：git 标签 q1-v1.0，计算口径 v1.1（docs/01_计算口径.md）。
+# 正式结果（仓库内），计算口径 v1.1（docs/01_计算口径.md）。
+# 正式版本：问题一 q1-v1.0，问题二 q2-v1.0，问题三 q3-v1.0，问题四 q4-v1.0（git 标签）。
 RESULTS = {
     "q1": REPO / "results" / "q1",
+    "q2": REPO / "results" / "q2",
+    "q3": REPO / "results" / "q3",
+    "q3comm": REPO / "results" / "q3" / "comm",      # 问题三通信预处理（链路、盲区、选站）
+    "q4": REPO / "results" / "q4",
 }
 
 # 规范化数据（由 make data 生成，只读）与地理图层

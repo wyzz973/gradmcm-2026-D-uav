@@ -603,3 +603,27 @@ def simplex_density(ax, xy, color_fill, color_line, levels=(0.5,), bw=0.3, fill_
         if fill_alpha:
             ax.contourf(gx, gy, zz, levels=[lvl, np.nanmax(zz)], colors=[color_fill], alpha=fill_alpha, zorder=1)
         ax.contour(gx, gy, zz, levels=[lvl], colors=[color_line], linewidths=lw, linestyles=[(0, (3, 2))], zorder=3)
+
+
+# ---------------------------------------------------------------------------
+# 调度类图共用（问题二至四）：甘特条、阶梯剖面
+# ---------------------------------------------------------------------------
+GANTT_H = 0.64            # 甘特条高度（行高的比例），各问统一
+
+
+def gantt_bar(ax, y, t0, t1, fc, ec="white", h: float = GANTT_H, lw: float = 0.4, hatch=None, zorder: float = 3,
+              **kw):
+    """一行里的一段甘特条（行中心为 y）。hatch 用于充电、缺口等状态（颜色取 rc 的 hatch.color）。"""
+    r = Rectangle((t0, y - h / 2), t1 - t0, h, fc=fc, ec=ec, lw=lw, hatch=hatch, zorder=zorder, **kw)
+    ax.add_patch(r)
+    return r
+
+
+def step_profile(ax, t, y, color, lw: float = 1.1, fill=None, alpha: float = 0.25, label=None, zorder: float = 3,
+                 **kw):
+    """阶梯剖面（占用数、累计量）：在 t[i] 处跳到 y[i] 并保持（where="post"）；fill 给定时向下填充到 0。"""
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    ln = ax.step(t, y, where="post", color=color, lw=lw, label=label, zorder=zorder, **kw)[0]
+    if fill is not None:
+        ax.fill_between(t, 0, y, step="post", color=fill, alpha=alpha, lw=0, zorder=zorder - 0.1)
+    return ln
