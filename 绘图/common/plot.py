@@ -262,7 +262,8 @@ def audit_figure(fig):
     for ax in data_axes:
         pts = visible_points(ax)
         for t in ax.texts:
-            if t.get_visible() and t.get_text().strip():
+            # 有意写在节点、色块内部的标签（如圆圈里的"10 区"）由绘图代码标记 gid="inside"，不算压数据
+            if t.get_visible() and t.get_text().strip() and t.get_gid() != "inside":
                 n = _inside_text(pts, t, r, pad=0.5)
                 if n:
                     warns.append(f"审查: 文字压数据 {t.get_text()[:12]!r}（{n}）")
@@ -324,7 +325,9 @@ def save(fig, question: str, name: str, stats: dict | None = None, formats=("png
             warnings.simplefilter("always")
             issues = check_layout(fig, check_bounds=not tight) + audit_figure(fig)
             for ext in formats:
-                fig.savefig(out / f"{name}.{ext}", dpi=DPI)
+                # PDF 不写生成时间，数据不变时重画得到逐字节相同的文件（git 不会出现无意义的改动）
+                meta = {"CreationDate": None} if ext == "pdf" else None
+                fig.savefig(out / f"{name}.{ext}", dpi=DPI, metadata=meta)
     finally:
         for lg in loggers:
             lg.removeHandler(logs)
@@ -372,8 +375,8 @@ def _jsonable(x):
         return [_jsonable(v) for v in x]
     if isinstance(x, np.integer):
         return int(x)
-    if isinstance(x, np.floating):
-        return float(x)
+    if isinstance(x, (float, np.floating)):
+        return float(x) if math.isfinite(x) else None      # inf / nan 写成 null（严格 JSON 不允许 Infinity、NaN）
     if isinstance(x, np.bool_):
         return bool(x)
     if isinstance(x, np.ndarray):
