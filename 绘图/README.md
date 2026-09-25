@@ -13,8 +13,9 @@
 | `style/palettes.py` | 配色方案注册（填充色 + 同色相深色描边、顺序与发散色图） |
 | `style/design_board.py` | 配色样张（讨论用），`python -m style.design_board [方案名]` |
 | `q1/`、`q2/`…… | 各问绘图源码；每个模块有 `FIGS = [(编号, 函数), ...]`，`run.py` 为该问入口 |
+| `scene3d/` | 三维组（3D-01 ~ 05）：`core.py` 为三维公共层（地形块、光照、相机、投影与文字叠加），依赖可选组 viz（pyvista） |
 | `make_all.py` | 一键重画 |
-| `output/q1/`…… | 成图：PNG（300 dpi）与 PDF（嵌入字体），以及记录关键数值的 `stats.json` |
+| `output/q1/`……、`output/3d/` | 成图：PNG（300 dpi）与 PDF（嵌入字体），以及记录关键数值的 `stats.json` |
 | `cache/` | 新增计算的中间结果（栅格场、ALNS 重跑轨迹、选址重建等，文件名带版本号），不入库，可随时删除，重画时自动重算 |
 
 ## 运行
@@ -27,11 +28,14 @@ uv run --project .. python make_all.py              # 重画全部
 uv run --project .. python make_all.py q1           # 只重画问题一
 uv run --project .. python -m q1.run Q1-05 Q1-13    # 只重画指定编号
 uv run --project .. python -m style.design_board    # 配色样张
+uv run --extra viz --project .. python -m scene3d.run          # 三维组（需可选组 viz）
 ```
+
+`make_all.py` 不带参数时也会画三维组；环境里没有 pyvista 时打印提示后跳过（`uv run --extra viz --project .. python make_all.py` 可一次画全）。
 
 数据来源：`results/q1/` ~ `results/q4/`（各问正式结果，git 标签 q1-v1.0 ~ q4-v1.0，其中问题三含通信预处理 `results/q3/comm/`）、`data/processed/`（规范化数据与地理图层），以及 `uavr` 包（与求解同一实现的内核、通信库、问题四子集表）。
 
-依赖：matplotlib ≥ 3.6、numpy、pandas、scipy；按需：cmcrameri（科学色图）、squarify（矩形树图）、librosa（语谱图）、opencv-python（视频帧）、ffmpeg。
+依赖：matplotlib ≥ 3.6、numpy、pandas、scipy；三维组另需 pyvista（可选组 viz，含 VTK）；按需：cmcrameri（科学色图）、squarify（矩形树图）、librosa（语谱图）、opencv-python（视频帧）、ffmpeg。
 
 ## 约定
 
