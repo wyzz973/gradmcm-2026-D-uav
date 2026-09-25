@@ -1,0 +1,94 @@
+% !Mode:: "TeX:UTF-8"
+%!TEX program  = xelatex
+% 编译：在 paper/ 下运行 make（xelatex → bibtex → xelatex ×2），或见 Makefile。
+\documentclass{gmcmthesis}
+\hypersetup{hidelinks}
+
+% ---------------- 宏包 ----------------
+\usepackage{subfig}
+\usepackage{siunitx}
+\sisetup{group-separator={\,}, group-minimum-digits=5, output-decimal-marker={.}}
+\usepackage{threeparttable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\usepackage[noend]{algpseudocode}
+\usepackage{algorithmicx,algorithm}
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+\usepackage{mathtools}
+\usepackage{pifont}
+
+% 式、图、表按章编号
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{algorithm}{section}
+
+% 图片直接取自绘图工程的输出（PDF 矢量版）
+\graphicspath{{figures/}{../绘图/output/q1/}{../绘图/output/q2/}{../绘图/output/q3/}{../绘图/output/q4/}{../绘图/output/3d/}}
+
+% 常用记号
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Euse}{E^{\mathrm{use}}}
+\newcommand{\Tmax}{T_{\max}}
+\newcommand{\tabnote}[1]{\par\vspace{2pt}{\zihao{5}\noindent #1\par}}
+\newcommand{\figref}[1]{图~\ref{#1}}
+\newcommand{\tabref}[1]{表~\ref{#1}}
+\newcommand{\eqnref}[1]{式~(\ref{#1})}
+\newcommand{\secref}[1]{第~\ref{#1}~节}
+\renewcommand{\algref}[1]{算法~\ref{#1}}
+
+% 流程图样式
+\tikzset{
+  flow/.style={draw=black!60, rounded corners=2pt, fill=#1, align=center, font=\zihao{5},
+               minimum height=2.2em, inner sep=4pt, text width=2.9cm},
+  flow/.default={black!4},
+  arr/.style={-{Stealth[length=2.2mm]}, draw=black!65, line width=0.6pt},
+  lab/.style={font=\zihao{-5}, text=black!70, align=center},
+  grp/.style={draw=black!35, dashed, rounded corners=3pt, inner sep=5pt}
+}
+
+% 表格：三线表内的紧凑列
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+%===================== 封面信息（交稿前填写） ======================
+\title{山区洪涝灾害下无人机运输与通信协同优化}
+\baominghao{\hspace{6em} 【参赛队号】}
+\schoolname{\hspace{5.8em} 【学校名称】}
+\membera{\hspace{6em} 【队员 A】}
+\memberb{\hspace{6em} 【队员 B】}
+\memberc{\hspace{6em} 【队员 C】}
+%=================================================================
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+
+\pagestyle{plain}
+\maketoc
+\clearpage
+
+\input{sections/01_restatement}
+\input{sections/02_analysis}
+\input{sections/03_assumptions}
+\input{sections/04_symbols}
+\input{sections/05_data}
+\input{sections/06_q1}
+\input{sections/07_q2}
+\input{sections/08_q3}
+\input{sections/09_q4}
+\input{sections/10_sensitivity}
+\input{sections/11_evaluation}
+
+\bibliographystyle{gmcm}
+\bibliography{references}
+
+\clearpage
+\begin{appendices}
+\input{sections/appendix}
+\end{appendices}
+
+\end{document}

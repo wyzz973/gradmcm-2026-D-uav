@@ -16,3 +16,13 @@ experiments/
 # 编辑器
 .vscode/
 .idea/
+
+# 论文编译中间文件
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/sections/*.aux

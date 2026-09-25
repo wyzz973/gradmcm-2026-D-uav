@@ -1,0 +1,233 @@
+\section{问题二：基于模板候选池迭代匹配的异构无人机调度}\label{sec:q2}
+
+\subsection{问题分析}
+
+问题二在问题一的基础上放开“一个架次只服务一个区”，并加入实体无人机（A 型 4 架、B 型 2 架、C 型 2 架）、共享电池（A 型 6 组、B 型 4 组、C 型 4 组）、充电周转与时限约束，要同时决定组批、访问顺序、机型、无人机、电池和开始时刻。这是带时间窗的异构多行程车辆路径问题\cite{cattaruzza2016,hernandez2016}，电池相当于用后需要恢复时间的可再生资源。问题一的最优方案只用 B、C 型共 18 个架次，放到 2 架 B 型、2 架 C 型上执行要 9555.6 s，S013 的 2 个首批箱超出硬时限，因此必须启用 A 型、并行投送。
+
+本问有以下结构特点，决定了建模方式：
+
+（1）同一（服务区，类别）内的货箱质量、体积、期望时间、优先系数都相同，硬时限在同一类内只有一个取值且至多 2 箱，所以架次只需记录“各站各类箱数”，80 箱归并为 53 项需求；求解后把硬时限箱分给该类中最早送达的交付即可。
+
+（2）各型无人机、电池互不通用。给定架次集合与开始时刻后，同型无人机（或电池）的最少数量等于其占用区间的最大重叠数，按开始时刻贪心着色即可得到具体编号\cite{dantzig1954,kolen2007}，因此模型中只需对每个机型做“同时在用数不超过库存”的约束。
+
+（3）电池占用区间为 $[s,\ s+D+R]$，充电时间 $R$ 是能耗的仿射函数且有固定截距（\secref{sec:charge}），所以拆分架次会额外占用电池。
+
+（4）每个架次最多访问 3 站时，可行的架次组合可以全部列举。
+
+候选方法中，时间索引混合整数规划的变量随时间离散度增长，难以求解；ALNS 等元启发式可快速得到可行解，但质量无保证\cite{ropke2006}；约束规划擅长资源累计约束\cite{laborie2018,perron2023,montemanni2023}，但全部架次组合过多时无法直接求解；列生成可给出下界。本文把三者结合：列举全部架次模板，用 ALNS 与列生成筛出候选池，在候选池上用 CP-SAT 精确重组，迭代扩充候选池，并用列生成的线性松弛下界评价解的质量。求解思路如\figref{fig:q2flow} 所示。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm]
+\node[flow={blue!6}] (a) {架次模板枚举\\（≤3 站，158 万个）};
+\node[flow={blue!6}, right=of a] (b) {多种子 ALNS\\收集模板};
+\node[flow={blue!6}, below=of b] (c) {列生成 + 价格与分支\\下界与独立解};
+\node[flow={orange!10}, right=of b] (d) {候选池\\CP-SAT 字典序重组};
+\node[flow={orange!10}, right=of d] (e) {最优方案\\路线、架次、电池};
+\node[flow={green!8}, below=of d] (f) {以 CP-SAT 解为起点\\ALNS 扩充候选池};
+\node[flow={green!8}, below=of e] (g) {下界间隙、ε-约束权衡\\资源弹性、校验};
+\draw[arr] (a)--(b); \draw[arr] (a.south) |- (c); \draw[arr] (b)--(d); \draw[arr] (c)--(d);
+\draw[arr] (d)--(e); \draw[arr] (d.south)++(-0.4,0)--([xshift=-0.4cm]f.north);
+\draw[arr] ([xshift=0.4cm]f.north)--([xshift=0.4cm]d.south); \draw[arr] (e)--(g);
+\node[lab, right=1mm of f.east, anchor=west] {迭代 3 轮};
+\end{tikzpicture}
+\caption{问题二求解思路}
+\label{fig:q2flow}
+\end{figure}
+
+\subsection{架次模板与目标}
+
+\textbf{架次模板。}模板 $c=(g_c,\bm r_c,\bm\ell_c)$ 由机型、有序访问序列（至多 3 站）和各站各类箱数组成，$\ell_{c,ik}$ 为在服务区 $i$ 交付的 $k$ 类箱数。可行条件为：每站至少 1 箱、站点不重复、总质量不超过 $Q_g$、总体积不超过 $V_g$、按剩余载荷逐段计算的能耗满足\eqnref{eq:soc}。对每个模板预先计算能耗 $E_c$、时长 $D_c$（\eqnref{eq:sortietime}）、充电时间 $R_c$（\eqnref{eq:charge}）以及从开始到服务区 $i$ 交接结束的时间 $f_{c,i}$。全部可行模板共 1\,584\,441 个（A 型 5542 个、B 型 18\,647 个、C 型 1\,560\,252 个），其中 1 站模板与问题一的装载模式一一对应。
+
+\textbf{目标。}记货箱 $b$ 的送达时刻为 $t_b$，四个指标为
+\begin{equation}\label{eq:q2obj}
+\Phi=\sum_{b}\omega_b\max\left(0,\ t_b-t^{\exp}_b\right),\qquad
+\Tmax=\max_{c}\left(s_c+D_c\right),\qquad
+E^{\mathrm{tot}}=\sum_c E_c,\qquad
+N^{\mathrm{sor}}=\left|\{c\}\right|,
+\end{equation}
+即加权延误、全部任务完成时间、总运输能耗和架次数，$\omega_b$ 为应急优先系数。救援以时效为先，硬时限作为约束，其余按“加权延误 → 完成时间 → 能耗 → 架次”的字典序优化；完成时间与能耗、架次之间的权衡在\secref{sec:q2-tradeoff} 用 ε-约束法给出。
+
+\subsection{候选池上的选择—调度模型}
+
+在候选池 $\mathcal C$ 上，模板 $c$ 可以使用多次，第 $r$ 次使用记为 $(c,r)$。决策变量为 $x_{cr}\in\{0,1\}$（是否使用）与 $s_{cr}\in\mathbb Z_{\ge0}$（开始时刻，s）。时长、交付偏移与充电时间均向上取整到秒，保证模型解在连续时间下可行。模型为
+\begin{equation}\label{eq:q2model}
+\begin{aligned}
+\operatorname{lex\,min}\ & \left(\Phi,\ \Tmax,\ E^{\mathrm{tot}},\ N^{\mathrm{sor}}\right)\\
+\text{s.t.}\ &
+\begin{cases}
+\displaystyle\sum_{c,r}\ell_{c,ik}\,x_{cr}=N_{ik}, & i\in\mathcal I,\ k\in\mathcal K \quad\text{（需求覆盖）}\\[6pt]
+\textsc{Cumulative}\left(\{[s_{cr},\,s_{cr}+D_c):x_{cr}=1,\ g_c=g\},\ n_g\right), & g\in\mathcal G \quad\text{（无人机数量）}\\[4pt]
+\textsc{Cumulative}\left(\{[s_{cr},\,s_{cr}+D_c+R_c):x_{cr}=1,\ g_c=g\},\ b_g\right), & g\in\mathcal G \quad\text{（电池周转）}\\[4pt]
+\displaystyle\sum_{c,r}\ell_{c,ik}\,y_{cr,ik}\ge H_{ik},\ \ y_{cr,ik}\Rightarrow x_{cr}\wedge\left(s_{cr}+f_{c,i}\le\bar t_{ik}\right), & i\in\mathcal I,\ k\in\mathcal K \quad\text{（硬时限）}\\[6pt]
+x_{cr}\Rightarrow s_{cr}+D_c\le\Tmax, & c\in\mathcal C \quad\text{（完成时间）}
+\end{cases}
+\end{aligned}
+\end{equation}
+式中，$\textsc{Cumulative}(\cdot,n)$ 表示任一时刻落在区间集合中的区间数不超过 $n$；$H_{ik}$ 为（$i$，$k$）类中的硬时限箱数，$\bar t_{ik}$ 为其硬时限；$y_{cr,ik}$ 表示 $(c,r)$ 运送的该类货箱计入硬时限。加权延误按\eqnref{eq:q2obj} 由各类的送达时刻计算。求解时逐层固定上一层的最优值，并以上一层的解热启动。
+
+\subsection{列生成下界}\label{sec:q2-lb}
+
+候选池内的精确解不保证全局最优，本文在全部 158 万个模板上求完成时间的下界。记模板 $c$ 的使用份数为连续变量 $x_c\ge0$，容量松弛模型为
+\begin{equation}\label{eq:q2lb}
+\begin{aligned}
+\min\ & T\\
+\text{s.t.}\ &
+\begin{cases}
+\displaystyle\sum_{c}\ell_{c,ik}\,x_c=N_{ik}, & i\in\mathcal I,\ k\in\mathcal K,\\[6pt]
+\displaystyle\sum_{c:\,g_c=g}D_c\,x_c\le n_g\,T, & g\in\mathcal G,\\[6pt]
+\displaystyle\sum_{c:\,g_c=g}\left(D_c+R_c\right)x_c\le b_g\left(T+\bar R_g\right), & g\in\mathcal G,\\[6pt]
+x_c\ge0, & c\in\mathcal C_{\mathrm{all}} .
+\end{cases}
+\end{aligned}
+\end{equation}
+第二式成立，是因为每架无人机的架次区间互不重叠且都在 $[0,T]$ 内；第三式中 $\bar R_g$ 为该型模板的最大充电时间，最后一次充电不晚于 $T+\bar R_g$ 结束。任何可行调度都满足\eqnref{eq:q2lb}，所以其最优值是完成时间的下界。模型用列生成求解：受限主问题用 HiGHS 对偶单纯形，定价时对全部模板向量化计算约化成本，直到全部约化成本非负。在“零延误且完成时间不超过已知值”的条件下，同样可以求能耗与架次的下界。以列生成得到的列为列池，求整数组批后再排程，得到一个独立的可行解（价格与分支）。
+
+\subsection{模板候选池迭代匹配算法}
+
+ALNS 的解为一组架次（机型、访问顺序、各站箱数），用列表调度解码：按优先顺序逐个安排架次，开始时刻取最早空闲的同型无人机与最早充满的同型电池中较晚者。破坏算子 5 种（随机、按服务区、按延误贡献、拆散整个架次、按机型拆散），修复算子 2 种（贪心插入与 regret-2 插入），用模拟退火准则接受新解，算子权重自适应调整。迭代匹配流程见\algref{alg:q2}。
+
+\begin{algorithm}[htbp]
+\caption{模板候选池迭代匹配}\label{alg:q2}
+\begin{algorithmic}[1]
+\Require 全部架次模板、资源库存、时限
+\Ensure 调度方案（架次、访问顺序、无人机、电池、开始时刻）
+\State 8 个随机种子各运行 ALNS 3000 次迭代，收集被接受过的解中出现的全部模板
+\State 列生成求下界，价格与分支得到可行解 $S^{\mathrm{PB}}$
+\State 候选池 $\mathcal C\gets$ 全部单站模板 $\cup$ ALNS 模板 $\cup$ $S^{\mathrm{PB}}$ 的模板；当前最好解 $S^*\gets$ 较好者
+\For{$\text{round}=1,2,3$}
+  \State 以 $S^*$ 热启动，在 $\mathcal C$ 上按字典序求解\eqnref{eq:q2model}，得 $S$
+  \If{$S$ 不优于 $S^*$} \textbf{break} \EndIf
+  \State $S^*\gets S$；以 $S$ 为起点运行 ALNS，把新出现的模板加入 $\mathcal C$
+\EndFor
+\State 按开始时刻贪心着色，分配无人机与电池编号
+\end{algorithmic}
+\end{algorithm}
+
+计算在 Apple M5 Pro 上完成，CP-SAT 采用 OR-Tools 9.15。模板枚举约 1.5 s，全部线性松弛下界约 20 s；迭代匹配在 479.1 s、848.3 s、1217.3 s 依次得到三轮结果（不含列生成与价格与分支的预计算）。
+
+\subsection{结果与分析}
+
+\subsubsection{运输路线与架次安排}
+
+本文方案共 25 个架次（A 型 13 个、B 型 6 个、C 型 6 个），其中多点架次 6 个；80 箱全部在期望送达时间前送达，加权延误为 0；全部任务完成时间 5929.7 s（1.647 h），总运输能耗 66.80 kWh。各架次见\tabref{tab:q2sorties}，运输路线如\figref{fig:q2route} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{问题二架次安排}
+\label{tab:q2sorties}
+\zihao{5}\renewcommand\arraystretch{1.02}\setlength{\tabcolsep}{3pt}
+\input{tables/q2_sorties}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Q2-01_路线地图}
+\caption{问题二运输路线}
+\label{fig:q2route}
+\end{figure}
+
+\figref{fig:q2route} 中线色为机型，线宽为该航段起飞时的载荷，虚线为多点架次最后一段空载返程；同一航段的多个架次并排画出，弯曲只为区分线条。C 型 6 个架次每次装 42–70 kg，共运 351 kg（46.3\%），只飞 S001–S005 与 S007 这 6 个需求较大的区；A 型 13 个架次每次装 16–22 kg，B 型 6 个架次每次装 20–25 kg。6 个多点架次都只访问 2 个相邻的小区：A 型 S013→S010、S007→S011、S003→S015、S009→S013，B 型 S009→S002，C 型 S007→S003。
+
+时序如\figref{fig:q2gantt} 所示（上为各无人机的架次，下为同时在用的无人机与电池数）。$t=0$ 时 8 架无人机同时出发，其余 17 个架次在 1250.9–4707.6 s 陆续出发；8 架无人机各执行 3–4 个架次，有 10 个架次在同一无人机返回的时刻立即出发。三型的收尾时刻分别为 5929.7 s、5750.1 s、5903.0 s，几乎同时结束，到完成时刻 8 架无人机的利用率为 85.1\%–99.6\%。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Q2-06_无人机泳道甘特图}\\[-2pt]
+\includegraphics[width=\textwidth]{Q2-07_资源占用剖面}
+\caption{无人机架次甘特图（上）与资源占用剖面（下）}
+\label{fig:q2gantt}
+\end{figure}
+
+\subsubsection{逐箱送达时刻与配送及时性}
+
+逐箱送达时刻见附录\ref{app:q2deliv}，与送达要求的对比如\figref{fig:q2deliv} 所示：横线为各档送达要求（硬时限箱取硬时限，其余取期望时间），点到横线的距离即余量。80 个点都在要求线以下，全部准时；最紧的是 3600 s 档，最小余量 337.3 s；31 个硬时限箱的最小余量为 434.8 s（S014 的两个首批箱）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Q2-14_送达要求散点}
+\caption{各货箱送达时刻与送达要求}
+\label{fig:q2deliv}
+\end{figure}
+
+\figref{fig:q2ncurve} 为累计送达箱数随时间的变化。实际送达曲线始终在期望曲线左上方：1800 s 送达 24 箱，3600 s 送达 52 箱、493 kg（期望 3600 s 前送达的只有 28 箱，全部按时），5400 s 送达 78 箱，5600.8 s 全部送完。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{Q2-13_累积送达曲线}
+\caption{累计送达曲线}
+\label{fig:q2ncurve}
+\end{figure}
+
+\subsubsection{无人机与电池的使用及资源可行性}
+
+\figref{fig:q2gantt} 下图中，实心阶梯为正在执行架次的无人机数，斜线阶梯为正在充电的电池数，两者之和为在用电池数。三型的同时在用数从不超过库存：C 型 2 架无人机在 0–5867.0 s 一直全部在用；A 型 6 组电池同时在用累计 3251.7 s，B、C 型 4 组电池同时在用分别为 2367.1 s、3445.5 s。一个架次占用电池的时间（飞行加充电）平均为占用无人机时间的 1.64 倍（A 型）、1.94 倍（B 型）、2.07 倍（C 型），所以 B、C 型每架无人机需要 2 组电池轮换才能连续出动。
+
+各电池的使用如\figref{fig:q2battery} 所示，色块深浅表示 SOC，斜线段为充电。A 型 6 组电池共使用 13 次，BA01、BA02、BA03、BA06 两次使用之间没有满电闲置，一充满就被取用；B、C 型各有 2 组电池（BB03、BB04、BC03、BC04）只用了 1 次，但都在高峰时段投入。放电最深的是 C 型 BC03，返航 SOC 20.1\%。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Q2-08_电池状态条带}
+\caption{共享电池使用与充电}
+\label{fig:q2battery}
+\end{figure}
+
+方案经\secref{sec:checker} 的校验程序逐项检查：每箱恰好交付一次且送到对应服务区；载重、容积、返航 SOC 全部满足；同一无人机的架次不重叠，同一电池充满后才复用；三型无人机的同时在用数峰值为 4/4、2/2、2/2，电池为 6/6、4/4、4/4，均不超过库存；31 个硬时限箱全部满足。校验重算的能耗、往返时间、交付时刻与方案的偏差小于 $10^{-9}$ kWh、$10^{-6}$ s。
+
+\subsubsection{指标之间的权衡}\label{sec:q2-tradeoff}
+
+在候选池上固定零延误，用 ε-约束法逐步放宽完成时间上限并最小化能耗，结果见\tabref{tab:q2tradeoff} 与\figref{fig:q2front}。
+
+\begin{table}[htbp]
+\centering
+\caption{问题二的权衡方案}
+\label{tab:q2tradeoff}
+\small\renewcommand\arraystretch{1.08}
+\input{tables/q2_tradeoff}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Q2-20_完成时间能耗前沿}
+\caption{完成时间—能耗前沿}
+\label{fig:q2front}
+\end{figure}
+
+及时性与完成时间基本不冲突：放开准时约束后最短完成时间为 5903.0 s，只比本文方案少 26.7 s，却产生加权延误 3364.9。完成时间与能耗、架次冲突明显：完成时间放宽到 6227.3 s（+5.0\%），能耗降到 63.99 kWh（$-4.2\%$），少 3 个架次；放宽到 7701.1 s，能耗降 9.2\%；能耗最少的方案为 59.97 kWh，完成时间 8653.7 s。完成时间越宽，A 型架次越少、B 型越多——A 型单位载重能耗最高，但数量多、能并行，是“用能耗换时间”的机型。能耗最少方案（59.97 kWh）与问题一的 59.13 kWh 只差 1.4\%，说明实体机队与时限主要影响完成时间，而不是能量效率。若追求加权平均送达时刻最早，可比本文方案提前 318 s，但完成时间多 290 s。救援以时间优先，本文取完成时间最短的一端。
+
+\subsection{解的质量与方法对比}
+
+三种方法的结果见\tabref{tab:q2methods}，上下界如\figref{fig:q2gap} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{问题二各方法结果}
+\label{tab:q2methods}
+\small\renewcommand\arraystretch{1.1}
+\input{tables/q2_methods}
+\tabnote{注：各方法的加权延误均为 0；间隙 = （完成时间 $-$ 下界）/ 完成时间，下界为\eqnref{eq:q2lb} 的最优值 5362.1 s。}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{Q2-27_上下界间隙漏斗}
+\caption{各方法完成时间与下界}
+\label{fig:q2gap}
+\end{figure}
+
+三种方法都得到零延误、硬时限全部满足的方案。ALNS 单独运行的 8 个种子为 6430.7–6930.1 s；价格与分支的整数组批完成时间为 5484.7 s，排程后变为 6003.0 s；CP-SAT 在 4665、5643、6413 个模板的候选池上依次得到 5969.0、5933.0、5929.7 s，比两种独立方法分别缩短 7.8\% 与 1.2\%。本文方案与完成时间下界的间隙为 9.57\%；在“零延误且完成时间 $\le5929.7$ s”条件下，能耗下界为 63.02 kWh（间隙 5.65\%），架次下界为 21。下界偏松：价格与分支的整数组批（5484.7 s）排程后增加 9.45\%，说明间隙主要来自每架无人机上架次的整数排布，下界把同型无人机当作可以任意分割的运力。
+
+\subsection{与问题一方案的对比}
+
+把问题一的最优方案（18 个单点架次）放到实体机队与电池周转下执行，与本文方案的对比如\figref{fig:q2vsq1} 所示。问题一方案需要 9555.6 s，5 箱晚于期望时间，其中 S013 的 2 个首批箱超出硬时限（合计超时 1853.4 s）；本文方案以多 7 个架次、多 13.0\% 能耗为代价，完成时间缩短 37.9\%，全部准时。多点架次也有贡献：把 6 个多点架次各拆成两个单点架次，总能耗增加 9.82 kWh，无人机与电池分别多占 7162.5 s 与 13\,664.5 s。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{Q2-24_问题一二对比哑铃图}
+\caption{问题一方案与问题二方案对比}
+\label{fig:q2vsq1}
+\end{figure}
+
+\subsection{小结}
+
+问题二的结论如下：（1）本文方案共 25 个架次（A 型 13 个、B 型 6 个、C 型 6 个，其中多点架次 6 个），80 箱全部准时，全部任务完成时间 5929.7 s，总能耗 66.80 kWh；（2）无人机与电池的同时在用数均不超过库存，B、C 型需每架 2 组电池轮换；（3）及时性与完成时间基本一致，完成时间与能耗、架次冲突，放宽 5\% 完成时间可节能 4.2\%；（4）完成时间与列生成下界的间隙为 9.57\%，CP-SAT 重组结果优于 ALNS 与价格与分支。第 8 章在本章的候选池与模型上加入通信约束；本章的 C 型多点架次 S007→S003 在问题三中不可用，原因见\secref{sec:q3-site}。

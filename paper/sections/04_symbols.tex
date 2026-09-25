@@ -1,0 +1,48 @@
+\section{符号说明}
+
+本文主要符号见\tabref{tab:symbols}，其余符号在文中说明。
+
+\begin{table}[htbp]
+\centering
+\caption{主要符号说明}
+\label{tab:symbols}
+\renewcommand\arraystretch{1.12}
+\begin{tabularx}{\textwidth}{p{3.6cm}Lp{1.6cm}}
+\toprule
+符号 & 含义 & 单位 \\
+\midrule
+$\mathcal I$，$i,j$ & 服务区集合（S001–S015）与节点下标，下标 $0$ 表示 O01 & — \\
+$\mathcal K$，$k$ & 物资类别集合（医疗、饮用水、食品、卫生用品） & — \\
+$\mathcal G$，$g$ & 运输无人机机型集合 $\{\mathrm A,\mathrm B,\mathrm C\}$ & — \\
+$N_{ik}$ & 服务区 $i$ 的 $k$ 类货箱需求数 & 箱 \\
+$w_k$，$v_k$ & $k$ 类单箱质量、单箱体积 & kg，m$^3$ \\
+$Q_g$，$V_g$ & 机型 $g$ 的最大载货质量、最大装载体积 & kg，m$^3$ \\
+$m^0_g$ & 机型 $g$ 含电池的空载质量 & kg \\
+$\Euse_g$ & 机型 $g$ 单组电池的可用能量 & kWh \\
+$L^0_g$，$L^{\mathrm F}_g$，$L_g(q)$ & 空载、满载标准航程，载荷为 $q$ 时的等效航程 & m \\
+$\rho$ & 返航安全余量比例（基准值 20\%） & — \\
+$d_{ij}$ & 航段 $i\to j$ 的水平距离 & m \\
+$H_{ij}$，$h^+_{ij}$，$h^-_{ij}$ & 航段的巡航海拔、爬升高度、下降高度 & m \\
+$z_i$ & 节点 $i$ 的作业高度（海拔） & m \\
+$v^{\uparrow}_g$，$v^{\mathrm c}_g$，$v^{\downarrow}_g$ & 机型 $g$ 的爬升、巡航、下降速度 & m/s \\
+$\eta$ & 爬升能耗效率（0.72） & — \\
+$E_{g,ij}(q)$，$t_{g,ij}$ & 机型 $g$ 载荷为 $q$ 时的航段能耗，航段飞行时间 & kWh，s \\
+$q^*_{g,i}$ & 机型 $g$ 往返服务区 $i$ 的最大安全载荷 & kg \\
+$T^{\mathrm{full}}$，$t^{\mathrm{chg}}(s)$ & 等效完全充电时间，从荷电状态 $s$ 充满所需时间 & s \\
+$n_g$，$b_g$ & 机型 $g$ 的实体无人机数、共享电池组数 & 架，组 \\
+$t^{\exp}_b$，$\bar t_b$，$\omega_b$ & 货箱 $b$ 的期望送达时间、硬时限、应急优先系数 & s，s，— \\
+$p$，$x_p$ & 装载模式，模式的使用次数（问题一） & —，次 \\
+$c$，$\mathcal C$ & 架次模板，候选池（问题二、三） & — \\
+$s_c$，$D_c$，$R_c$ & 架次开始时刻、架次时长、返回后的充电时间 & s \\
+$\Tmax$ & 全部任务完成时间（问题三为联合任务完成时间） & s \\
+$L_{\mathrm{FS}}$，$\delta$ & 自由空间传播损耗，地形遮挡指示（遮挡取 1） & dB，— \\
+$L^{\max}$，$D^{\mathrm{los}}$，$D^{\mathrm{obs}}$ & 双向链路门限，视距与遮挡时的最远三维距离 & dB，km \\
+$\mathrm{MVA}(\cdot)$ & 最低可见海拔 & m \\
+$\sigma$，$z^{\mathrm h}_\sigma$ & 中继站（W、E、N），悬停海拔 & —，m \\
+$K$，$\mathcal D_\ell$ & 分组数，第 $\ell$ 个任务组 & — \\
+$v_r(\cdot)$，$\phi_u$ & 第 $r$ 类资源的需求集合函数，超节点 $u$ 的 Shapley 值 & 件 \\
+$\beta$ & 均衡门槛（基准值 0.5） & — \\
+\bottomrule
+\end{tabularx}
+\tabnote{注：时刻以救援作业开始为 0，此时全部资源在 O01、荷电状态为 100\%；高度一律为海拔。其他符号见正文。}
+\end{table}
