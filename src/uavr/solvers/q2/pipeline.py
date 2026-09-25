@@ -29,8 +29,9 @@ from .schedule import Metrics, decode, metrics
 from .solution import build_solution, left_shift, templates_of
 
 # 资源弹性的情形：(机型, "drones" | "batt", 变化量)
-SENS_CASES = [("A", "drones", -1), ("A", "drones", 1), ("B", "drones", 1), ("C", "drones", 1),
-              ("A", "batt", -1), ("A", "batt", 1), ("B", "batt", -1), ("C", "batt", -1)]
+SENS_CASES = [("A", "drones", -1), ("A", "drones", 1), ("B", "drones", -1), ("B", "drones", 1),
+              ("C", "drones", -1), ("C", "drones", 1), ("A", "batt", -1), ("A", "batt", 1),
+              ("B", "batt", -1), ("B", "batt", 1), ("C", "batt", -1), ("C", "batt", 1)]
 
 
 def out_dir() -> Path:

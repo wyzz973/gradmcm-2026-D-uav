@@ -25,9 +25,11 @@
 \section{问题二的逐箱送达时刻}\label{app:q2deliv}
 
 \begin{center}
-\zihao{-5}\renewcommand\arraystretch{0.98}
+\begin{minipage}{\textwidth}
+\centering\zihao{-5}\renewcommand\arraystretch{0.98}
 \captionof{table}{问题二逐箱送达时刻}\label{tab:q2deliv}
 \input{tables/q2_deliveries}
+\end{minipage}
 \end{center}
 \tabnote{注：货箱编号为“服务区-物资-序号”，MED、WAT、FOD、HYG 分别为医疗物资、饮用水、应急食品、生活卫生用品。}
 
@@ -46,9 +48,11 @@
 \subsection{逐箱送达时刻}\label{app:q3deliv}
 
 \begin{center}
-\zihao{-5}\renewcommand\arraystretch{0.98}
+\begin{minipage}{\textwidth}
+\centering\zihao{-5}\renewcommand\arraystretch{0.98}
 \captionof{table}{问题三逐箱送达时刻}\label{tab:q3deliv}
 \input{tables/q3_deliveries}
+\end{minipage}
 \end{center}
 
 \clearpage
@@ -112,12 +116,10 @@ for gi, g in enumerate(groups):
 \subsection{子集资源需求表}
 
 \begin{Python}{src/uavr/solvers/q4/subsets.py（节选）}
-def _doubling(base: np.ndarray, n: int) -> np.ndarray:
-    """子集和表：out[S] = sum_{i in S} base[i]。"""
+def _doubling(base: np.ndarray, n: int) -> np.ndarray:   # out[S] = sum_{i in S} base[i]
     out = np.zeros((1 << n,) + base.shape[1:], dtype=base.dtype)
     for b in range(n):
-        lo = 1 << b
-        out[lo:2 * lo] = out[:lo] + base[b]
+        out[1 << b:2 << b] = out[:1 << b] + base[b]
     return out
 
 for ri, res in enumerate(RES):
@@ -130,7 +132,7 @@ for ri, res in enumerate(RES):
         req[:, ri] = _doubling(occ[res], n).max(axis=1)
 refmask = _doubling_or(node_rmask, n)                       # 中继类：引用集合取并
 uniq, inv = np.unique(refmask, return_inverse=True)
-bits = ((uniq[:, None] >> np.arange(len(relay_ids))[None, :]) & 1)
+bits = (uniq[:, None] >> np.arange(len(relay_ids))[None, :]) & 1
 for res in RELAY_RES:
     req[:, RES.index(res)] = (bits @ occ[res]).max(axis=1)[inv]
 \end{Python}

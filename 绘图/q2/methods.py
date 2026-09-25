@@ -1,6 +1,6 @@
 """问题二 F 组：算法与验证（Q2-27 ~ Q2-34）。
 
-方法配色（见 draw_b.METHOD）：ALNS = 暖灰 ⬢；列生成 / 价格与分支 = 玫瑰 ⬟；ALNS ↔ CP-SAT 迭代 = 金黄 ◆；下界 = 深色虚线。
+方法配色（见 draw_b.METHOD）：ALNS = 暖灰 ⬢；列生成 / 分支定价 = 玫瑰 ⬟；ALNS ↔ CP-SAT 迭代 = 金黄 ◆；下界 = 深色虚线。
 Q2-32 ~ Q2-34 用 calc_b.alns_traces()：按正式配置重跑 8 个种子并逐次迭代记账（结果与 q2_alns_runs.csv 逐项一致）。
 口径：CP-SAT 只在候选池内精确；全局最优性用列生成 LP 下界衡量；下界是 LP 松弛。
 """
@@ -89,7 +89,7 @@ def q2_27():
         x = xs[f"r{r.round}"]
         mk(ax, x, r.makespan_s, fo, eo, mo, ms=8.5 if r.round == last else 6.8, z=6)
         ax.text(x, r.makespan_s + 50, f"{r.makespan_s:.1f}", ha="center", va="bottom", fontsize=7.5, color=INK)
-    labels = ["列生成\nLP 下界", f"ALNS\n{len(runs)} 次运行", "价格与分支"] + \
+    labels = ["列生成\nLP 下界", f"ALNS\n{len(runs)} 次运行", "分支定价"] + \
              [f"CP-SAT 第 {r.round} 轮" + ("\n本文方案" if r.round == last else f"\n候选池 {thousands(r.pool)}")
               for r in cp.itertuples()]
     ax.set_xticks(range(len(labels)), labels)
@@ -137,7 +137,7 @@ def q2_28():
     last = len(cp) - 1
     for i, r in cp.iterrows():
         mk(ax, r.pool, r.makespan_s, fo, eo, mo, ms=9 if i == last else 7, z=6)
-    ax.text(x0 + 70, pb.makespan_s, f"热启动：价格与分支\n{pb.makespan_s:.1f} s", ha="left", va="center", fontsize=7.5,
+    ax.text(x0 + 70, pb.makespan_s, f"热启动：分支定价\n{pb.makespan_s:.1f} s", ha="left", va="center", fontsize=7.5,
             color=ep, linespacing=1.2)
     d0 = cp.makespan_s.iloc[0] - pb.makespan_s
     ax.text(x0 - 70, (cp.makespan_s.iloc[0] + pb.makespan_s) / 2, f"{num(d0, 1, sign=True)} s", ha="right",

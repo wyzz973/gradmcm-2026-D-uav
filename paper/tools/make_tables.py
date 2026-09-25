@@ -157,7 +157,7 @@ def q2_methods() -> None:
     lines = [r"\toprule", r"方法 & \makecell{候选池\\模板数} & \makecell{完成时间\\/s} & \makecell{与下界\\间隙} & \makecell{总能耗\\/kWh} & \makecell{架次\\（A/B/C）} \\",
              r"\midrule"]
     for x in r:
-        name = x["method"] if x["round"] == "0" else f"CP-SAT 第 {x['round']} 轮"
+        name = x["method"].replace("价格与分支", "分支定价") if x["round"] == "0" else f"CP-SAT 第 {x['round']} 轮"
         if x["round"] == "3":
             name = r"\textbf{CP-SAT 第 3 轮（本文方案）}"
         pool = num(float(x["pool"]), 0) if x["pool"] else "—"

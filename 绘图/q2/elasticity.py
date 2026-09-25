@@ -1,6 +1,6 @@
 """问题二 E 组：资源弹性（Q2-25、Q2-26）。
 
-资源弹性的 8 种情形取自 results/q2/q2_resource_sensitivity.csv：在同一候选池上以本文方案热启动、限时重解
+资源弹性的 12 种情形（各型无人机、电池各增减 1）取自 results/q2/q2_resource_sensitivity.csv：在同一候选池上以本文方案热启动、限时重解
 （完成时间 → 能耗），是该资源条件下可达完成时间的上包络；增配时热启动仍可行，结果不会差于本文方案。
 """
 from __future__ import annotations
@@ -38,7 +38,7 @@ def q2_25():
             if res == "电池":
                 kw.update(hatch=hatch, hatchcolor=pal.line[g])
             ax.add_patch(Rectangle((0, y - h / 2), r.d, h, **kw))
-            unit = "架" if res == "无人机" else "块"
+            unit = "架" if res == "无人机" else "组"
             lab = f"{int(r.count)} {unit}：{num(r.d, 1, sign=True)} s"
             ax.text(r.d + (-18 if r.d < 0 else 18), y, lab, ha="right" if r.d < 0 else "left", va="center",
                     fontsize=7.5, color=pal.line[g], zorder=5)
@@ -48,24 +48,26 @@ def q2_25():
             ax.text(18, y, "未计算", ha="left", va="center", fontsize=6.8, color="#A39C90", zorder=5)
     ax.axvline(0, color=pal.ink, lw=0.7, zorder=4)
     now = {(g, res): int(tp.loc[g, "n_drones" if res == "无人机" else "n_batteries"]) for g, res in rank.index}
-    ax.set_yticks(range(len(rank)), [f"{g} 型{_RES_CN[res]}：现有 {now[(g, res)]} {'架' if res == '无人机' else '块'}"
+    ax.set_yticks(range(len(rank)), [f"{g} 型{_RES_CN[res]}：现有 {now[(g, res)]} {'架' if res == '无人机' else '组'}"
                                      for g, res in rank.index])
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     lo, hi = rs.d.min(), rs.d.max()
-    ax.set_xlim(lo - 420, hi + 420)
+    ax.set_xlim(lo - 720, hi + 620)
     ax.set_ylim(-0.6, len(rank) - 0.25)
-    ax.set_xticks([-500, 0, 500, 1000, 1500])
+    top = 500 * np.ceil(hi / 500)
+    ax.set_xticks(np.arange(-500, top + 1, 500))
     minus_axis(ax.xaxis)
-    ax.spines["bottom"].set_bounds(-500, 1500)
+    ax.spines["bottom"].set_bounds(-500, top)
     ax.set_xlabel("完成时间变化 / s")
     P.light_grid(ax, axis="x")
     sec = ax.secondary_xaxis("top", functions=(lambda s: 100 * s / base, lambda p: p * base / 100))
-    sec.set_xticks([-10, 0, 10, 20])
+    ptop = 10 * np.floor(100 * hi / base / 10)
+    sec.set_xticks(np.arange(-10, ptop + 1, 10))
     sec.xaxis.set_major_formatter(__import__("matplotlib.ticker", fromlist=["FuncFormatter"]).FuncFormatter(
         lambda v, _: f"{v:+.0f}%".replace("-", "−").replace("+0%", "0%")))
     sec.tick_params(labelsize=7.5, length=2.5)
-    sec.spines["top"].set_bounds(-10, 20)
+    sec.spines["top"].set_bounds(-10, ptop)
     sec.set_xlabel("相对本文方案的变化", fontsize=8, labelpad=3)
     ax.text(-30, len(rank) - 0.42, "← 增配 1 个", ha="right", va="center", fontsize=7.5, color=INK)
     ax.text(30, len(rank) - 0.42, "减配 1 个 →", ha="left", va="center", fontsize=7.5, color=INK)
@@ -117,7 +119,7 @@ def q2_26():
                 zorder=6)
         need = n_d * mr
         diff = n_b - need
-        lab = f"{g} 型：需 {need:.1f} 块，有 {n_b} 块"
+        lab = f"{g} 型：需 {need:.1f} 组，有 {n_b} 组"
         stats[g] = {"n_drones": n_d, "n_batteries": n_b, "stock_ratio": round(y, 4), "mean_ratio": round(mr, 4),
                     "agg_ratio": round(float((x.duration_s + x.charge_s).sum() / x.duration_s.sum()), 4),
                     "ratio_range": [round(float(x.r.min()), 4), round(float(x.r.max()), 4)],
@@ -125,7 +127,7 @@ def q2_26():
         pos = {"A": (mr + 0.035, (y + mr) / 2, "left"), "B": (mr - 0.05, y + 0.075, "right"),
                "C": (2.24, 1.925, "right")}[g]
         if g == "C":
-            lab = f"{g} 型：需 {need:.1f} 块\n有 {n_b} 块"
+            lab = f"{g} 型：需 {need:.1f} 组\n有 {n_b} 组"
         ax.text(pos[0], pos[1], lab, ha=pos[2], va="center", fontsize=7.5, color=pal.line[g], zorder=7,
                 linespacing=1.2)
     ax.set_xlim(lo, hi)

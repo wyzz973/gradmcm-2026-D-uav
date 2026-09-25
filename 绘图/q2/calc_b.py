@@ -229,7 +229,7 @@ def feasible_points() -> pd.DataFrame:
         if r.variant == "pb_energy_cap100":
             pm = pb_energy_mix()
             mix = {f"n_{g}": float(pm[f"n_{g}"]) for g in D.TYPES} if pm["matches_record"] else {}
-        rows.append(dict(src="pb_" + r.objective, label=f"价格与分支（{'完成时间' if r.objective == 'makespan' else '能耗'}）",
+        rows.append(dict(src="pb_" + r.objective, label=f"分支定价（{'完成时间' if r.objective == 'makespan' else '能耗'}）",
                          makespan_s=r.makespan_s, energy_kwh=r.energy_kwh, sorties=r.sorties,
                          wmean_delivery_s=r.wmean_delivery_s, tardiness=r.tardiness, **mix))
     mh = D.table("q2_matheuristic_history.csv")

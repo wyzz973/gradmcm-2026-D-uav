@@ -127,7 +127,7 @@ def q2_20():
     r1 = cr.loc["CP-SAT 第 1 轮"]
     ins.annotate("第 1 轮", xy=(r1.makespan_s, r1.energy_kwh), xytext=(r1.makespan_s - 26, 65.62), ha="right",
                  va="center", arrowprops=lead, **lab)
-    ins.annotate("价格与分支", xy=(pb0.makespan_s, pb0.energy_kwh), xytext=(pb0.makespan_s + 2, 66.62), ha="center",
+    ins.annotate("分支定价", xy=(pb0.makespan_s, pb0.energy_kwh), xytext=(pb0.makespan_s + 2, 66.62), ha="center",
                  va="bottom", arrowprops=lead, **lab)
     ax.indicate_inset_zoom(ins, edgecolor="#9A9A9A", lw=0.6, alpha=1)
     ax.set_xlim(x0, x1)
@@ -139,7 +139,7 @@ def q2_20():
     handles = [handle(pal.fill["ours"], pal.line["ours"], "D", 7, label="本文方案"),
                handle("white", pal.line["ours"], "D", 5, label="迭代中间解"),
                handle(_EPS_FC, _EPS_EC, "o", 4.6, label="ε-约束与单目标方案"),
-               handle(pal.fill["alt"], pal.line["alt"], "p", 6.5, label="价格与分支"),
+               handle(pal.fill["alt"], pal.line["alt"], "p", 6.5, label="分支定价"),
                handle(pal.fill["base"], pal.line["base"], "h", 6.2, label="ALNS"),
                handle("white", "#A39C90", "o", 4.4, label="空心：被支配的可行解"),
                Line2D([], [], color=INK, lw=1.1, label="非支配阶梯"),

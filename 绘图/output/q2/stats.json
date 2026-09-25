@@ -95,7 +95,7 @@
    },
    {
     "src": "pb_energy",
-    "label": "价格与分支（能耗）",
+    "label": "分支定价（能耗）",
     "makespan_s": 6526.1,
     "energy_kwh": 62.9245,
     "sorties": 22
@@ -168,7 +168,7 @@
    },
    {
     "src": "pb_makespan",
-    "label": "价格与分支（完成时间）",
+    "label": "分支定价（完成时间）",
     "makespan_s": 6003.0,
     "energy_kwh": 66.096
    },
@@ -1015,6 +1015,18 @@
    {
     "type": "B",
     "resource": "无人机",
+    "delta": -1,
+    "count": 1,
+    "makespan_s": 7851.8,
+    "d_s": 1922.1,
+    "d_pct": 32.41,
+    "energy_kwh": 64.5339,
+    "sorties": 21,
+    "tardiness": 0.0
+   },
+   {
+    "type": "B",
+    "resource": "无人机",
     "delta": 1,
     "count": 3,
     "makespan_s": 5866.7,
@@ -1022,6 +1034,18 @@
     "d_pct": -1.06,
     "energy_kwh": 65.8626,
     "sorties": 25,
+    "tardiness": 0.0
+   },
+   {
+    "type": "C",
+    "resource": "无人机",
+    "delta": -1,
+    "count": 1,
+    "makespan_s": 8929.1,
+    "d_s": 2999.4,
+    "d_pct": 50.58,
+    "energy_kwh": 68.1092,
+    "sorties": 26,
     "tardiness": 0.0
    },
    {
@@ -1073,6 +1097,18 @@
     "tardiness": 0.0
    },
    {
+    "type": "B",
+    "resource": "电池",
+    "delta": 1,
+    "count": 5,
+    "makespan_s": 5903.0,
+    "d_s": -26.7,
+    "d_pct": -0.45,
+    "energy_kwh": 66.8193,
+    "sorties": 25,
+    "tardiness": 0.0
+   },
+   {
     "type": "C",
     "resource": "电池",
     "delta": -1,
@@ -1083,15 +1119,27 @@
     "energy_kwh": 66.9262,
     "sorties": 24,
     "tardiness": 0.0
+   },
+   {
+    "type": "C",
+    "resource": "电池",
+    "delta": 1,
+    "count": 5,
+    "makespan_s": 5903.0,
+    "d_s": -26.7,
+    "d_pct": -0.45,
+    "energy_kwh": 66.8193,
+    "sorties": 25,
+    "tardiness": 0.0
    }
   ],
   "order_top_to_bottom": [
+   "C无人机",
+   "B无人机",
    "A无人机",
    "B电池",
    "C电池",
-   "C无人机",
-   "A电池",
-   "B无人机"
+   "A电池"
   ],
   "all_on_time": true
  },
