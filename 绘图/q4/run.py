@@ -7,7 +7,7 @@ import sys
 import traceback
 
 # 模块 → 编号段（与 候选图清单.md 的分组一致）
-_GROUPS = [("partition", 1, 5), ("config", 6, 9), ("causes", 10, 15), ("ensemble", 16, 24),
+_GROUPS = [("partition", 1, 5), ("resources", 6, 9), ("causes", 10, 15), ("ensemble", 16, 24),
            ("sensitivity", 25, 31)]
 
 

@@ -1,0 +1,2204 @@
+{
+ "Q3-17_通信保障泳道": {
+  "segments": 231,
+  "sorties": 25,
+  "by_mode": {
+   "E": {
+    "segments": 24,
+    "seconds": 2632.2
+   },
+   "N": {
+    "segments": 9,
+    "seconds": 965.8
+   },
+   "W": {
+    "segments": 70,
+    "seconds": 9204.0
+   },
+   "direct": {
+    "segments": 128,
+    "seconds": 22108.0
+   }
+  },
+  "direct_s": 22108.0,
+  "relay_s": 12802.1,
+  "relay_segments": 103,
+  "sorties_using_relay": 17,
+  "relay_share_mean_used_pct": 45.7,
+  "relay_share_mean_all_pct": 31.1,
+  "relay_share_max_pct": 60.0,
+  "relay_share_max_sortie": "Q3-T013",
+  "switches": [
+   {
+    "sortie": "Q3-T020",
+    "t_s": 4743.4,
+    "from": "W",
+    "to": "N"
+   },
+   {
+    "sortie": "Q3-T022",
+    "t_s": 5017.3,
+    "from": "W",
+    "to": "N"
+   }
+  ],
+  "duty_s": {
+   "W": [
+    2240.9,
+    5413.0
+   ],
+   "E": [
+    790.1,
+    1619.0
+   ],
+   "N": [
+    4416.2,
+    5364.0
+   ]
+  },
+  "direct_only_sorties": [
+   "Q3-T001",
+   "Q3-T002",
+   "Q3-T006",
+   "Q3-T007",
+   "Q3-T009",
+   "Q3-T014",
+   "Q3-T015",
+   "Q3-T025"
+  ]
+ },
+ "Q3-18_联合资源甘特图": {
+  "makespan_s": 5931.6,
+  "drones": [
+   "U01",
+   "U02",
+   "U03",
+   "U04",
+   "U05",
+   "U06",
+   "U07",
+   "U08"
+  ],
+  "drone_type": {
+   "U01": "A",
+   "U02": "A",
+   "U03": "A",
+   "U04": "A",
+   "U05": "B",
+   "U06": "B",
+   "U07": "C",
+   "U08": "C"
+  },
+  "sorties_per_drone": {
+   "U01": 4,
+   "U02": 3,
+   "U03": 3,
+   "U04": 3,
+   "U05": 3,
+   "U06": 3,
+   "U07": 3,
+   "U08": 3
+  },
+  "drone_busy_s": {
+   "U01": 5755.0,
+   "U02": 5581.7,
+   "U03": 5359.7,
+   "U04": 5511.3,
+   "U05": 5800.1,
+   "U06": 5091.8,
+   "U07": 5837.0,
+   "U08": 5873.5
+  },
+  "relay_sorties": {
+   "RS001": {
+    "relay": "R01",
+    "module": "RE01",
+    "station": "E",
+    "start_s": 65.0,
+    "link_ready_s": 790.1,
+    "service_end_s": 1619.0,
+    "return_s": 2183.4,
+    "charge_s": 723.3,
+    "module_ready_s": 2906.7
+   },
+   "RS002": {
+    "relay": "R02",
+    "module": "RE02",
+    "station": "W",
+    "start_s": 1570.0,
+    "link_ready_s": 2240.9,
+    "service_end_s": 5413.0,
+    "return_s": 5925.3,
+    "charge_s": 999.4,
+    "module_ready_s": 6924.7
+   },
+   "RS003": {
+    "relay": "R01",
+    "module": "RE01",
+    "station": "N",
+    "start_s": 3679.0,
+    "link_ready_s": 4416.2,
+    "service_end_s": 5364.0,
+    "return_s": 5931.6,
+    "charge_s": 744.3,
+    "module_ready_s": 6675.9
+   }
+  },
+  "modules_used": [
+   "RE01",
+   "RE02"
+  ],
+  "modules_total": 6,
+  "R01_idle_between_s": 1195.6,
+  "module_ready_to_reuse_s": {
+   "RE01": [
+    772.3
+   ],
+   "RE02": []
+  }
+ },
+ "Q3-01_G01最低可见高度场": {
+  "need_agl_inside_m": {
+   "p10": 135.7,
+   "median": 396.9,
+   "p90": 996.3,
+   "max": 1706.8
+  },
+  "share_inside_le_100m": 0.063,
+  "share_inside_le_300m": 0.345,
+  "share_inside_gt_300m": 0.655,
+  "area_mva_minus_cruise_m": {
+   "S001": 112.8,
+   "S002": 358.5,
+   "S003": 378.2,
+   "S004": 95.5,
+   "S005": 71.8,
+   "S006": 244.8,
+   "S007": 67.9,
+   "S008": 192.5,
+   "S009": 298.7,
+   "S010": 485.8,
+   "S011": 76.7,
+   "S012": 349.2,
+   "S013": 252.2,
+   "S014": 319.4,
+   "S015": 350.5
+  },
+  "area_need_agl_at_node_m": {
+   "S001": 232.5,
+   "S002": 478.2,
+   "S003": 632.1,
+   "S004": 297.6,
+   "S005": 223.5,
+   "S006": 333.3,
+   "S007": 261.3,
+   "S008": 318.9,
+   "S009": 401.9,
+   "S010": 602.6,
+   "S011": 194.2,
+   "S012": 511.4,
+   "S013": 331.1,
+   "S014": 590.0,
+   "S015": 485.2
+  },
+  "d_obs_direct_km": 3.956,
+  "grid": "全分辨率 730×855 像元中心",
+  "mva_node_interp_minus_exact_m": {
+   "S001": -0.0,
+   "S002": 0.0,
+   "S003": 1.3,
+   "S004": -0.0,
+   "S005": -5.69,
+   "S006": 0.0,
+   "S007": -2.12,
+   "S008": 0.0,
+   "S009": 0.0,
+   "S010": 3.41,
+   "S011": -0.0,
+   "S012": -0.0,
+   "S013": 1.98,
+   "S014": 0.0,
+   "S015": 0.0
+  },
+  "blind_start_field_minus_exact_m": {
+   "S002": 1.0,
+   "S003": 0.6,
+   "S004": 0.4,
+   "S005": 0.7,
+   "S007": 0.5,
+   "S008": 0.4,
+   "S009": 0.4,
+   "S010": 0.2,
+   "S012": 0.8,
+   "S013": 0.7,
+   "S014": 0.7,
+   "S015": 0.6
+  }
+ },
+ "Q3-19_区间包含同步示意": {
+  "relay_sortie": "Q3-RS001",
+  "station": "E",
+  "link_ready_s": 790.11,
+  "service_end_s": 1619.0,
+  "service_s": 828.9,
+  "served": [
+   "Q3-T003",
+   "Q3-T004",
+   "Q3-T005",
+   "Q3-T008"
+  ],
+  "groups": [
+   {
+    "sortie": "Q3-T003",
+    "t0_s": 791.46,
+    "t1_s": 1202.87,
+    "slack_left_s": 1.35,
+    "slack_right_s": 416.13
+   },
+   {
+    "sortie": "Q3-T004",
+    "t0_s": 809.51,
+    "t1_s": 1618.16,
+    "slack_left_s": 19.41,
+    "slack_right_s": 0.84
+   },
+   {
+    "sortie": "Q3-T005",
+    "t0_s": 806.83,
+    "t1_s": 1421.97,
+    "slack_left_s": 16.73,
+    "slack_right_s": 197.03
+   },
+   {
+    "sortie": "Q3-T008",
+    "t0_s": 791.35,
+    "t1_s": 1588.35,
+    "slack_left_s": 1.24,
+    "slack_right_s": 30.65
+   }
+  ],
+  "binding_left": {
+   "sortie": "Q3-T008",
+   "slack_s": 1.24
+  },
+  "binding_right": {
+   "sortie": "Q3-T004",
+   "slack_s": 0.84
+  },
+  "union_s": [
+   791.35,
+   1618.16
+  ],
+  "all_groups_min_slack_s": {
+   "E": {
+    "left": 1.24,
+    "right": 0.84
+   },
+   "N": {
+    "left": 327.16,
+    "right": 0.59
+   },
+   "W": {
+    "left": 1.14,
+    "right": 0.62
+   }
+  }
+ },
+ "Q3-02_直连余量地图": {
+  "altitude": "所需巡航海拔场 H(p)（问题一 Q1-04 同一场）",
+  "share_inside_margin_ge0": 0.198,
+  "share_inside_los_at_H": 0.045,
+  "share_inside_margin_ge0_beyond_d_obs": 0.004,
+  "margin_inside_db": [
+   -10.94,
+   -4.3,
+   51.56
+  ],
+  "tail_start_km": {
+   "S002": 3.953,
+   "S003": 3.934,
+   "S004": 5.586,
+   "S005": 3.952,
+   "S007": 3.939,
+   "S008": 4.356,
+   "S009": 3.954,
+   "S010": 3.946,
+   "S012": 3.947,
+   "S013": 3.948,
+   "S014": 3.931,
+   "S015": 3.933
+  },
+  "node_margin_field_minus_exact_db_max": 0.0,
+  "node_margin_exact_db": {
+   "S001": 2.24,
+   "S002": -5.45,
+   "S003": -5.29,
+   "S004": -5.81,
+   "S005": -2.51,
+   "S006": 1.86,
+   "S007": -1.21,
+   "S008": -6.2,
+   "S009": -3.18,
+   "S010": -1.67,
+   "S011": 2.97,
+   "S012": -5.43,
+   "S013": -1.78,
+   "S014": -2.76,
+   "S015": -3.65
+  }
+ },
+ "Q3-20_Marey时距图": {
+  "station_dist_km": {
+   "W": 4.6,
+   "E": 5.51,
+   "N": 6.09
+  },
+  "direct_obs_limit_km": 3.956,
+  "direct_los_limit_km": 12.511,
+  "max_dist_km": 8.08,
+  "relay_group_start_dist_km": [
+   3.93,
+   7.71
+  ],
+  "relay_group_start_dist_median_km": 3.95,
+  "n_groups": 19
+ },
+ "Q3-21_中继并发服务剖面": {
+  "peak": {
+   "W": {
+    "n": 6,
+    "t0_s": 4631.1,
+    "t1_s": 4743.4,
+    "dur_s": 112.3
+   },
+   "E": {
+    "n": 4,
+    "t0_s": 809.5,
+    "t1_s": 1202.9,
+    "dur_s": 393.4
+   },
+   "N": {
+    "n": 2,
+    "t0_s": 5017.3,
+    "t1_s": 5363.1,
+    "dur_s": 345.8
+   }
+  },
+  "airborne_max": 8,
+  "over_cap_s": {
+   "3": {
+    "W": 1111.4,
+    "E": 393.4,
+    "N": 0.0
+   },
+   "4": {
+    "W": 698.8,
+    "E": 0.0,
+    "N": 0.0
+   },
+   "5": {
+    "W": 119.1,
+    "E": 0.0,
+    "N": 0.0
+   }
+  },
+  "sorties_per_station": {
+   "E": 4,
+   "N": 2,
+   "W": 13
+  },
+  "groups_per_station": {
+   "E": 4,
+   "N": 2,
+   "W": 13
+  },
+  "duty_busy_pct": {
+   "W": 99.5,
+   "E": 99.7,
+   "N": 65.4
+  },
+  "mean_concurrency_during_duty": {
+   "W": 2.9,
+   "E": 3.18,
+   "N": 1.02
+  }
+ },
+ "Q3-22_通信保障冲积图": {
+  "total_s": 34910.0,
+  "by_mode_s": {
+   "E": 2632.2,
+   "N": 965.8,
+   "W": 9204.0,
+   "direct": 22108.0
+  },
+  "by_mode_share_pct": {
+   "E": 7.5,
+   "N": 2.8,
+   "W": 26.4,
+   "direct": 63.3
+  },
+  "by_kind_s": {
+   "climb": 3497.7,
+   "cruise": 19875.8,
+   "descent": 4240.5,
+   "handover": 7296.0
+  },
+  "relay_share_by_kind_pct": {
+   "climb": 26.4,
+   "cruise": 28.6,
+   "descent": 25.6,
+   "handover": 69.9
+  },
+  "area_order": [
+   "S010",
+   "S012",
+   "S014",
+   "S004",
+   "S013",
+   "S002",
+   "S003",
+   "S005",
+   "S007",
+   "S008",
+   "S009",
+   "S011",
+   "S015",
+   "S001",
+   "S006"
+  ],
+  "direct_only_areas": [
+   "S001",
+   "S006"
+  ],
+  "area_relay_s": {
+   "S010": 916.0,
+   "S012": 797.0,
+   "S014": 615.1,
+   "S004": 832.8,
+   "S013": 898.3,
+   "S002": 1605.2,
+   "S003": 1617.5,
+   "S005": 691.4,
+   "S007": 1153.1,
+   "S008": 1592.5,
+   "S009": 703.3,
+   "S011": 93.8,
+   "S015": 1286.0,
+   "S001": 0.0,
+   "S006": 0.0
+  }
+ },
+ "Q3-03_G01地平线极坐标图": {
+  "horizon_deg": [
+   2.05,
+   6.86,
+   11.74
+  ],
+  "horizon_range_km": 12.51,
+  "obstacle_dist_km_median": 0.459,
+  "share_az_obstacle_within_0.5km": 0.505,
+  "share_az_obstacle_within_1km": 0.681,
+  "areas": {
+   "S001": {
+    "az": 24.6,
+    "cruise_deg": 2.35,
+    "need_deg": 4.46,
+    "deficit_deg": 2.11,
+    "mva_minus_H_m": 112.8
+   },
+   "S002": {
+    "az": 22.5,
+    "cruise_deg": 1.25,
+    "need_deg": 4.01,
+    "deficit_deg": 2.77,
+    "mva_minus_H_m": 358.5
+   },
+   "S003": {
+    "az": 299.0,
+    "cruise_deg": 3.26,
+    "need_deg": 6.23,
+    "deficit_deg": 2.96,
+    "mva_minus_H_m": 378.2
+   },
+   "S004": {
+    "az": 5.6,
+    "cruise_deg": 1.86,
+    "need_deg": 2.57,
+    "deficit_deg": 0.71,
+    "mva_minus_H_m": 95.5
+   },
+   "S005": {
+    "az": 357.2,
+    "cruise_deg": 1.94,
+    "need_deg": 2.72,
+    "deficit_deg": 0.78,
+    "mva_minus_H_m": 71.8
+   },
+   "S006": {
+    "az": 268.4,
+    "cruise_deg": 3.92,
+    "need_deg": 8.27,
+    "deficit_deg": 4.35,
+    "mva_minus_H_m": 244.8
+   },
+   "S007": {
+    "az": 300.7,
+    "cruise_deg": 4.59,
+    "need_deg": 5.44,
+    "deficit_deg": 0.85,
+    "mva_minus_H_m": 67.9
+   },
+   "S008": {
+    "az": 346.7,
+    "cruise_deg": 1.6,
+    "need_deg": 2.96,
+    "deficit_deg": 1.36,
+    "mva_minus_H_m": 192.5
+   },
+   "S009": {
+    "az": 24.7,
+    "cruise_deg": 1.46,
+    "need_deg": 4.45,
+    "deficit_deg": 2.99,
+    "mva_minus_H_m": 298.7
+   },
+   "S010": {
+    "az": 75.4,
+    "cruise_deg": 3.44,
+    "need_deg": 9.19,
+    "deficit_deg": 5.74,
+    "mva_minus_H_m": 485.8
+   },
+   "S011": {
+    "az": 337.4,
+    "cruise_deg": 3.01,
+    "need_deg": 4.57,
+    "deficit_deg": 1.56,
+    "mva_minus_H_m": 76.7
+   },
+   "S012": {
+    "az": 46.5,
+    "cruise_deg": 2.06,
+    "need_deg": 4.76,
+    "deficit_deg": 2.7,
+    "mva_minus_H_m": 349.2
+   },
+   "S013": {
+    "az": 59.0,
+    "cruise_deg": 2.97,
+    "need_deg": 5.93,
+    "deficit_deg": 2.96,
+    "mva_minus_H_m": 252.2
+   },
+   "S014": {
+    "az": 93.9,
+    "cruise_deg": 4.69,
+    "need_deg": 8.02,
+    "deficit_deg": 3.33,
+    "mva_minus_H_m": 319.4
+   },
+   "S015": {
+    "az": 319.0,
+    "cruise_deg": 4.04,
+    "need_deg": 7.35,
+    "deficit_deg": 3.31,
+    "mva_minus_H_m": 350.5
+   }
+  }
+ },
+ "Q3-23_代表架次航迹剖面": {
+  "sortie": "Q3-T020",
+  "type": "C",
+  "route": "O01→S004→O01",
+  "takeoff_s": 4050.0,
+  "return_s": 5871.1,
+  "cruise_alt_m": 398.2,
+  "comm_s": {
+   "N": 620.0,
+   "W": 212.8,
+   "direct": 988.2
+  },
+  "relay_share_pct": 45.7,
+  "groups": [
+   {
+    "station": "W",
+    "t0_s": 4530.6,
+    "t1_s": 4743.4
+   },
+   {
+    "station": "N",
+    "t0_s": 4743.4,
+    "t1_s": 5363.4
+   }
+  ],
+  "switch_t_s": [
+   4743.4
+  ],
+  "switch_alt_m": [
+   256.6
+  ]
+ },
+ "Q3-04_直达航段盲区条带": {
+  "n_need": 12,
+  "direct_only": [
+   "S011",
+   "S001",
+   "S006"
+  ],
+  "single_tail_all": true,
+  "tail_start_km": {
+   "S007": 3.939,
+   "S010": 3.946,
+   "S013": 3.948,
+   "S005": 3.952,
+   "S014": 3.931,
+   "S009": 3.954,
+   "S015": 3.933,
+   "S004": 5.586,
+   "S003": 3.934,
+   "S012": 3.947,
+   "S002": 3.953,
+   "S008": 4.356
+  },
+  "tail_m": {
+   "S007": 595.0,
+   "S010": 838.7,
+   "S013": 901.0,
+   "S005": 1328.3,
+   "S014": 1488.3,
+   "S009": 1751.6,
+   "S015": 2076.0,
+   "S004": 2129.1,
+   "S003": 3328.8,
+   "S012": 3443.3,
+   "S002": 3458.4,
+   "S008": 3723.4
+  },
+  "tail_share": {
+   "S007": 0.131,
+   "S010": 0.175,
+   "S013": 0.186,
+   "S005": 0.252,
+   "S014": 0.275,
+   "S009": 0.307,
+   "S015": 0.345,
+   "S004": 0.276,
+   "S003": 0.458,
+   "S012": 0.466,
+   "S002": 0.467,
+   "S008": 0.461
+  },
+  "tail_m_range": [
+   595.0,
+   3723.4
+  ],
+  "tail_share_range": [
+   0.131,
+   0.467
+  ],
+  "descent_blind_m": {
+   "S007": 163.5,
+   "S010": 84.0,
+   "S013": 47.5,
+   "S005": 131.4,
+   "S014": 240.9,
+   "S009": 63.2,
+   "S015": 97.3,
+   "S004": 169.9,
+   "S003": 223.3,
+   "S012": 133.5,
+   "S002": 89.5,
+   "S008": 102.0
+  },
+  "tail_plus_descent_m_range": [
+   758.5,
+   3825.5
+  ],
+  "handover_blind_all_need": true,
+  "d_obs_km": 3.956
+ },
+ "Q3-27_单架次余量时间序列": {
+  "sortie": "Q3-T020",
+  "samples": 3663,
+  "switch_t_s": [
+   4743.37
+  ],
+  "W_margin_before_switch_db": 1.89,
+  "N_margin_at_switch_db": 10.23,
+  "W_margin_after_switch_db": -8.11,
+  "used_min_db": {
+   "N": 10.23,
+   "W": 1.89,
+   "direct": 7.0
+  },
+  "direct_max_db": 81.95,
+  "ylim_db": [
+   -12.0,
+   85.0
+  ],
+  "axis_break_db": 20.0,
+  "compress_ratio_above_break": 0.16,
+  "available_intervals_s": {
+   "direct": [
+    [
+     4050.0,
+     4530.2
+    ],
+    [
+     5363.5,
+     5871.1
+    ]
+   ],
+   "W": [
+    [
+     4054.5,
+     4743.0
+    ],
+    [
+     5165.0,
+     5865.3
+    ]
+   ],
+   "N": [
+    [
+     4052.0,
+     5868.8
+    ]
+   ]
+  },
+  "N_available_from_s": 4052.0,
+  "W_available_s": 1396.5,
+  "E_max_db": 1.08
+ },
+ "Q3-05a_航段通信剖面_S004": {
+  "area": "S004",
+  "d_km": 7.715,
+  "cruise_alt_m": 398.2,
+  "handover_alt_m": 228.3,
+  "node_mva_m": 493.7,
+  "blind_tail_km": [
+   5.586,
+   7.715
+  ],
+  "los_lost_km": 5.584,
+  "grazing_ridge": {
+   "s_km": 0.908,
+   "z_m": 187.7
+  },
+  "d_obs_cut_km": 3.948,
+  "fresnel_r1_max_m": 13.2,
+  "stations": {
+   "W": {
+    "cruise": [
+     [
+      5565.6,
+      7714.7
+     ]
+    ],
+    "descent": [
+     [
+      256.6,
+      398.2
+     ]
+    ],
+    "handover": []
+   },
+   "E": {
+    "cruise": [
+     [
+      5565.6,
+      7123.1
+     ]
+    ],
+    "descent": [],
+    "handover": []
+   },
+   "N": {
+    "cruise": [
+     [
+      5565.6,
+      7714.7
+     ]
+    ],
+    "descent": [
+     [
+      228.3,
+      398.2
+     ]
+    ],
+    "handover": [
+     [
+      228.3,
+      228.3
+     ]
+    ]
+   }
+  }
+ },
+ "Q3-05b_航段通信剖面_S002": {
+  "area": "S002",
+  "d_km": 7.411,
+  "cruise_alt_m": 309.0,
+  "handover_alt_m": 219.5,
+  "node_mva_m": 667.5,
+  "blind_tail_km": [
+   3.953,
+   7.411
+  ],
+  "los_lost_km": 2.298,
+  "grazing_ridge": {
+   "s_km": 0.745,
+   "z_m": 198.8
+  },
+  "d_obs_cut_km": 3.953,
+  "fresnel_r1_max_m": 8.5,
+  "stations": {
+   "W": {
+    "cruise": [
+     [
+      3933.0,
+      7411.3
+     ]
+    ],
+    "descent": [
+     [
+      219.5,
+      309.0
+     ]
+    ],
+    "handover": [
+     [
+      219.5,
+      219.5
+     ]
+    ]
+   },
+   "E": {
+    "cruise": [
+     [
+      3933.0,
+      7411.3
+     ]
+    ],
+    "descent": [
+     [
+      219.5,
+      309.0
+     ]
+    ],
+    "handover": [
+     [
+      219.5,
+      219.5
+     ]
+    ]
+   },
+   "N": {
+    "cruise": [
+     [
+      3933.0,
+      7411.3
+     ]
+    ],
+    "descent": [
+     [
+      219.5,
+      309.0
+     ]
+    ],
+    "handover": [
+     [
+      219.5,
+      219.5
+     ]
+    ]
+   }
+  }
+ },
+ "Q3-25_链路余量分布": {
+  "samples": 70107,
+  "allowed_db": {
+   "direct": 122.0,
+   "access": 116.0,
+   "backhaul": 126.0
+  },
+  "by_mode": {
+   "direct": {
+    "n": 44388,
+    "min_db": 0.0001,
+    "median_db": 17.88,
+    "max_db": 81.95,
+    "share_lt1_pct": 3.19,
+    "share_lt3_pct": 20.74
+   },
+   "W": {
+    "n": 18486,
+    "min_db": 0.0046,
+    "median_db": 5.01,
+    "max_db": 12.62,
+    "share_lt1_pct": 11.59,
+    "share_lt3_pct": 26.16
+   },
+   "E": {
+    "n": 5292,
+    "min_db": 1.0764,
+    "median_db": 1.08,
+    "max_db": 1.08,
+    "share_lt1_pct": 0.0,
+    "share_lt3_pct": 100.0
+   },
+   "N": {
+    "n": 1941,
+    "min_db": 2.7027,
+    "median_db": 10.23,
+    "max_db": 10.23,
+    "share_lt1_pct": 0.0,
+    "share_lt3_pct": 30.4
+   }
+  },
+  "direct_lt1_within_60s_of_switch_pct": 100.0,
+  "W_lt1_by_kind": {
+   "climb": 134,
+   "cruise": 603,
+   "descent": 180,
+   "handover": 1226
+  },
+  "W_lt1_by_sortie": {
+   "Q3-T010": 1225,
+   "Q3-T013": 721,
+   "Q3-T022": 197
+  },
+  "W_lt1_handover_margin_db": 0.172,
+  "access_min_db": 0.0046,
+  "backhaul_min_db": 1.0764,
+  "violations": 0
+ },
+ "Q3-06_链路门限图": {
+  "direct": {
+   "L_db": 122.0,
+   "d_los_km": 12.511,
+   "d_obs_km": 3.956
+  },
+  "access": {
+   "L_db": 116.0,
+   "d_los_km": 6.27,
+   "d_obs_km": 1.983
+  },
+  "backhaul": {
+   "L_db": 126.0,
+   "d_los_km": 19.828,
+   "d_obs_km": 6.27
+  },
+  "fspl_1km_db": 100.05
+ },
+ "Q3-26_两跳可行域散点": {
+  "samples": 25719,
+  "allowed_db": {
+   "direct": 122.0,
+   "access": 116.0,
+   "backhaul": 126.0
+  },
+  "backhaul_loss_db": {
+   "E": 124.924,
+   "N": 115.774,
+   "W": 113.382
+  },
+  "access_loss_range_db": {
+   "E": [
+    97.49,
+    109.35
+   ],
+   "N": [
+    95.85,
+    113.3
+   ],
+   "W": [
+    96.47,
+    116.0
+   ]
+  },
+  "backhaul_bottleneck_share_pct": {
+   "E": 100.0,
+   "N": 64.0,
+   "W": 5.2
+  },
+  "min_point": {
+   "W": {
+    "access_loss_db": 116.0,
+    "backhaul_loss_db": 113.382,
+    "margin_db": 0.0046,
+    "bottleneck": "access",
+    "sortie": "Q3-T022",
+    "t_s": 5016.83
+   },
+   "E": {
+    "access_loss_db": 105.47,
+    "backhaul_loss_db": 124.924,
+    "margin_db": 1.0764,
+    "bottleneck": "backhaul",
+    "sortie": "Q3-T003",
+    "t_s": 791.646
+   },
+   "N": {
+    "access_loss_db": 113.3,
+    "backhaul_loss_db": 115.774,
+    "margin_db": 2.7027,
+    "bottleneck": "access",
+    "sortie": "Q3-T022",
+    "t_s": 5092.164
+   }
+  },
+  "backhaul_los": {
+   "E": false,
+   "N": true,
+   "W": true
+  },
+  "backhaul_d_km": {
+   "E": 5.54,
+   "N": 6.11,
+   "W": 4.64
+  }
+ },
+ "Q3-07_链路预算瀑布图": {
+  "direct": {
+   "sortie": "Q3-T017",
+   "t_s": 4203.168,
+   "kind": "cruise",
+   "mode": "direct",
+   "d_m": 3956.3,
+   "los": false,
+   "margin_db": 7e-05,
+   "distance_term_db": 11.946
+  },
+  "access": {
+   "sortie": "Q3-T022",
+   "t_s": 5016.83,
+   "kind": "cruise",
+   "mode": "W",
+   "d_m": 6267.0,
+   "los": true,
+   "margin_db": 0.00465,
+   "distance_term_db": 15.941
+  },
+  "backhaul": {
+   "sortie": "Q3-T003",
+   "t_s": 791.646,
+   "kind": "cruise",
+   "mode": "E",
+   "d_m": 5539.5,
+   "los": false,
+   "margin_db": 1.07642,
+   "distance_term_db": 14.869
+  },
+  "freq_term_db": 67.604
+ },
+ "Q3-28_最低可见海拔交叉验证": {
+  "cruise": {
+   "n": 120,
+   "max_err_m": 0.2482,
+   "step_m": 0.25,
+   "max_err_over_step": 0.993,
+   "count_match": 120,
+   "no_interval": 24,
+   "zero_err_with_interval": 7,
+   "nonzero": 89,
+   "intervals_total": 140
+  },
+  "vertical": {
+   "n": 15,
+   "max_err_m": 0.0414,
+   "step_m": 0.05,
+   "max_err_over_step": 0.828,
+   "count_match": 15,
+   "no_interval": 7,
+   "zero_err_with_interval": 3,
+   "nonzero": 5,
+   "intervals_total": 8
+  }
+ },
+ "Q3-08_服务区间航段盲区矩阵": {
+  "order_by_bearing": [
+   "S006",
+   "S003",
+   "S007",
+   "S015",
+   "S011",
+   "S008",
+   "S005",
+   "S004",
+   "S002",
+   "S001",
+   "S009",
+   "S012",
+   "S013",
+   "S010",
+   "S014"
+  ],
+  "n_pairs": 105,
+  "pairs_with_blind": 101,
+  "pairs_full_blind": 24,
+  "pairs_no_blind": 4,
+  "directed_arcs_with_cruise_blind": 202,
+  "blind_frac_median": 0.493,
+  "no_blind_pairs": [
+   "S011–S006",
+   "S005–S006",
+   "S001–S006",
+   "S001–S011"
+  ],
+  "gap": {
+   "pair": "S003–S007",
+   "uncovered_m": 2.22
+  }
+ },
+ "Q3-09_中继站覆盖地图": {
+  "stations": {
+   "W": {
+    "lon": 109.20639,
+    "lat": 23.04333,
+    "ground_m": 444.6,
+    "hover_alt_m": 744.6,
+    "d_O01_km": 4.6,
+    "backhaul_visible": true,
+    "backhaul_d_km": 4.64,
+    "share_inside_access_ok": 0.417
+   },
+   "E": {
+    "lon": 109.27889,
+    "lat": 23.03083,
+    "ground_m": 418.8,
+    "hover_alt_m": 718.8,
+    "d_O01_km": 5.51,
+    "backhaul_visible": false,
+    "backhaul_d_km": 5.54,
+    "share_inside_access_ok": 0.413
+   },
+   "N": {
+    "lon": 109.24222,
+    "lat": 23.0625,
+    "ground_m": 312.1,
+    "hover_alt_m": 612.1,
+    "d_O01_km": 6.09,
+    "backhaul_visible": true,
+    "backhaul_d_km": 6.11,
+    "share_inside_access_ok": 0.44
+   }
+  },
+  "share_inside_direct_or_relay": 0.803,
+  "share_inside_relay_any": 0.771,
+  "full_cover_areas": {
+   "W": [
+    "S002",
+    "S003",
+    "S005",
+    "S007",
+    "S008",
+    "S009",
+    "S015"
+   ],
+   "E": [
+    "S002",
+    "S009",
+    "S010",
+    "S012",
+    "S013",
+    "S014"
+   ],
+   "N": [
+    "S002",
+    "S004",
+    "S005",
+    "S008",
+    "S009",
+    "S013"
+   ]
+  },
+  "altitude": "所需巡航海拔场 H(p)，轮廓按 1.2 像元高斯平滑后绘制"
+ },
+ "Q3-29_三种方法间隙图": {
+  "gap_pct": {
+   "makespan_s": {
+    "seq": 13.5,
+    "alt": 13.28
+   },
+   "energy_kwh": {
+    "seq": 3.25,
+    "alt": 0.26
+   },
+   "sorties": {
+    "seq": 3.57,
+    "alt": -3.57
+   },
+   "wmean_delivery_s": {
+    "seq": 3.66,
+    "alt": 8.67
+   }
+  },
+  "reference": {
+   "makespan_s": 5931.6,
+   "energy_kwh": 69.7233,
+   "sorties": 28.0,
+   "wmean_delivery_s": 2878.9896224647946
+  },
+  "values": {
+   "seq": {
+    "makespan_s": 6732.3,
+    "energy_kwh": 71.9914,
+    "sorties": 29.0,
+    "wmean_delivery_s": 2984.5,
+    "transport_makespan_s": 6673.6,
+    "relay_energy_kwh": 2.478
+   },
+   "alt": {
+    "makespan_s": 6719.3,
+    "energy_kwh": 69.9016,
+    "sorties": 27.0,
+    "wmean_delivery_s": 3128.5,
+    "transport_makespan_s": 6594.8,
+    "relay_energy_kwh": 2.474
+   },
+   "joint": {
+    "makespan_s": 5931.6,
+    "energy_kwh": 69.7233,
+    "sorties": 28.0,
+    "wmean_delivery_s": 2879.0,
+    "transport_makespan_s": 5931.0,
+    "relay_energy_kwh": 2.3802
+   }
+  }
+ },
+ "Q3-30_中继计划对比甘特": {
+  "plans": {
+   "seq": {
+    "makespan_s": 6732.3,
+    "relays": {
+     "E": {
+      "relay": "R01",
+      "module": "RE01",
+      "start_s": 119.0,
+      "link_ready_s": 844.1,
+      "service_end_s": 1820.0,
+      "return_s": 2384.4,
+      "energy_kwh": 0.5946
+     },
+     "W": {
+      "relay": "R02",
+      "module": "RE02",
+      "start_s": 2204.0,
+      "link_ready_s": 2874.9,
+      "service_end_s": 6220.0,
+      "return_s": 6732.3,
+      "energy_kwh": 1.2821
+     },
+     "N": {
+      "relay": "R01",
+      "module": "RE03",
+      "start_s": 2837.0,
+      "link_ready_s": 3574.2,
+      "service_end_s": 4522.0,
+      "return_s": 5089.6,
+      "energy_kwh": 0.6013
+     }
+    }
+   },
+   "main": {
+    "makespan_s": 5931.6,
+    "relays": {
+     "E": {
+      "relay": "R01",
+      "module": "RE01",
+      "start_s": 65.0,
+      "link_ready_s": 790.1,
+      "service_end_s": 1619.0,
+      "return_s": 2183.4,
+      "energy_kwh": 0.5497
+     },
+     "W": {
+      "relay": "R02",
+      "module": "RE02",
+      "start_s": 1570.0,
+      "link_ready_s": 2240.9,
+      "service_end_s": 5413.0,
+      "return_s": 5925.3,
+      "energy_kwh": 1.2292
+     },
+     "N": {
+      "relay": "R01",
+      "module": "RE01",
+      "start_s": 3679.0,
+      "link_ready_s": 4416.2,
+      "service_end_s": 5364.0,
+      "return_s": 5931.6,
+      "energy_kwh": 0.6013
+     }
+    }
+   }
+  },
+  "W_link_ready_shift_s": 634.0,
+  "makespan_gain_s": 800.7,
+  "relay_energy_kwh": {
+   "seq": 2.478,
+   "main": 2.3802
+  }
+ },
+ "Q3-31_交替法收敛轨迹": {
+  "steps": [
+   "起点",
+   "运输步 1",
+   "中继步 1",
+   "运输步 2",
+   "中继步 2"
+  ],
+  "makespan_s": [
+   6732.3,
+   6732.3,
+   6719.3,
+   6719.3,
+   6719.3
+  ],
+  "transport_makespan_s": [
+   6673.6,
+   6594.8,
+   6594.8,
+   6594.4,
+   6594.8
+  ],
+  "energy_kwh": [
+   71.9914,
+   69.9056,
+   69.9016,
+   69.9016,
+   69.9016
+  ],
+  "relay_plan": [
+   "E[844-1820] | W[2875-6220] | N[3574-4522]",
+   "E[844-1820] | W[2875-6220] | N[3574-4522]",
+   "E[844-1820] | W[2875-6207] | N[3574-4522]",
+   "E[844-1820] | W[2875-6207] | N[3574-4522]",
+   "E[844-1820] | W[2875-6207] | N[3574-4522]"
+  ],
+  "rounds": 2,
+  "final_makespan_s": 6719.3,
+  "ours_makespan_s": 5931.6,
+  "gap_to_ours_pct": 13.28,
+  "improvement_from_start_s": 13.0
+ },
+ "Q3-32_中继架次上限阶梯": {
+  "caps": {
+   "2": "INFEASIBLE",
+   "3": {
+    "makespan_s": 5931.6,
+    "energy_kwh": 69.7233,
+    "relay_sorties": 3,
+    "relay_plan": "E[790-1619] | W[2241-5413] | N[4416-5364]"
+   },
+   "4": {
+    "makespan_s": 5931.6,
+    "energy_kwh": 69.7233,
+    "relay_sorties": 3,
+    "relay_plan": "E[790-1619] | W[2241-5413] | N[4416-5364]"
+   },
+   "5": {
+    "makespan_s": 5931.6,
+    "energy_kwh": 69.7233,
+    "relay_sorties": 3,
+    "relay_plan": "E[790-1619] | W[2241-5413] | N[4416-5364]"
+   }
+  },
+  "q2_makespan_s": 5929.7,
+  "min_feasible_cap": 3,
+  "diff_vs_q2_s": 1.9
+ },
+ "Q3-33_问题二三前沿对照": {
+  "q2_front": [
+   {
+    "makespan_s": 5929.7,
+    "energy_kwh": 66.7965
+   },
+   {
+    "makespan_s": 6227.3,
+    "energy_kwh": 63.99
+   },
+   {
+    "makespan_s": 6713.3,
+    "energy_kwh": 63.3925
+   },
+   {
+    "makespan_s": 7110.3,
+    "energy_kwh": 62.4253
+   },
+   {
+    "makespan_s": 7319.4,
+    "energy_kwh": 62.0737
+   },
+   {
+    "makespan_s": 7701.1,
+    "energy_kwh": 60.673
+   },
+   {
+    "makespan_s": 8653.7,
+    "energy_kwh": 59.9666
+   }
+  ],
+  "q3_front": [
+   {
+    "makespan_s": 5931.6,
+    "energy_kwh": 69.7233
+   },
+   {
+    "makespan_s": 6231.6,
+    "energy_kwh": 67.871
+   },
+   {
+    "makespan_s": 6531.6,
+    "energy_kwh": 67.8096
+   },
+   {
+    "makespan_s": 6565.6,
+    "energy_kwh": 67.6024
+   }
+  ],
+  "q2_relax": [
+   {
+    "makespan_s": 5903.0,
+    "energy_kwh": 66.7965,
+    "tardiness": 3364.904
+   }
+  ],
+  "q3_relax": [
+   {
+    "makespan_s": 5909.9,
+    "energy_kwh": 70.6549,
+    "tardiness": 28063.67
+   }
+  ],
+  "first_step": {
+   "q2": {
+    "dt_s": 297.6,
+    "de_kwh": -2.81
+   },
+   "q3": {
+    "dt_s": 300.0,
+    "de_kwh": -1.85
+   }
+  },
+  "q3_cap_max_s": 7132.0,
+  "shift_at_start": {
+   "dt_s": 1.9,
+   "de_kwh": 2.93
+  }
+ },
+ "Q3-34a_通信代价瀑布图_能耗": {
+  "q2": 66.7965,
+  "transport_change": 0.5465,
+  "relay": 2.3802,
+  "q3": 69.7233,
+  "total_change": 2.9268,
+  "relay_share_of_change_pct": 81.3,
+  "total_change_pct": 4.38
+ },
+ "Q3-34b_通信代价瀑布图_完成时间": {
+  "q2": 5929.7,
+  "transport_change": 1.3,
+  "relay": 0.6,
+  "q3": 5931.6,
+  "total_change": 1.9,
+  "relay_share_of_change_pct": 31.6,
+  "total_change_pct": 0.03
+ },
+ "Q3-34c_通信代价瀑布图_架次": {
+  "q2": 25.0,
+  "transport_change": 0.0,
+  "relay": 3.0,
+  "q3": 28.0,
+  "total_change": 3.0,
+  "relay_share_of_change_pct": 100.0,
+  "total_change_pct": 12.0
+ },
+ "Q3-35_中继能耗子弹图": {
+  "cap_kwh": 2.56,
+  "battery_kwh": 3.2,
+  "relays": {
+   "RS001": {
+    "station": "E",
+    "energy_kwh": 0.5497,
+    "share_of_cap_pct": 21.5,
+    "parts_kwh": {
+     "out": 0.1699,
+     "link": 0.0092,
+     "service": 0.2533,
+     "back": 0.1173
+    },
+    "service_s": 828.9,
+    "soc_end": 0.828
+   },
+   "RS002": {
+    "station": "W",
+    "energy_kwh": 1.2292,
+    "share_of_cap_pct": 48.0,
+    "parts_kwh": {
+     "out": 0.1528,
+     "link": 0.0092,
+     "service": 0.9693,
+     "back": 0.098
+    },
+    "service_s": 3172.1,
+    "soc_end": 0.616
+   },
+   "RS003": {
+    "station": "N",
+    "energy_kwh": 0.6013,
+    "share_of_cap_pct": 23.5,
+    "parts_kwh": {
+     "out": 0.1728,
+     "link": 0.0092,
+     "service": 0.2896,
+     "back": 0.1297
+    },
+    "service_s": 947.8,
+    "soc_end": 0.812
+   }
+  },
+  "max_share_pct": 48.0,
+  "total_kwh": 2.3802
+ },
+ "Q3-36_问题二三逐箱送达散点": {
+  "boxes": 80,
+  "earlier": 37,
+  "later": 36,
+  "cluster_step_s": 123.2,
+  "max_group": 6,
+  "by_area_change_s": {
+   "S001": {
+    "min": -4368.5,
+    "max": 279.7,
+    "mean": -482.5
+   },
+   "S002": {
+    "min": -32.2,
+    "max": 1517.3,
+    "mean": 205.6
+   },
+   "S003": {
+    "min": -56.3,
+    "max": 1885.3,
+    "mean": 1399.9
+   },
+   "S004": {
+    "min": -32.0,
+    "max": -32.0,
+    "mean": -32.0
+   },
+   "S005": {
+    "min": -2428.8,
+    "max": -2428.8,
+    "mean": -2428.8
+   },
+   "S006": {
+    "min": -62.5,
+    "max": -54.2,
+    "mean": -58.8
+   },
+   "S007": {
+    "min": -695.4,
+    "max": 2745.4,
+    "mean": 619.4
+   },
+   "S008": {
+    "min": -126.1,
+    "max": 50.7,
+    "mean": -55.4
+   },
+   "S009": {
+    "min": 156.6,
+    "max": 1870.0,
+    "mean": 1298.9
+   },
+   "S010": {
+    "min": 0.0,
+    "max": 0.0,
+    "mean": 0.0
+   },
+   "S011": {
+    "min": 1.4,
+    "max": 871.1,
+    "mean": 291.3
+   },
+   "S012": {
+    "min": 43.0,
+    "max": 43.0,
+    "mean": 43.0
+   },
+   "S013": {
+    "min": 0.0,
+    "max": 156.6,
+    "mean": 52.2
+   },
+   "S014": {
+    "min": -1922.7,
+    "max": -1922.7,
+    "mean": -1922.7
+   },
+   "S015": {
+    "min": -56.3,
+    "max": 0.9,
+    "mean": -18.1
+   }
+  },
+  "same": 7,
+  "wmean_q2_s": 2950.3,
+  "wmean_q3_s": 2879.0,
+  "wmean_change_s": -71.3,
+  "max_earlier_s": 4368.5,
+  "max_later_s": 2745.4,
+  "max_earlier_box": "S001-FOD-02",
+  "max_later_box": "S007-HYG-01",
+  "by_kind_mean_change_s": {
+   "FOD": -414.9,
+   "HYG": 265.6,
+   "MED": -30.9,
+   "WAT": -40.8
+  },
+  "hard_slack_min_s": 306.6
+ },
+ "Q3-10_盲区点可服务站组合图": {
+  "combo_counts": {
+   "inter": {
+    "E": 2101,
+    "EN": 6830,
+    "N": 0,
+    "W": 3278,
+    "WEN": 9366,
+    "WN": 9386
+   },
+   "radial": {
+    "E": 310,
+    "EN": 488,
+    "N": 16,
+    "W": 486,
+    "WEN": 1102,
+    "WN": 923
+   }
+  },
+  "n_points": {
+   "inter": 30961,
+   "radial": 3325
+  },
+  "n_cov_counts": {
+   "inter": {
+    "1": 5379,
+    "2": 16216,
+    "3": 9366
+   },
+   "radial": {
+    "1": 812,
+    "2": 1411,
+    "3": 1102
+   }
+  },
+  "handover_combo": {
+   "S002": "WEN",
+   "S003": "W",
+   "S004": "N",
+   "S005": "WN",
+   "S007": "W",
+   "S008": "WN",
+   "S009": "WEN",
+   "S010": "E",
+   "S012": "E",
+   "S013": "EN",
+   "S014": "E",
+   "S015": "W"
+  },
+  "switches": [
+   {
+    "sortie": "Q3-T020",
+    "t_s": 4743.37,
+    "from": "W",
+    "to": "N",
+    "phase": "O01→S004 下降",
+    "lon": 109.2381714,
+    "lat": 23.0778414,
+    "alt_m": 256.56
+   },
+   {
+    "sortie": "Q3-T022",
+    "t_s": 5017.27,
+    "from": "W",
+    "to": "N",
+    "phase": "S009→S013 巡航",
+    "lon": 109.2670891175839,
+    "lat": 23.03711897972577,
+    "alt_m": 372.3
+   }
+  ],
+  "gap": {
+   "s_m": [
+    840.7346021463532,
+    842.9539124978012
+   ],
+   "len_m": 2.21931035144803,
+   "lon": 109.17623517846107,
+   "lat": 23.036929961390147
+  }
+ },
+ "Q3-11_站服务区覆盖矩阵": {
+  "full_cover": {
+   "W": [
+    "S002",
+    "S003",
+    "S005",
+    "S007",
+    "S008",
+    "S009",
+    "S015"
+   ],
+   "E": [
+    "S002",
+    "S009",
+    "S010",
+    "S012",
+    "S013",
+    "S014"
+   ],
+   "N": [
+    "S002",
+    "S004",
+    "S005",
+    "S008",
+    "S009",
+    "S013"
+   ]
+  },
+  "unique_full_cover": {
+   "W": [
+    "S003",
+    "S007",
+    "S015"
+   ],
+   "E": [
+    "S010",
+    "S012",
+    "S014"
+   ],
+   "N": [
+    "S004"
+   ]
+  },
+  "n_full": {
+   "W": 7,
+   "E": 6,
+   "N": 6
+  },
+  "n_stations_full_per_area": {
+   "S002": 3,
+   "S003": 1,
+   "S004": 1,
+   "S005": 2,
+   "S007": 1,
+   "S008": 2,
+   "S009": 3,
+   "S010": 1,
+   "S012": 1,
+   "S013": 2,
+   "S014": 1,
+   "S015": 1
+  },
+  "partial": {
+   "W": {
+    "S004": 0.9877,
+    "S012": 0.3413,
+    "S013": 0.1505
+   },
+   "E": {
+    "S004": 0.6688,
+    "S005": 0.9849,
+    "S008": 0.0407
+   },
+   "N": {
+    "S003": 0.0945,
+    "S007": 0.9565,
+    "S010": 0.9414,
+    "S012": 0.9966,
+    "S015": 0.9047
+   }
+  },
+  "order": [
+   "S006",
+   "S003",
+   "S007",
+   "S015",
+   "S011",
+   "S008",
+   "S005",
+   "S004",
+   "S002",
+   "S001",
+   "S009",
+   "S012",
+   "S013",
+   "S010",
+   "S014"
+  ]
+ },
+ "Q3-24_三维轨迹与地形": {
+  "vertical_exaggeration": 2.0,
+  "extent_km": [
+   14.17,
+   10.81
+  ],
+  "dem_step_px": 2,
+  "grid": [
+   177,
+   250
+  ],
+  "elev_range_m": [
+   122.7,
+   723.1
+  ],
+  "view": {
+   "elev": 34,
+   "azim": -68
+  }
+ },
+ "Q3-12_集合覆盖UpSet图": {
+  "n_points": 3325,
+  "combo_counts": {
+   "W": 486,
+   "E": 310,
+   "N": 16,
+   "WN": 923,
+   "EN": 488,
+   "WEN": 1102
+  },
+  "combo_share": {
+   "W": 0.146,
+   "E": 0.093,
+   "N": 0.005,
+   "WN": 0.278,
+   "EN": 0.147,
+   "WEN": 0.331
+  },
+  "absent_combos": [
+   "WE"
+  ],
+  "station_total": {
+   "W": 2511,
+   "E": 1900,
+   "N": 2529
+  },
+  "exclusive_total": 812,
+  "inter_combo_counts": {
+   "WN": 9386,
+   "WEN": 9366,
+   "EN": 6830,
+   "W": 3278,
+   "E": 2101
+  },
+  "n_inter": 30961
+ },
+ "Q3-13_贪心与精确覆盖曲线": {
+  "n_points": 3325,
+  "n_candidates": 66868,
+  "n_backhaul_ok": 20055,
+  "milp_min_stations": 3,
+  "greedy_stations": 5,
+  "greedy_gain": [
+   2961,
+   248,
+   108,
+   6,
+   2
+  ],
+  "greedy_uncovered": [
+   3325,
+   364,
+   116,
+   8,
+   2,
+   0
+  ],
+  "maxcov_k1_k2_k3": [
+   2961,
+   3319,
+   3325
+  ],
+  "opt_uncovered": [
+   3325,
+   364,
+   6,
+   0
+  ],
+  "selected_order": [
+   "N",
+   "W",
+   "E"
+  ],
+  "selected_gain": [
+   2529,
+   486,
+   310
+  ],
+  "selected_uncovered": [
+   3325,
+   796,
+   310,
+   0
+  ],
+  "n_unique_cover_sets": 17877,
+  "greedy_sites": [
+   {
+    "lon": 109.22722,
+    "lat": 23.02583,
+    "n_cov": 2961
+   },
+   {
+    "lon": 109.27889,
+    "lat": 23.03583,
+    "n_cov": 2060
+   },
+   {
+    "lon": 109.19972,
+    "lat": 23.05667,
+    "n_cov": 2383
+   },
+   {
+    "lon": 109.22806,
+    "lat": 23.13333,
+    "n_cov": 155
+   },
+   {
+    "lon": 109.28306,
+    "lat": 23.0375,
+    "n_cov": 1894
+   }
+  ]
+ },
+ "Q3-14_候选点价值图": {
+  "n_candidates": 66868,
+  "n_backhaul_ok": 20055,
+  "n_cov_backhaul_ok": {
+   "max": 2961,
+   "median": 1322.0,
+   "share_zero": 0.075
+  },
+  "best_single": {
+   "lon": 109.22722,
+   "lat": 23.02583,
+   "n_cov": 2961
+  },
+  "selected_n_cov": {
+   "W": 2511,
+   "E": 1900,
+   "N": 2529
+  },
+  "greedy_sites": [
+   {
+    "order": 1,
+    "lon": 109.22722,
+    "lat": 23.02583,
+    "n_cov": 2961,
+    "gain": 2961
+   },
+   {
+    "order": 2,
+    "lon": 109.27889,
+    "lat": 23.03583,
+    "n_cov": 2060,
+    "gain": 248
+   },
+   {
+    "order": 3,
+    "lon": 109.19972,
+    "lat": 23.05667,
+    "n_cov": 2383,
+    "gain": 108
+   },
+   {
+    "order": 4,
+    "lon": 109.22806,
+    "lat": 23.13333,
+    "n_cov": 155,
+    "gain": 6
+   },
+   {
+    "order": 5,
+    "lon": 109.28306,
+    "lat": 23.0375,
+    "n_cov": 1894,
+    "gain": 2
+   }
+  ],
+  "grid": "229×292（每 3 像元）"
+ },
+ "Q3-15_覆盖率悬停高度曲线": {
+  "agl_m": [
+   100.0,
+   150.0,
+   200.0,
+   250.0,
+   300.0
+  ],
+  "selected_coverage_pct": [
+   95.04,
+   97.77,
+   98.92,
+   99.61,
+   100.0
+  ],
+  "min_stations": [
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "uncoverable_points": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "coarse_grid_n": 6072,
+  "backhaul_ok_coarse": {
+   "100": 1433,
+   "150": 1461,
+   "200": 1516,
+   "250": 1630,
+   "300": 1816
+  },
+  "backhaul_ok_share_pct": [
+   23.6,
+   24.1,
+   25.0,
+   26.8,
+   29.9
+  ],
+  "fine_grid_300m": {
+   "n_candidates": 66868,
+   "backhaul_ok": 20055
+  }
+ },
+ "Q3-16_回传链路余量图": {
+  "W": {
+   "backhaul_d_km": 4.639,
+   "visible": true,
+   "clearance_m": 99.6,
+   "limit_km": 19.83,
+   "margin_db": 12.62,
+   "distance_slack_km": 15.19
+  },
+  "E": {
+   "backhaul_d_km": 5.539,
+   "visible": false,
+   "clearance_m": -159.2,
+   "limit_km": 6.27,
+   "margin_db": 1.08,
+   "distance_slack_km": 0.73
+  },
+  "N": {
+   "backhaul_d_km": 6.109,
+   "visible": true,
+   "clearance_m": 166.0,
+   "limit_km": 19.83,
+   "margin_db": 10.23,
+   "distance_slack_km": 13.72
+  },
+  "ALT1": {
+   "backhaul_d_km": 4.861,
+   "visible": true,
+   "clearance_m": 135.4,
+   "limit_km": 19.83,
+   "margin_db": 12.21,
+   "distance_slack_km": 14.97
+  },
+  "ALT2": {
+   "backhaul_d_km": 4.592,
+   "visible": true,
+   "clearance_m": 152.6,
+   "limit_km": 19.83,
+   "margin_db": 12.71,
+   "distance_slack_km": 15.24
+  },
+  "ALT3": {
+   "backhaul_d_km": 4.67,
+   "visible": true,
+   "clearance_m": 155.6,
+   "limit_km": 19.83,
+   "margin_db": 12.56,
+   "distance_slack_km": 15.16
+  },
+  "ALT4": {
+   "backhaul_d_km": 4.867,
+   "visible": true,
+   "clearance_m": 112.2,
+   "limit_km": 19.83,
+   "margin_db": 12.2,
+   "distance_slack_km": 14.96
+  },
+  "ALT5": {
+   "backhaul_d_km": 5.027,
+   "visible": true,
+   "clearance_m": 128.3,
+   "limit_km": 19.83,
+   "margin_db": 11.92,
+   "distance_slack_km": 14.8
+  },
+  "ALT6": {
+   "backhaul_d_km": 5.582,
+   "visible": false,
+   "clearance_m": -91.6,
+   "limit_km": 6.27,
+   "margin_db": 1.01,
+   "distance_slack_km": 0.69
+  },
+  "ALT7": {
+   "backhaul_d_km": 5.738,
+   "visible": false,
+   "clearance_m": -161.0,
+   "limit_km": 6.27,
+   "margin_db": 0.77,
+   "distance_slack_km": 0.53
+  },
+  "ALT8": {
+   "backhaul_d_km": 5.696,
+   "visible": false,
+   "clearance_m": -146.0,
+   "limit_km": 6.27,
+   "margin_db": 0.83,
+   "distance_slack_km": 0.57
+  },
+  "ALT9": {
+   "backhaul_d_km": 5.656,
+   "visible": false,
+   "clearance_m": -118.5,
+   "limit_km": 6.27,
+   "margin_db": 0.9,
+   "distance_slack_km": 0.61
+  },
+  "E_alternatives": {
+   "e_mask_areas": [
+    "S002",
+    "S009",
+    "S010",
+    "S012",
+    "S013",
+    "S014"
+   ],
+   "same_mask_margin_db": [
+    0.42,
+    1.81
+   ],
+   "e_margin_rank_in_same_mask": 30,
+   "n_same_mask": 80,
+   "n_same_mask_los": 0,
+   "n_los_cover_E_unique": 34,
+   "max_margin_db_los_cover_E_unique": 13.72,
+   "area_sets_of_los_alternatives": {
+    "S009、S010、S012、S013、S014": 33,
+    "S010、S012、S013、S014": 1
+   }
+  }
+ }
+}
