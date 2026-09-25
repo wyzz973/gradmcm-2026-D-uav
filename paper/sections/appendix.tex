@@ -1,1 +1,136 @@
-\section{附录占位}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+
+\section{支撑材料清单}\label{app:files}
+
+\begin{center}
+\small\renewcommand\arraystretch{1.1}
+\captionof{table}{支撑材料}\label{tab:files}
+\begin{tabularx}{\textwidth}{lL}
+\toprule
+文件或目录 & 内容 \\
+\midrule
+\texttt{results/submission/结果提交.xlsx} & 按模板填写的四个问题的结果表 \\
+\texttt{src/uavr/geo}、\texttt{src/uavr/physics} & DEM 读取与网格穿越、航段巡航海拔、飞行时间与能耗、充电周转 \\
+\texttt{src/uavr/solvers/q1} & 最大安全载荷、装载模式集合划分、Pareto 前沿、余量临界值 \\
+\texttt{src/uavr/solvers/q2} & 架次模板枚举、ALNS、列生成下界、CP-SAT 迭代匹配 \\
+\texttt{src/uavr/comm}、\texttt{src/uavr/solvers/q3} & 链路门限、最低可见海拔、选站、盲区时间窗、一体化 CP-SAT \\
+\texttt{src/uavr/solvers/q4} & 超节点、子集需求表、精确枚举、整数规划、启发式、冗余分解与 Shapley 值 \\
+\texttt{src/uavr/checker} & 各问独立校验程序 \\
+\texttt{scripts/run\_q1.py} $\sim$ \texttt{run\_q4.py} & 各问一键运行脚本 \\
+\texttt{results/q1} $\sim$ \texttt{results/q4} & 各问的方案、中间结果与校验报告 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{问题二的逐箱送达时刻}\label{app:q2deliv}
+
+\begin{center}
+\zihao{-5}\renewcommand\arraystretch{0.98}
+\captionof{table}{问题二逐箱送达时刻}\label{tab:q2deliv}
+\input{tables/q2_deliveries}
+\end{center}
+\tabnote{注：货箱编号为“服务区-物资-序号”，MED、WAT、FOD、HYG 分别为医疗物资、饮用水、应急食品、生活卫生用品。}
+
+\clearpage
+\section{问题三的运输架次与逐箱送达时刻}
+
+\subsection{运输架次}\label{app:q3sorties}
+
+\begin{center}
+\zihao{5}\renewcommand\arraystretch{1.02}\setlength{\tabcolsep}{3pt}
+\captionof{table}{问题三运输架次}\label{tab:q3sorties}
+\input{tables/q3_sorties}
+\end{center}
+\tabnote{注：最后一列为保障该架次的中继站，箭头表示途中切换。}
+
+\subsection{逐箱送达时刻}\label{app:q3deliv}
+
+\begin{center}
+\zihao{-5}\renewcommand\arraystretch{0.98}
+\captionof{table}{问题三逐箱送达时刻}\label{tab:q3deliv}
+\input{tables/q3_deliveries}
+\end{center}
+
+\clearpage
+\section{核心代码节选}
+
+\subsection{最低可见海拔}
+
+\begin{Python}{src/uavr/comm/los.py}
+def mva_exact(dem: DEM, obs, tgt_lonlat) -> float:
+    """观测点 obs = (lon, lat, z) 到目标水平位置的最低可见海拔。"""
+    lon_o, lat_o, z_o = obs
+    lon_t, lat_t = tgt_lonlat
+    path = traverse(dem, lon_o, lat_o, lon_t, lat_t)   # 网格穿越
+    ro, co = dem.cell_of(lon_o, lat_o)
+    rt, ct = dem.cell_of(lon_t, lat_t)
+    rows, cols = path.rows, path.cols
+    # 不含两端点所在像元
+    mask = ~(((rows == ro) & (cols == co)) | ((rows == rt) & (cols == ct)))
+    if not mask.any():
+        return _NEG
+    h = dem.z[rows[mask], cols[mask]].astype(float)
+    t_in, t_out = path.t_in[mask], path.t_out[mask]
+    s = np.where(h > z_o, t_in, t_out)                  # 起约束作用的端点
+    ok = s > 0
+    if not ok.any():
+        return _NEG
+    return float(np.max(z_o + (h[ok] - z_o) / s[ok]))
+\end{Python}
+
+\subsection{中继架次与区间包含同步约束}
+
+\begin{Python}{src/uavr/solvers/q3/cpsat.py（节选）}
+for q in range(J):                                      # 中继槽位
+    y = m.NewBoolVar(f"y{q}")
+    z = {s: m.NewBoolVar(f"z{q}_{s}") for s in stations}
+    m.Add(sum(z.values()) == y)
+    u, a, v, f = (m.NewIntVar(0, horizon, f"{c}{q}") for c in "UAVF")
+    m.Add(a == u + sum(ceil_i(q3.stations[s].t_ready) * z[s] for s in stations))
+    m.Add(f == v + sum(ceil_i(q3.stations[s].t_back) * z[s] for s in stations))
+    m.Add(v >= a)
+    m.Add(v - a <= sum(floor_i(q3.stations[s].max_service) * z[s] for s in stations))
+    ...
+m.AddCumulative(relay_iv, [1] * J, len(q3.relay_ids))  # 中继无人机数量
+
+# 运输副本 (c, r) 的每个覆盖组由一个中继架次整段保障
+for gi, g in enumerate(groups):
+    lams = []
+    t0, t1 = floor_i(g.t0), ceil_i(g.t1)
+    for q in range(J):
+        lam = m.NewBoolVar(f"l{ci}_{r}_{gi}_{q}")
+        m.AddImplication(lam, Y[q])
+        for st in stations:
+            if st not in g.stations:
+                m.AddImplication(lam, Z[q][st].Not())
+        m.Add(A[q] <= s + t0).OnlyEnforceIf(lam)
+        m.Add(s + t1 <= V[q]).OnlyEnforceIf(lam)
+        lams.append(lam)
+    m.Add(sum(lams) == x)
+\end{Python}
+
+\subsection{子集资源需求表}
+
+\begin{Python}{src/uavr/solvers/q4/subsets.py（节选）}
+def _doubling(base: np.ndarray, n: int) -> np.ndarray:
+    """子集和表：out[S] = sum_{i in S} base[i]。"""
+    out = np.zeros((1 << n,) + base.shape[1:], dtype=base.dtype)
+    for b in range(n):
+        lo = 1 << b
+        out[lo:2 * lo] = out[:lo] + base[b]
+    return out
+
+for ri, res in enumerate(RES):
+    tasks = inst.tasks_of(res)
+    ivs = [inst.interval(t, res) for t in tasks]           # 占用区间
+    ev = np.unique(np.array([s for s, _ in ivs], dtype=float))
+    if res in TRANSPORT_RES:                                # 运输类：按超节点相加
+        owners = np.array([node_of_area[t.areas[0]] for t in tasks])
+        occ[res] = occupancy_matrix(ivs, owners, n, ev)
+        req[:, ri] = _doubling(occ[res], n).max(axis=1)
+refmask = _doubling_or(node_rmask, n)                       # 中继类：引用集合取并
+uniq, inv = np.unique(refmask, return_inverse=True)
+bits = ((uniq[:, None] >> np.arange(len(relay_ids))[None, :]) & 1)
+for res in RELAY_RES:
+    req[:, RES.index(res)] = (bits @ occ[res]).max(axis=1)[inv]
+\end{Python}

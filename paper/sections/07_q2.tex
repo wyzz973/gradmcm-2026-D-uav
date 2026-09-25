@@ -41,12 +41,14 @@
 
 \textbf{目标。}记货箱 $b$ 的送达时刻为 $t_b$，四个指标为
 \begin{equation}\label{eq:q2obj}
+\begin{gathered}
 \Phi=\sum_{b}\omega_b\max\left(0,\ t_b-t^{\exp}_b\right),\qquad
-\Tmax=\max_{c}\left(s_c+D_c\right),\qquad
+\Tmax=\max_{c}\left(s_c+D_c\right),\\
 E^{\mathrm{tot}}=\sum_c E_c,\qquad
 N^{\mathrm{sor}}=\left|\{c\}\right|,
+\end{gathered}
 \end{equation}
-即加权延误、全部任务完成时间、总运输能耗和架次数，$\omega_b$ 为应急优先系数。救援以时效为先，硬时限作为约束，其余按“加权延误 → 完成时间 → 能耗 → 架次”的字典序优化；完成时间与能耗、架次之间的权衡在\secref{sec:q2-tradeoff} 用 ε-约束法给出。
+即加权延误、全部任务完成时间、总运输能耗和架次数，$\omega_b$ 为应急优先系数。救援以时效为先\cite{holguin2013,rabta2018}，硬时限作为约束，其余按“加权延误 → 完成时间 → 能耗 → 架次”的字典序优化；完成时间与能耗、架次之间的权衡在\secref{sec:q2-tradeoff} 用 ε-约束法给出。
 
 \subsection{候选池上的选择—调度模型}
 
@@ -56,15 +58,16 @@ N^{\mathrm{sor}}=\left|\{c\}\right|,
 \operatorname{lex\,min}\ & \left(\Phi,\ \Tmax,\ E^{\mathrm{tot}},\ N^{\mathrm{sor}}\right)\\
 \text{s.t.}\ &
 \begin{cases}
-\displaystyle\sum_{c,r}\ell_{c,ik}\,x_{cr}=N_{ik}, & i\in\mathcal I,\ k\in\mathcal K \quad\text{（需求覆盖）}\\[6pt]
-\textsc{Cumulative}\left(\{[s_{cr},\,s_{cr}+D_c):x_{cr}=1,\ g_c=g\},\ n_g\right), & g\in\mathcal G \quad\text{（无人机数量）}\\[4pt]
-\textsc{Cumulative}\left(\{[s_{cr},\,s_{cr}+D_c+R_c):x_{cr}=1,\ g_c=g\},\ b_g\right), & g\in\mathcal G \quad\text{（电池周转）}\\[4pt]
-\displaystyle\sum_{c,r}\ell_{c,ik}\,y_{cr,ik}\ge H_{ik},\ \ y_{cr,ik}\Rightarrow x_{cr}\wedge\left(s_{cr}+f_{c,i}\le\bar t_{ik}\right), & i\in\mathcal I,\ k\in\mathcal K \quad\text{（硬时限）}\\[6pt]
-x_{cr}\Rightarrow s_{cr}+D_c\le\Tmax, & c\in\mathcal C \quad\text{（完成时间）}
+\displaystyle\sum_{c,r}\ell_{c,ik}\,x_{cr}=N_{ik}, & i\in\mathcal I,\ k\in\mathcal K\\[6pt]
+\textsc{Cumulative}\left(\{[s_{cr},\,s_{cr}+D_c):x_{cr}=1,\ g_c=g\},\ n_g\right), & g\in\mathcal G\\[4pt]
+\textsc{Cumulative}\left(\{[s_{cr},\,s_{cr}+D_c+R_c):x_{cr}=1,\ g_c=g\},\ b_g\right), & g\in\mathcal G\\[4pt]
+\displaystyle\sum_{c,r}\ell_{c,ik}\,y_{cr,ik}\ge H_{ik}, & i\in\mathcal I,\ k\in\mathcal K\\[6pt]
+y_{cr,ik}\Rightarrow x_{cr}\wedge\left(s_{cr}+f_{c,i}\le\bar t_{ik}\right), & c\in\mathcal C,\ i\in\mathcal I,\ k\in\mathcal K\\[4pt]
+x_{cr}\Rightarrow s_{cr}+D_c\le\Tmax, & c\in\mathcal C
 \end{cases}
 \end{aligned}
 \end{equation}
-式中，$\textsc{Cumulative}(\cdot,n)$ 表示任一时刻落在区间集合中的区间数不超过 $n$；$H_{ik}$ 为（$i$，$k$）类中的硬时限箱数，$\bar t_{ik}$ 为其硬时限；$y_{cr,ik}$ 表示 $(c,r)$ 运送的该类货箱计入硬时限。加权延误按\eqnref{eq:q2obj} 由各类的送达时刻计算。求解时逐层固定上一层的最优值，并以上一层的解热启动。
+约束依次为需求覆盖、无人机数量、电池周转、硬时限与完成时间。式中，$\textsc{Cumulative}(\cdot,n)$ 表示任一时刻落在区间集合中的区间数不超过 $n$；$H_{ik}$ 为（$i$，$k$）类中的硬时限箱数，$\bar t_{ik}$ 为其硬时限；$y_{cr,ik}$ 表示 $(c,r)$ 运送的该类货箱计入硬时限。加权延误按\eqnref{eq:q2obj} 由各类的送达时刻计算。求解时逐层固定上一层的最优值，并以上一层的解热启动。
 
 \subsection{列生成下界}\label{sec:q2-lb}
 

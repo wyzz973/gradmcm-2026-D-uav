@@ -1,1 +1,63 @@
-% 02_analysis（待写）
+\section{问题分析}\label{sec:analysis}
+
+本题四个问题逐步加入约束：问题一只考虑单区往返的组批，问题二加入实体机队、共享电池、充电周转与时限，问题三再加入连续通信与中继，问题四在问题三的时刻表上做分区与资源配置。四个问题共用同一套计算基础：巡航海拔由航段经过的 DEM 像元决定，飞行时间与能耗由巡航海拔、载荷和机型参数决定，电池的占用时间由能耗决定。因此本文先建立公共计算模型（\secref{sec:data}），再逐问求解，前一问的结果作为后一问的输入或对照。
+
+\subsection{问题一的分析}
+
+问题一不考虑实体无人机与电池，每个架次只往返一个服务区，15 个服务区可以分别求解。每个服务区的组批是“载重 + 容积”二维装箱问题，货箱不可拆分，同时有架次数、总能耗与累计作业时间三个目标。最大安全载荷由返航能量约束反解，可用二分法求得；在最大安全载荷与载重、容积的限制下列举全部装载模式，组批就化为集合划分整数规划。返航安全余量 $\rho$ 只影响哪些装载模式可行，可以找出方案发生变化的全部临界值。
+
+\subsection{问题二的分析}
+
+问题二允许一个架次访问多个服务区，并受 8 架实体无人机、14 组共享电池、充电周转和时限约束，是带时间窗和资源恢复时间的异构多行程车辆路径问题。本题每个架次最多访问 3 个服务区，可行的架次组合可以全部列举，所以本文先列举架次模板，再用启发式算法筛选候选池，在候选池上用约束规划重组并排程，用列生成求完成时间的下界来评价解的质量。问题一的装载模式就是单站架次模板。
+
+\subsection{问题三的分析}
+
+问题三要求运输无人机在飞行与投送的全过程保持通信。G01 位于河谷底部，远端航段被山体遮挡，需要先算出每个架次在什么时段处于直连盲区，再确定中继的悬停位置，最后让中继的值守时段覆盖运输架次的盲区。中继只有 2 架，值守时段与运输时刻互相制约，所以本文把运输架次选择、开始时刻与中继的站点、时段放在一个模型中联合求解，候选池与运输约束沿用问题二。
+
+\subsection{问题四的分析}
+
+问题四固定问题三的时刻表，把服务区分为 2 组和 3 组。时刻表固定后，每组所需的各类资源数等于该组任务占用区间的最大重叠数，是服务区集合的函数。同一架次访问的服务区必须同组，合并后的超节点较少，全部划分可以精确枚举。问题三的方案已经用满了运输无人机、电池和中继无人机，分组必然出现缺口，需要说明缺口的来源。
+
+\subsection{全文技术路线}
+
+全文技术路线如\figref{fig:roadmap} 所示。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=4mm and 11mm, col/.style={flow=#1, text width=2.7cm}]
+\node[col={blue!8}, font=\zihao{5}\bfseries] (h1) {问题一\\单区往返组批};
+\node[col={orange!12}, font=\zihao{5}\bfseries, right=of h1] (h2) {问题二\\异构多行程调度};
+\node[col={green!10}, font=\zihao{5}\bfseries, right=of h2] (h3) {问题三\\运输与中继联合};
+\node[col={red!7}, font=\zihao{5}\bfseries, right=of h3] (h4) {问题四\\分区与资源配置};
+\node[col={blue!4}, below=of h1] (a1) {最大安全载荷\\二分法求解};
+\node[col={blue!4}, below=of a1] (b1) {装载模式\\集合划分模型};
+\node[col={blue!4}, below=of b1] (c1) {字典序、ε-约束\\余量临界值};
+\node[col={blue!8}, below=of c1] (r1) {18 个架次\\59.13 kWh};
+\node[col={orange!6}, below=of h2] (a2) {架次模板枚举\\158 万个};
+\node[col={orange!6}, below=of a2] (b2) {ALNS 候选池\\CP-SAT 重组};
+\node[col={orange!6}, below=of b2] (c2) {列生成下界\\ε-约束权衡};
+\node[col={orange!12}, below=of c2] (r2) {25 个架次\\5929.7 s};
+\node[col={green!5}, below=of h3] (a3) {最低可见海拔\\直连盲区};
+\node[col={green!5}, below=of a3] (b3) {集合覆盖选站\\W、E、N 三站};
+\node[col={green!5}, below=of b3] (c3) {一体化 CP-SAT\\区间包含同步};
+\node[col={green!10}, below=of c3] (r3) {25+3 个架次\\5931.6 s};
+\node[col={red!3}, below=of h4] (a4) {超节点\\子集需求函数};
+\node[col={red!3}, below=of a4] (b4) {全部划分\\精确枚举};
+\node[col={red!3}, below=of b4] (c4) {冗余分解\\Shapley 归因};
+\node[col={red!7}, below=of c4] (r4) {缺口\\6 件 / 10 件};
+\coordinate (mt) at ($(h2.north)!0.5!(h3.north)$);
+\node[flow={black!4}, text width=15.2cm, above=6mm of mt] (top) {数据预处理与公共计算模型：航段巡航海拔、飞行时间与能耗、充电周转、方案校验};
+\coordinate (mb) at ($(r2.south)!0.5!(r3.south)$);
+\node[flow={black!4}, text width=15.2cm, below=6mm of mb] (bot) {灵敏度与稳健性分析、模型评价与推广};
+\foreach \i in {1,2,3,4}{
+  \draw[arr] (h\i.north |- top.south) -- (h\i.north);
+  \draw[arr] (h\i) -- (a\i); \draw[arr] (a\i) -- (b\i); \draw[arr] (b\i) -- (c\i); \draw[arr] (c\i) -- (r\i);
+  \draw[arr] (r\i.south) -- (r\i.south |- bot.north);
+}
+\draw[arr] (b1) -- node[lab, above] {装载\\模式} (a2);
+\draw[arr] (b2) -- node[lab, above] {候选池} (c3);
+\draw[arr] (r3) -- node[lab, above] {时刻表} (r4);
+\end{tikzpicture}
+\caption{全文技术路线}
+\label{fig:roadmap}
+\end{figure}

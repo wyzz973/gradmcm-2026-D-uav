@@ -118,7 +118,7 @@ L_g(q)=L^0_g-\left(L^0_g-L^{\mathrm F}_g\right)\left(\frac{q}{Q_g}\right)^{3/2},
 \begin{equation}\label{eq:legenergy}
 E_{g,ij}(q)=\Euse_g\frac{d_{ij}}{L_g(q)}+\frac{(m^0_g+q)\,g_0\,h^+_{ij}}{\eta\cdot 3.6\times10^{6}},
 \end{equation}
-式中，$\Euse_g$ 为电池可用能量（kWh），$m^0_g$ 为含电池空载质量（kg），$g_0=9.81$ m/s$^2$，$\eta=0.72$ 为爬升能耗效率。$L_g(q)$ 随载荷按 $3/2$ 次幂减小，$E_{g,ij}(q)$ 关于 $q$ 严格递增。
+式中，$\Euse_g$ 为电池可用能量（kWh），$m^0_g$ 为含电池空载质量（kg），$g_0=9.81$ m/s$^2$，$\eta=0.72$ 为爬升能耗效率。$L_g(q)$ 随载荷按 $3/2$ 次幂减小，$E_{g,ij}(q)$ 关于 $q$ 严格递增，与多旋翼无人机能耗随载荷增加的规律一致\cite{dorling2017,zhang2021energy}。
 
 一个架次依次访问服务区 $i_1,\dots,i_m$，在 $i_l$ 交付 $n_l$ 箱，总箱数 $n=\sum_l n_l$，架次时长（从工位准备开始计）为
 \begin{equation}\label{eq:sortietime}
@@ -133,7 +133,7 @@ s^{\mathrm{end}}=1-\frac{E}{\Euse_g},
 
 \subsection{充电周转模型}\label{sec:charge}
 
-电池与能源组件从返回时的 SOC $s$ 充满所需时间为
+电池与能源组件按附录 2 的两阶段等效模型充电，快充段与慢充段分段线性\cite{froger2019}。从返回时的 SOC $s$ 充满所需时间为
 \begin{equation}\label{eq:charge}
 t^{\mathrm{chg}}(s)=
 \begin{cases}
@@ -141,7 +141,11 @@ T^{\mathrm{full}}\left[0.65\,\dfrac{0.9-s}{0.9}+0.35\right], & 0\le s<0.9,\\[8pt
 T^{\mathrm{full}}\cdot 0.35\,\dfrac{1-s}{0.1}, & 0.9\le s\le 1 ,
 \end{cases}
 \end{equation}
-式中，$T^{\mathrm{full}}$ 为等效完全充电时间（s）。将 $s=1-E/\Euse$ 代入第一段得 $t^{\mathrm{chg}}=T^{\mathrm{full}}\left(\frac{5}{18}+\frac{13}{18}\cdot\frac{E}{\Euse}\right)$，即充电时间是能耗的仿射函数，A、B、C 型电池的固定截距分别为 500、667、833 s，每多耗 1 kWh 分别多充 289、433、271 s。因为有固定截距，两次浅放电比一次深放电占用电池的时间更长。
+式中，$T^{\mathrm{full}}$ 为等效完全充电时间（s）。将 $s=1-E/\Euse$ 代入第一段，得
+\begin{equation}\label{eq:chargeaffine}
+t^{\mathrm{chg}}=T^{\mathrm{full}}\left(\frac{5}{18}+\frac{13}{18}\cdot\frac{E}{\Euse}\right),
+\end{equation}
+即充电时间是能耗的仿射函数，A、B、C 型电池的固定截距分别为 500、667、833 s，每多耗 1 kWh 分别多充 289、433、271 s。因为有固定截距，两次浅放电比一次深放电占用电池的时间更长。
 
 各类资源的占用区间见\tabref{tab:occupy}，同一资源的占用区间互不重叠。
 
