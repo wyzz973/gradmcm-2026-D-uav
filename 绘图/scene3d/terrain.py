@@ -60,7 +60,6 @@ def t3d_01():
     cb.ax.tick_params(length=0, labelsize=7, pad=2)
     cb.set_label("海拔 / m", fontsize=7.5, labelpad=2)
     K.north_arrow(ax, shot, at_frac=(0.95, 0.86))
-    K.ve_note(ax)
     stats = {"vertical_exaggeration": K.VE, "light": {"azimuth": K.LIGHT_AZ, "elevation": K.LIGHT_EL},
              "n_areas": int(len(areas))}
     P.save(fig, "3d", "3D-01_研究区三维地形", stats=stats)
@@ -118,7 +117,6 @@ def t3d_02():
     cb.ax.xaxis.set_label_position("top")
     cb.set_label("巡航海拔 / m", fontsize=7.5, labelpad=3)
     K.north_arrow(ax, shot, at_frac=(0.95, 0.86))
-    K.ve_note(ax)
     stats = {"vertical_exaggeration": K.VE, "cut_extent": [round(v, 4) for v in cut],
              "H_range_m": [round(min(p["H"] for p in prof.values()), 1), round(Hmax, 1)]}
     P.save(fig, "3d", "3D-02_问题一航线三维帘幕", stats=stats)

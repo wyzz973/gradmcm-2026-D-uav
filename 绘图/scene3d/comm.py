@@ -101,7 +101,6 @@ def t3d_04():
     ax.legend(handles=hs, loc="upper left", ncol=4, fontsize=7.5, frameon=False, bbox_to_anchor=(0.0, 1.0),
               columnspacing=1.2, handlelength=1.8)
     K.north_arrow(ax, shot, at_frac=(0.95, 0.86))
-    K.ve_note(ax)
     stats = {"vertical_exaggeration": K.VE, "n_sorties": int(comm.sortie_id.nunique()),
              "relay_s_by_station": {k: round(v, 1) for k, v in n_rel.items()},
              "backhaul_visible": {s: bool(st.loc[s, "backhaul_visible"]) for s in STATIONS}}

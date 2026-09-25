@@ -24,7 +24,7 @@ from style import theme
 
 MM = 1 / 25.4
 DPI = 300
-VE = 2.0                                  # 竖向夸张（图中注明）
+VE = 2.0                                  # 竖向夸张（图内不标，写进图注）
 BASE_M = -250.0                           # 地形块底面海拔（m）：只决定侧壁厚度，不参与任何数值
 WALL = "#E6E0D7"                          # 侧壁：浅暖灰（地图中性色）
 RIM = geo.BOUNDARY                        # 地形块上沿（乡界）
@@ -470,8 +470,3 @@ def scale_bar(ax, shot: Shot, km: float = 5.0, at_frac=(0.80, 0.07), label_txt: 
                 textcoords="offset points", ha="center", va="bottom", fontsize=7, color="#3A3A3A", zorder=10,
                 rotation=-math.degrees(math.atan2(v[1], v[0])), rotation_mode="anchor")
 
-
-def ve_note(ax, text: str | None = None, at=(0.995, 0.005), **kw):
-    kw.setdefault("color", "#6B6B6B")
-    va = "top" if at[1] > 0.5 else "bottom"
-    ax.text(*at, text or f"竖向夸张 {VE:g} 倍", transform=ax.transAxes, ha="right", va=va, fontsize=7, **kw)

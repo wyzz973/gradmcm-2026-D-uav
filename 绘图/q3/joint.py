@@ -738,7 +738,6 @@ def q3_24():
            Line2D([], [], ls="", marker="*", ms=8, mfc=geo.HUB_DARK, mec="white", mew=0.6, label="O01 / G01")]
     fig.legend(hs, [h_.get_label() for h_ in hs], loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=7,
                fontsize=7.5, columnspacing=1.0, handlelength=1.4, frameon=False)
-    fig.text(0.985, 0.03, f"竖向夸张 {VE_3D:g} 倍", ha="right", va="bottom", fontsize=7, color=MUTED)
     stats = {"vertical_exaggeration": VE_3D, "extent_km": [round(xr, 2), round(yr, 2)],
              "dem_step_px": k, "grid": [ny, nx], "elev_range_m": [round(float(z.min()), 1), round(float(z.max()), 1)],
              "view": {"elev": 34, "azim": -68}}

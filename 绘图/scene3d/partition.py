@@ -112,7 +112,6 @@ def t3d_05(k: int = 3):
     ax.legend(handles=hs, loc="upper left", ncol=1, fontsize=7.5, frameon=False, bbox_to_anchor=(0.0, 1.0),
               handlelength=1.6)
     K.north_arrow(ax, shot, at_frac=(0.95, 0.86))
-    K.ve_note(ax)
     stats = {"k": k, "groups": D4.groups(k), "shares": [round(s, 4) for s in share],
              "busy_h": {int(n): round(v[1], 3) for n, v in cols.items()}, "stations_used": sg,
              "column_scale_km_per_h": HK, "vertical_exaggeration": K.VE}
