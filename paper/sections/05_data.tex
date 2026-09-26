@@ -6,16 +6,16 @@
 
 研究区的三维地形如\figref{fig:terrain3d} 所示，图中竖向夸张 2 倍。镇龙乡东西约 22.3 km、南北约 20.2 km，面积 251.345 km²，乡内海拔 107.0–877.7 m。O01 位于南部河谷，海拔 127.7 m；15 个服务区海拔 154–444.5 m，分布在河谷两侧的山地上。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{3D-01_研究区三维地形}
+\includegraphics[width=0.80\textwidth]{3D-01_研究区三维地形}
 \caption{研究区三维地形与服务区分布}
 \label{fig:terrain3d}
 \end{figure}
 
 本文用到的数据见\tabref{tab:data}，运输无人机与中继无人机的主要参数见\tabref{tab:equip}。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{数据概览}
 \label{tab:data}
@@ -34,7 +34,7 @@
 \end{tabularx}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{无人机主要参数}
 \label{tab:equip}
@@ -74,9 +74,9 @@
 
 80 个货箱共 758 kg、2.011 m³。同类货箱的规格完全相同：医疗 3 kg、0.012 m³，饮用水 14 kg、0.027 m³，食品 8 kg、0.028 m³，卫生用品 6 kg、0.035 m³，这一点使问题一的装载可以按各类箱数而不是逐箱描述。各服务区的需求如\figref{fig:demand} 所示，图中列宽为需求质量，段高为各类物资的质量占比。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q1-16_需求构成Marimekko图}
+\includegraphics[width=0.80\textwidth]{Q1-16_需求构成Marimekko图}
 \caption{各服务区需求构成}
 \label{fig:demand}
 \end{figure}
@@ -95,9 +95,9 @@ h^-_{ij}=H_{ij}-z_j ,
 
 为了看清地形对航线的整体影响，把乡内每个像元都当作假想目的地，按\eqnref{eq:cruise} 计算从 O01 直飞所需的巡航海拔，得到\figref{fig:cruisefield} 的巡航海拔场。乡内所需巡航海拔为 179–928 m，中位数 445 m，35.6\% 的面积需要飞到 500 m 以上。该场以 O01 为中心呈放射状：航线一旦越过一道山脊，山脊后方整个扇区的巡航海拔都被抬到山脊之上，所以距离相近的服务区，巡航海拔可以相差很大。该场在 15 个服务区处的取值与直达航段的精确计算最多相差 0.08 m。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q1-04_所需巡航海拔场}
+\includegraphics[width=0.72\textwidth]{Q1-04_所需巡航海拔场}
 \caption{所需巡航海拔场}
 \label{fig:cruisefield}
 \end{figure}
@@ -149,7 +149,7 @@ t^{\mathrm{chg}}=T^{\mathrm{full}}\left(\frac{5}{18}+\frac{13}{18}\cdot\frac{E}{
 
 问题二至四要检查无人机、电池、中继无人机与能源组件是否够用，判据是同一资源的各个占用区间互不重叠，各类资源的占用区间见\tabref{tab:occupy}。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{资源占用区间}
 \label{tab:occupy}

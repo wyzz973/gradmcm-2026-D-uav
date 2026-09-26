@@ -63,6 +63,26 @@
 \memberc{\hspace{6em} 【队员 C】}
 %=================================================================
 
+% 图表版式：图题、表题五号；浮动体间距收紧，允许一页放多个浮动体，避免半空的浮动页
+\captionsetup[figure]{font={song,small}, skip=4pt}
+\captionsetup[table]{font={song,small}, skip=4pt}
+\captionsetup[subfloat]{font={song,footnotesize}, skip=2pt, margin=0pt}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\floatpagefraction}{0.7}
+\setlength{\textfloatsep}{10pt plus 3pt minus 3pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+% 目录：二级条目五号字，节条目之间的空距收紧
+\renewcommand{\cftsubsecfont}{\zihao{5}}
+\renewcommand{\cftsubsecpagefont}{\zihao{5}}
+\setlength{\cftbeforesecskip}{3pt}
 \setcounter{tocdepth}{2}
 \begin{document}
 \maketitle
@@ -70,7 +90,9 @@
 \input{sections/00_abstract}
 
 \pagestyle{plain}
-\maketoc
+{\renewcommand{\baselinestretch}{1.1}\selectfont
+\setlength{\cftbeforesubsecskip}{1pt}
+\maketoc}
 \clearpage
 
 \input{sections/01_restatement}

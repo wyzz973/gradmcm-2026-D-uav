@@ -14,7 +14,7 @@
 
 联合调度有三种做法。序贯法先按问题二的方案排运输、再补中继，实现简单，但运输时刻已定，中继只能被动迁就；交替法在运输与中继之间轮流优化，每一步只动一侧，容易停在两侧互相牵制的局部解；一体化把运输架次选择、开始时刻与中继站点、值守时段放在一个模型中求解，规模最大，但能同时挪动两侧。本文以一体化 CP-SAT 模型为主方法，序贯法与交替法作对照。求解思路如\figref{fig:q3flow} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[node distance=5mm and 6mm]
 \node[flow={blue!6}] (a) {链路预算\\视距、遮挡距离门限};
@@ -55,7 +55,7 @@ D^{\mathrm{obs}}=D^{\mathrm{los}}\cdot10^{-L_{\mathrm{obs}}/20}, & \delta_{ab}(t
 \end{equation}
 直连、接入、回传三类链路的门限见\tabref{tab:q3links}。遮挡时运输无人机与 G01 的直连距离只有 3.96 km，视距时可达 12.51 km，所以能否直连主要取决于视线是否被山体遮挡，视距判定是本节的核心。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{三类链路的门限}
 \label{tab:q3links}
@@ -88,18 +88,18 @@ D^{\mathrm{obs}}=D^{\mathrm{los}}\cdot10^{-L_{\mathrm{obs}}/20}, & \delta_{ab}(t
 
 以 G01 为固定端计算的最低可见海拔换算成离地高度后如\figref{fig:q3mva} 所示。乡内所需离地高度的中位数为 397 m，离地 300 m 以内能看见 G01 的面积只占 34.5\%，河谷底部的网关对乡内大部分地区是看不见的。15 个投送点对 G01 全部被遮挡，其中 S001、S006、S011 距 O01 不到 3.96 km，靠遮挡时的距离门限仍能直连；其余 12 个服务区上空还要再升高 67.9 m（S007）到 485.8 m（S010）才能与 G01 通视。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{Q3-01_G01最低可见高度场}
+\includegraphics[width=0.72\textwidth]{Q3-01_G01最低可见高度场}
 \caption{与 G01 通视所需的最低离地高度}
 \label{fig:q3mva}
 \end{figure}
 
 去这 12 个服务区的直达航段都需要中继，其盲区如\figref{fig:q3blind} 所示。每条航段的盲区都是末端的一个连续尾段：10 条从距 O01 约 3.93–3.95 km 处开始，恰为遮挡时的直连距离门限；S004、S008 两条分别从 5.59 km、4.36 km 处才开始。巡航盲区长 595 m（S007）到 3723 m（S008），占航程 13.1\%–46.7\%，并一直延续到下降和投送结束。所以一个单点架次的盲区在时间上是连续的，从去程巡航末段开始，经下降、投送、返程爬升，到返程巡航回到约 3.95 km 处为止。服务区之间的 210 条航段中有 204 条含盲区，多点架次的盲区由若干段组成，这也是后文要把盲区合并为覆盖组的原因。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q3-04_直达航段盲区条带}
+\includegraphics[width=0.80\textwidth]{Q3-04_直达航段盲区条带}
 \caption{直达航段的直连盲区}
 \label{fig:q3blind}
 \end{figure}
@@ -121,7 +121,7 @@ D^{\mathrm{obs}}=D^{\mathrm{los}}\cdot10^{-L_{\mathrm{obs}}/20}, & \delta_{ab}(t
 
 满足最少站数的三站组合不唯一，本文按四条准则依次挑选。一是其中两站整区覆盖的服务区尽量多；二是剩余服务区的最早硬时限尽量晚，S004 的最早硬时限为 7200 s，保障它的第三站可以较晚启用；三是服务区之间航段盲区的覆盖率高；四是建链完成早。入选的三站见\tabref{tab:q3stations}，覆盖范围如\figref{fig:q3cover} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{中继站与单次出勤参数}
 \label{tab:q3stations}
@@ -130,21 +130,22 @@ D^{\mathrm{obs}}=D^{\mathrm{los}}\cdot10^{-L_{\mathrm{obs}}/20}, & \delta_{ab}(t
 \tabnote{注：悬停海拔均为地面以上 300 m；距 O01 为水平距离；最长服务时长由单架次能耗上限 2.56 kWh 反算；中继转场的巡航海拔取沿线最高地面加 50 m 与悬停海拔中的较大者，三站均等于悬停海拔。}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{Q3-09_中继站覆盖地图}
+\includegraphics[width=0.66\textwidth]{Q3-09_中继站覆盖地图}
 \caption{中继站位置与接入覆盖范围}
 \label{fig:q3cover}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{table}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q3-11_站服务区覆盖矩阵}
-\caption{中继站对各服务区盲区的覆盖}
-\label{fig:q3matrix}
-\end{figure}
+\caption{中继站整区覆盖的服务区}
+\label{tab:q3cover}
+\small\renewcommand\arraystretch{1.1}
+\input{tables/q3_cover}
+\end{table}
 
-三站分别位于西部、东部和北部，记为 W、E、N，距 O01 4.60–6.09 km，12 条盲区尾段全部落在至少一个站的覆盖内。由\figref{fig:q3matrix}，W、E、N 分别整区覆盖 7、6、6 个服务区，且各有只能由自己整区覆盖的区：W 为 S003、S007、S015，E 为 S010、S012、S014，N 为 S004，所以三站缺一不可。回传方面，W、N 与 G01 通视，余量为 12.62 dB 和 10.23 dB；E 站被东侧山体挡住，回传为非视距，到 G01 的三维距离 5.54 km 仍在非视距门限 6.27 km 以内，余量只有 1.08 dB。能与 E 站整区覆盖同一组服务区的 80 个候选点都只能非视距回传，余量为 0.42–1.81 dB；视距回传的候选点中，也有 34 个能整区覆盖 E 站独占的 S010、S012、S014，但都覆盖不到 S002。
+三站分别位于西部、东部和北部，记为 W、E、N，距 O01 4.60–6.09 km，12 条盲区尾段全部落在至少一个站的覆盖内。由\tabref{tab:q3cover}，W、E、N 分别整区覆盖 7、6、6 个服务区，且各有只能由自己整区覆盖的区：W 为 S003、S007、S015，E 为 S010、S012、S014，N 为 S004，所以三站缺一不可。回传方面，W、N 与 G01 通视，余量为 12.62 dB 和 10.23 dB；E 站被东侧山体挡住，回传为非视距，到 G01 的三维距离 5.54 km 仍在非视距门限 6.27 km 以内，余量只有 1.08 dB。能与 E 站整区覆盖同一组服务区的 80 个候选点都只能非视距回传，余量为 0.42–1.81 dB；视距回传的候选点中，也有 34 个能整区覆盖 E 站独占的 S010、S012、S014，但都覆盖不到 S002。
 
 悬停高度取离地 300 m 的上限。空中平台的覆盖范围随高度变化\cite{alhourani2014}，在本题的地形遮挡下，连线高度 $(1-t)z_R+t\,z_T$ 随中继海拔 $z_R$ 单调增加，抬高中继只会把遮挡变为通视，距离的略微增加在本题范围内影响很小。\secref{sec:sens-hover} 的计算表明，降低悬停高度会使原站址的覆盖率下降，而多爬升 100 m 只多耗约 0.009 kWh，取上限是合算的。中继的转场巡航海拔取 $\max(\text{沿线最高地面}+50\ \text{m},\ z^{\mathrm h}_\sigma)$，三站的巡航海拔都等于悬停海拔，即 W 744.6 m、E 718.8 m、N 612.1 m，到站后不必再升降。
 
@@ -243,7 +244,7 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 
 本文方案共 25 个运输架次和 3 个中继架次，运输架次中 A 型 13 个、B 型 6 个、C 型 6 个，多点架次 5 个。80 箱全部准时，31 个硬时限箱的最小余量为 306.6 s；联合任务完成时间 5931.6 s，最后一架运输无人机在 5931.0 s 返回；总能耗 69.72 kWh，其中运输 67.34 kWh、中继 2.38 kWh。运输架次见附录\ref{app:q3sorties}，中继架次的站点、时段与能耗见\tabref{tab:q3relays}，资源时序如\figref{fig:q3gantt} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{中继架次}
 \label{tab:q3relays}
@@ -251,9 +252,9 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 \input{tables/q3_relays}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q3-18_联合资源甘特图}
+\includegraphics[width=0.78\textwidth]{Q3-18_联合资源甘特图}
 \caption{运输无人机、中继无人机与能源组件的使用}
 \label{fig:q3gantt}
 \end{figure}
@@ -266,9 +267,9 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 
 80 箱全部在期望送达时间前送达，加权延误为 0，逐箱送达时刻见附录\ref{app:q3deliv}。\figref{fig:q3deliv} 把每箱的送达时刻与问题二对比：37 箱提前、36 箱推迟、7 箱不变，S005、S014 的货箱整批提前 2428.8 s、1922.7 s，S003、S009 平均推迟 1399.9 s、1298.9 s。这是因为运输时刻要配合中继值守，部分服务区的架次整批前移或后移；调整之后加权平均送达时刻反而从 2950.3 s 提前到 2879.0 s，及时性没有受损。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.55\textwidth]{Q3-36_问题二三逐箱送达散点}
+\includegraphics[width=0.42\textwidth]{Q3-36_问题二三逐箱送达散点}
 \caption{问题二、三方案的逐箱送达时刻}
 \label{fig:q3deliv}
 \end{figure}
@@ -277,27 +278,27 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 
 各运输架次四个通信阶段的保障方式如\figref{fig:q3lane} 所示。保障记录共 231 段，其中直连 128 段、22\,108.0 s，中继 103 段、12\,802.1 s；中继的 103 段中 W 站 70 段、9204.0 s，E 站 24 段、2632.2 s，N 站 9 段、965.8 s。25 个运输架次中 17 个用到中继，其余 8 个是去 S001、S006、S011 的架次，全程直连。用到中继的架次中，中继时长平均占通信时长的 45.7\%，最高为 T013（S009$\to$S002）的 60.0\%。只有 T020、T022 两个架次途中换站，分别在 4743.4 s、5017.3 s 由 W 站切换到 N 站，都发生在两站同时值守的 4416.2–5364.0 s 内，全程没有中断。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q3-17_通信保障泳道}
+\includegraphics[width=0.80\textwidth]{Q3-17_通信保障泳道}
 \caption{运输架次的通信保障方式}
 \label{fig:q3lane}
 \end{figure}
 
 \figref{fig:q3three} 为方案的三维视图。用中继保障的航段离 O01 的水平距离都在 3.93 km 以上，与\figref{fig:q3blind} 的盲区起点一致。W、N 两站的悬停海拔比对 G01 的最低可见海拔高出 99.6 m 和 166.0 m，回传为视距；E 站比所需海拔低 159.2 m，连线被东侧山体挡住，只能非视距回传，这正是它的余量只有 1.08 dB 的原因。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{3D-04_问题三中继通信三维图}
+\includegraphics[width=0.66\textwidth]{3D-04_问题三中继通信三维图}
 \caption{中继站与运输航迹的三维视图}
 \label{fig:q3three}
 \end{figure}
 
 区间包含约束\eqnref{eq:sync} 的作用以 E 站为例说明，见\figref{fig:q3sync}。RS001 在 790.1–1619.0 s 值守，所保障 4 个架次的盲区窗都落在这一时段内：最早的 T008 盲区窗在建链完成后 1.24 s 开始，最晚的 T004 盲区窗在服务结束前 0.84 s 结束。W 站两端的最小松弛为 1.14 s 和 0.62 s，N 站服务结束端为 0.59 s。中继的值守时段被压缩到刚好覆盖所需的盲区，这也是中继能耗只有 2.38 kWh 的原因。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q3-19_区间包含同步示意}
+\includegraphics[width=0.85\textwidth]{Q3-19_区间包含同步示意}
 \caption{E 站值守时段与所保障的盲区时间窗}
 \label{fig:q3sync}
 \end{figure}
@@ -310,9 +311,9 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 
 各采样点实际所用的链路余量如\figref{fig:q3margin} 所示，直连取 G01 链路的余量，中继取接入、回传两段的较小值。全部余量非负，但有两处偏薄。直连最小 0.0001 dB，余量小于 1 dB 的点占 3.19\%，都在保障方式切换前后 60 s 内，即直连一直用到失效才转中继。W 站最小 0.0046 dB，余量偏低的点主要来自 T010、T013 在 S002 上空投送时的接入链路，约 0.17 dB；E 站受非视距回传限制，余量恒为 1.08 dB；N 站最小 2.70 dB。这些余量在题目的链路模型下都成立，但直连切换点与 W 站在 S002 上空对信道波动几乎没有裕度，改进办法在\secref{sec:eval} 中讨论。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.66\textwidth]{Q3-25_链路余量分布}
+\includegraphics[width=0.60\textwidth]{Q3-25_链路余量分布}
 \caption{校验采样点的链路余量分布}
 \label{fig:q3margin}
 \end{figure}
@@ -321,7 +322,7 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 
 问题三的指标比问题二多了中继架次与中继能耗。在候选池上以本文方案热启动，先限制中继架次数，再用 ε-约束法放宽联合完成时间并最小化总能耗，结果见\tabref{tab:q3tradeoff}。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{问题三的权衡方案}
 \label{tab:q3tradeoff}
@@ -334,27 +335,21 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 
 完成时间与能耗的关系如\figref{fig:q3front} 所示。完成时间放宽约 300 s 到 6231.6 s，总能耗降到 67.87 kWh，运输架次少 2 个；再放宽，能耗只降到 67.60 kWh；上限 7132 s 时求得的 7131.4 s、67.61 kWh 被 6565.6 s 的方案支配，前沿很快走平。同样放宽约 300 s，问题二能省 2.81 kWh，问题三只能省 1.85 kWh，原因是通信覆盖排除了 376 个模板，运输时刻还要配合中继值守，可选的省能组合变少。中继能耗随完成时间放宽从 2.38 kWh 降到 2.05 kWh。放开准时约束后，最短联合完成时间为 5909.9 s，只缩短 21.7 s，却产生大量延误，因此保留准时约束。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.66\textwidth]{Q3-33_问题二三前沿对照}
-\caption{问题二、三的完成时间—能耗前沿}
-\label{fig:q3front}
+\subfloat[问题二、三的完成时间—能耗前沿\label{fig:q3front}]{\includegraphics[width=0.49\textwidth]{Q3-33_问题二三前沿对照}}\hfill
+\subfloat[三种方法相对一体化方案的差距\label{fig:q3gap}]{\includegraphics[width=0.49\textwidth]{Q3-29_三种方法间隙图}}
+\caption{问题三的权衡前沿与方法对比}
+\label{fig:q3cmp}
 \end{figure}
 
-把本文方案与问题二方案相减，就得到通信约束的代价，如\figref{fig:q3cost} 所示。总能耗从 66.797 kWh 增加到 69.723 kWh，多 2.93 kWh（4.38\%），其中中继自身 2.38 kWh，占 81.3\%，运输部分只多 0.55 kWh；联合完成时间只多 1.9 s，其中运输完成推迟 1.3 s，中继晚落地 0.6 s；运输架次不变，另加 3 个中继架次。通信保障的代价几乎全部落在中继自身，运输调度本身几乎没有被通信约束拖慢。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.5\textwidth]{Q3-34a_通信代价瀑布图_能耗}
-\caption{问题二到问题三的总能耗变化}
-\label{fig:q3cost}
-\end{figure}
+把本文方案与问题二方案相减，就得到通信约束的代价。总能耗从 66.797 kWh 增加到 69.723 kWh，多 2.93 kWh（4.38\%），其中中继自身 2.38 kWh，占 81.3\%，运输部分只多 0.55 kWh；联合完成时间只多 1.9 s，其中运输完成推迟 1.3 s，中继晚落地 0.6 s；运输架次不变，另加 3 个中继架次。通信保障的代价几乎全部落在中继自身，运输调度本身几乎没有被通信约束拖慢。
 
 \subsection{方法对比}
 
 一体化模型的优势通过与序贯法、交替法的对比说明。三种方法的结果见\tabref{tab:q3methods}，相对差距如\figref{fig:q3gap} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{问题三各方法结果}
 \label{tab:q3methods}
@@ -362,13 +357,6 @@ N^{\mathrm{sor}}=\sum_{c,r}x_{cr}+\sum_\nu y_\nu .
 \input{tables/q3_methods}
 \tabnote{注：各方法的加权延误均为 0；以一体化方案热启动的精修求解结果不变。}
 \end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.66\textwidth]{Q3-29_三种方法间隙图}
-\caption{三种方法相对一体化方案的差距}
-\label{fig:q3gap}
-\end{figure}
 
 序贯法的联合完成时间为 6732.3 s，比一体化方案多 13.5\%，能耗多 3.25\%。原因是问题二的架次在不考虑通信时排出，按其时刻配置中继，W 站要到 2875 s 才能建链，运输只能推迟去迁就中继。交替法从序贯法出发，2 轮后停在 6719.3 s：固定中继时 W 站 2875 s 才建链，运输无法提前；固定运输时中继又没有移动的余地，两侧互相牵制。它把能耗降到只比一体化方案多 0.26\%，架次少 1 个，但完成时间仍多 13.3\%，加权平均送达时刻晚 8.67\%。一体化模型同时决定运输架次、开始时刻与中继的站点和时段，把 W 站的建链时刻提前到 2240.9 s，在完成时间、能耗和及时性上都最好。问题三的可行域是问题二的子集，所以\secref{sec:q2-lb} 的完成时间下界 5362.1 s 对本问同样成立，本文方案与它的间隙为 9.60\%，与问题二的 9.57\% 基本相同，通信约束没有拉大间隙。
 

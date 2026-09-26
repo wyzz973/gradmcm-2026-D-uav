@@ -142,7 +142,7 @@ def q2_sorties() -> None:
              r" & \makecell{能耗\\/kWh} & \makecell{返航\\SOC} \\", r"\midrule"]
     for x in r:
         route = x["route"].replace("→", "$\\to$")
-        lines.append(f"{x['sortie_id']} & {x['type_id']} & {x['drone_id']} & {x['battery_id']} & {route} & "
+        lines.append(f"{x['sortie_id'].split('-', 1)[-1]} & {x['type_id']} & {x['drone_id']} & {x['battery_id']} & {route} & "
                      f"{x['n_boxes']} & {num(float(x['start_s']))} & {num(float(x['return_s']))} & "
                      f"{float(x['energy_kwh']):.4f} & {pct(float(x['soc_end']))} \\\\")
     e = sum(float(x["energy_kwh"]) for x in r)
@@ -208,10 +208,10 @@ def deliveries_table(q: str, name: str) -> None:
     lines = [r"\toprule", r"货箱 & 架次 & 交付时刻/s & 货箱 & 架次 & 交付时刻/s \\", r"\midrule"]
     for k in range(half):
         a = left[k]
-        cells = f"{a['box_id']} & {a['sortie_id']} & {num(float(a['done_s']))}"
+        cells = f"{a['box_id']} & {a['sortie_id'].split('-', 1)[-1]} & {num(float(a['done_s']))}"
         if k < len(right):
             b = right[k]
-            cells += f" & {b['box_id']} & {b['sortie_id']} & {num(float(b['done_s']))}"
+            cells += f" & {b['box_id']} & {b['sortie_id'].split('-', 1)[-1]} & {num(float(b['done_s']))}"
         else:
             cells += " & & &"
         lines.append(cells + r" \\")
@@ -307,6 +307,18 @@ def q3_stations() -> None:
                      f"{'视距' if vis else '非视距'}（{126 - loss:.2f}） \\\\")
     lines.append(r"\bottomrule")
     write("q3_stations", "\n".join(lines) + "\n", r"\begin{tabular}{ccccccccc}")
+
+
+def q3_cover() -> None:
+    import json
+    sel = json.loads((RES / "q3" / "comm" / "station_selection.json").read_text(encoding="utf-8"))
+    cover = sel["full_cover_areas"]
+    lines = [r"\toprule", r"站 & 整区覆盖的服务区 & 只能由该站整区覆盖的服务区 \\", r"\midrule"]
+    for sid in ("W", "E", "N"):
+        own = [a for a in cover[sid] if all(a not in cover[o] for o in cover if o != sid)]
+        lines.append(f"{sid} & {'、'.join(cover[sid])} & {'、'.join(own)} \\\\")
+    lines.append(r"\bottomrule")
+    write("q3_cover", "\n".join(lines) + "\n", r"\begin{tabular}{cll}")
 
 
 def q3_sorties() -> None:
@@ -426,6 +438,7 @@ def main() -> None:
     deliveries_table("q2", "q2_deliveries")
     q3_links()
     q3_stations()
+    q3_cover()
     q3_sorties()
     q3_relays()
     q3_methods()

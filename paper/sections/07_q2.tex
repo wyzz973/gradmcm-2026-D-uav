@@ -16,7 +16,7 @@
 
 这类问题的常用解法各有短处：时间索引混合整数规划的变量随时间离散度增长，难以求解；ALNS 等元启发式能很快得到可行解，但解的质量没有保证\cite{ropke2006}；约束规划擅长处理资源累计约束\cite{laborie2018,perron2023,montemanni2023}，但架次组合全部放进模型时规模过大；列生成能给出下界，整数解却要另外构造。本文把后三者结合起来：先列举全部架次模板，用 ALNS 与列生成筛出候选池，在候选池上用 CP-SAT 精确重组，再以重组结果为起点扩充候选池、迭代求解，最后用列生成的线性松弛下界评价解的质量。求解思路如\figref{fig:q2flow} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[node distance=5mm and 7mm]
 \node[flow={blue!6}] (a) {架次模板枚举\\（≤3 站，158 万个）};
@@ -107,25 +107,17 @@ x_c\ge0, & c\in\mathcal C_{\mathrm{all}} .
 \end{algorithmic}
 \end{algorithm}
 
-CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先后顺序做列表调度，每个架次在同型无人机与电池都空闲的最早时刻出发，开始时刻不晚于 CP-SAT 的结果，所以\tabref{tab:q2sorties} 中的开始时刻不是整数。模板枚举约 1.5 s，全部线性松弛下界约 20 s；不计列生成与分支定价的预计算，迭代匹配在 479.1 s、848.3 s、1217.3 s 依次得到三轮结果。
+CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先后顺序做列表调度，每个架次在同型无人机与电池都空闲的最早时刻出发，开始时刻不晚于 CP-SAT 的结果，所以附录\ref{app:q2sorties} 中的开始时刻不是整数。模板枚举约 1.5 s，全部线性松弛下界约 20 s；不计列生成与分支定价的预计算，迭代匹配在 479.1 s、848.3 s、1217.3 s 依次得到三轮结果。
 
 \subsection{结果与分析}
 
 \subsubsection{运输路线与架次安排}
 
-第三轮迭代得到的本文方案共 25 个架次，其中 A 型 13 个、B 型 6 个、C 型 6 个，多点架次 6 个；80 箱全部在期望送达时间前送达，加权延误为 0；全部任务完成时间 5929.7 s（1.647 h），总运输能耗 66.80 kWh。各架次的机型、无人机、电池、访问顺序与起止时刻见\tabref{tab:q2sorties}，运输路线如\figref{fig:q2route} 所示。
+第三轮迭代得到的本文方案共 25 个架次，其中 A 型 13 个、B 型 6 个、C 型 6 个，多点架次 6 个；80 箱全部在期望送达时间前送达，加权延误为 0；全部任务完成时间 5929.7 s（1.647 h），总运输能耗 66.80 kWh。各架次的机型、无人机、电池、访问顺序与起止时刻见附录\ref{app:q2sorties}，运输路线如\figref{fig:q2route} 所示。
 
-\begin{table}[htbp]
+\begin{figure}[!htbp]
 \centering
-\caption{问题二架次安排}
-\label{tab:q2sorties}
-\zihao{5}\renewcommand\arraystretch{1.02}\setlength{\tabcolsep}{3pt}
-\input{tables/q2_sorties}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{Q2-01_路线地图}
+\includegraphics[width=0.74\textwidth]{Q2-01_路线地图}
 \caption{问题二运输路线}
 \label{fig:q2route}
 \end{figure}
@@ -134,10 +126,10 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 
 各架次的时序如\figref{fig:q2gantt} 所示，上图为各无人机的架次，下图为同时在用的无人机与电池数。$t=0$ 时 8 架无人机同时出发，其余 17 个架次在 1250.9–4707.6 s 陆续出发；8 架无人机各执行 3–4 个架次，其中 10 个架次在同一无人机返回的时刻立即出发。三型的收尾时刻分别为 5929.7 s、5750.1 s、5903.0 s，几乎同时结束，到完成时刻为止 8 架无人机的利用率为 85.1\%–99.6\%，机队几乎没有空闲。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q2-06_无人机泳道甘特图}\\[-2pt]
-\includegraphics[width=\textwidth]{Q2-07_资源占用剖面}
+\includegraphics[width=0.80\textwidth]{Q2-06_无人机泳道甘特图}\\[-2pt]
+\includegraphics[width=0.80\textwidth]{Q2-07_资源占用剖面}
 \caption{无人机架次甘特图（上）与资源占用剖面（下）}
 \label{fig:q2gantt}
 \end{figure}
@@ -146,21 +138,14 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 
 逐箱送达时刻见附录\ref{app:q2deliv}，与送达要求的对比如\figref{fig:q2deliv} 所示。图中横线为各档送达要求，硬时限箱取硬时限，其余取期望时间，点到横线的距离即余量。80 个点都在要求线以下，全部准时。最紧的是 3600 s 档，最小余量 337.3 s；31 个硬时限箱中余量最小的是 S014 的两个首批箱，为 434.8 s。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q2-14_送达要求散点}
+\includegraphics[width=0.72\textwidth]{Q2-14_送达要求散点}
 \caption{各货箱送达时刻与送达要求}
 \label{fig:q2deliv}
 \end{figure}
 
-\figref{fig:q2ncurve} 为累计送达箱数随时间的变化。实际送达曲线始终在期望曲线的左上方：1800 s 送达 24 箱；3600 s 送达 52 箱、493 kg，而期望在 3600 s 前送达的只有 28 箱，全部按时；5400 s 送达 78 箱，5600.8 s 全部送完。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{Q2-13_累积送达曲线}
-\caption{累计送达曲线}
-\label{fig:q2ncurve}
-\end{figure}
+按时间累计，实际送达始终领先于期望：1800 s 送达 24 箱；3600 s 送达 52 箱、493 kg，而期望在 3600 s 前送达的只有 28 箱，全部按时；5400 s 送达 78 箱，5600.8 s 全部送完。
 
 \subsubsection{无人机与电池的使用及资源可行性}
 
@@ -168,9 +153,9 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 
 各组电池的使用如\figref{fig:q2battery} 所示，色块深浅表示 SOC，斜线段为充电。A 型 6 组电池共使用 13 次，其中 BA01、BA02、BA03、BA06 在两次使用之间没有满电闲置，一充满就被取用；B、C 型各有 2 组电池只用了 1 次，即 BB03、BB04 与 BC03、BC04，但都在高峰时段投入。放电最深的是 C 型的 BC03，返航 SOC 为 20.1\%，贴近 20\% 的安全余量。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q2-08_电池状态条带}
+\includegraphics[width=0.80\textwidth]{Q2-08_电池状态条带}
 \caption{共享电池使用与充电}
 \label{fig:q2battery}
 \end{figure}
@@ -181,7 +166,7 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 
 本文方案取的是字典序的一端。为说明四个指标之间的权衡关系，在候选池上固定零延误，用 ε-约束法逐步放宽完成时间上限并最小化能耗，另外单独求能耗最少、架次最少和加权平均送达时刻最小的方案，结果见\tabref{tab:q2tradeoff} 与\figref{fig:q2front}。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{问题二的权衡方案}
 \label{tab:q2tradeoff}
@@ -189,9 +174,9 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 \input{tables/q2_tradeoff}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q2-20_完成时间能耗前沿}
+\includegraphics[width=0.75\textwidth]{Q2-20_完成时间能耗前沿}
 \caption{完成时间—能耗前沿}
 \label{fig:q2front}
 \end{figure}
@@ -202,7 +187,7 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 
 本文方案是候选池内的精确解，其质量从两方面评价：与 ALNS、分支定价两种独立方法比较，以及与\secref{sec:q2-lb} 的下界比较。三种方法的结果见\tabref{tab:q2methods}，上下界如\figref{fig:q2gap} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{问题二各方法结果}
 \label{tab:q2methods}
@@ -211,9 +196,9 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 \tabnote{注：各方法的加权延误均为 0；间隙 = （完成时间 $-$ 下界）/ 完成时间，下界为\eqnref{eq:q2lb} 的最优值 5362.1 s。}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{Q2-27_上下界间隙漏斗}
+\includegraphics[width=0.75\textwidth]{Q2-27_上下界间隙漏斗}
 \caption{各方法完成时间与下界}
 \label{fig:q2gap}
 \end{figure}
@@ -224,9 +209,9 @@ CP-SAT 给出的开始时刻是整数秒。分配编号时按这些时刻的先�
 
 本章开头提到问题一的最优方案放到实体机队上执行会超出硬时限，这里给出具体对比。把问题一的 18 个单点架次放到实体机队与电池周转下执行，与本文方案的对比如\figref{fig:q2vsq1} 所示。问题一方案需要 9555.6 s，5 箱晚于期望时间，其中 S013 的 2 个首批箱超出硬时限，合计超时 1853.4 s；本文方案多 7 个架次、多 13.0\% 的能耗，换来完成时间缩短 37.9\%，且全部准时。多点架次对此也有贡献：把 6 个多点架次各拆成两个单点架次，总能耗增加 9.82 kWh，无人机与电池分别多占用 7162.5 s 与 13\,664.5 s。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{Q2-24_问题一二对比哑铃图}
+\includegraphics[width=0.58\textwidth]{Q2-24_问题一二对比哑铃图}
 \caption{问题一方案与问题二方案对比}
 \label{fig:q2vsq1}
 \end{figure}

@@ -6,9 +6,9 @@
 
 对问题一的最优方案，逐个把机型参数上下调整 10\% 和 20\%，重新求解\eqnref{eq:q1model}，总能耗与架次的变化如\figref{fig:senstornado} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Q1-42_参数敏感性龙卷风图}
+\includegraphics[width=0.80\textwidth]{Q1-42_参数敏感性龙卷风图}
 \caption{机型参数对问题一方案的影响}
 \label{fig:senstornado}
 \end{figure}
@@ -25,9 +25,9 @@
 
 若能耗服从均值为计算值、变异系数为 $c_v$ 的正态分布，要求返航约束成立的概率不低于 $1-\alpha$，则把\eqnref{eq:rhoeff} 中的 $\kappa$ 换成 $z_{1-\alpha}c_v$ 即可，$z_{1-\alpha}$ 为标准正态分位数。所需架次随 $c_v$ 与置信水平的变化如\figref{fig:senschance} 所示：$c_v=2\%$ 且置信水平不超过 95\% 时仍为 18 个架次；$c_v=4\%$ 时需 19 个；$c_v=8\%$ 时需 20 个。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.66\textwidth]{Q1-41_机会约束相图}
+\includegraphics[width=0.80\textwidth]{Q1-41_机会约束相图}
 \caption{机会约束下的所需架次}
 \label{fig:senschance}
 \end{figure}
@@ -38,9 +38,9 @@
 
 对问题二，逐个把各型无人机或电池的数量增减 1，共 12 种情形，每种情形以本文方案热启动重新求解，完成时间的变化如\figref{fig:sensres} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{Q2-25_资源弹性龙卷风图}
+\includegraphics[width=0.80\textwidth]{Q2-25_资源弹性龙卷风图}
 \caption{资源数量对问题二完成时间的影响}
 \label{fig:sensres}
 \end{figure}
@@ -55,9 +55,9 @@
 
 问题四的方案依赖均衡门槛 $\beta$ 和工作量的计量口径。$\beta$ 从 0 连续变化时所选方案的缺口与冗余如\figref{fig:sensbeta} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q4-28_β阶梯图}
+\includegraphics[width=0.80\textwidth]{Q4-28_β阶梯图}
 \caption{缺口与冗余随均衡门槛的变化}
 \label{fig:sensbeta}
 \end{figure}
@@ -66,9 +66,9 @@ $\beta$ 从 0 提高到 0.8，K = 2 的缺口从 2 件增至 8 件，K = 3 从 5
 
 工作量改用其他口径时，所选方案的变化如\figref{fig:sensmetric} 所示。K = 2 的方案在工作量按箱数、质量或能耗计量时都不变；改按架次数、保障人口计量，或资源按库存归一化加权时，改选的划分分别以 \{S001, S005, S007, S011\}、\{S001, S007, S011\} 和 \{S001, S003, S005, S015\} 为一组，缺口都是 7 件，只比本文方案多 1 件。K = 3 的方案对口径更敏感，换口径后选出的方案缺口多为 11 件。因此 K = 2 的方案可以直接采用，K = 3 的方案应按实际采用的工作量口径复核。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q4-30_方案稳定性热图}
+\includegraphics[width=0.80\textwidth]{Q4-30_方案稳定性热图}
 \caption{不同工作量口径下所选方案的变化}
 \label{fig:sensmetric}
 \end{figure}

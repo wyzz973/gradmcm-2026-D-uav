@@ -10,7 +10,7 @@
 
 划分问题常用谱聚类、K-Means 等聚类方法\cite{vonluxburg2007}或整数规划求解。聚类按相似度分组，只能近似反映资源在时间上的共享关系；整数规划能给出最优解，但要画出完整的前沿就得反复求解。本问的超节点只有 10 个，因此本文以精确枚举为主方法，一次得到全部划分的目标值和完整的 Pareto 前沿，用整数规划与启发式作交叉验证，再对缺口做逐类分解和 Shapley 归因\cite{shapley1953}。求解思路如\figref{fig:q4flow} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[node distance=5mm and 6mm]
 \node[flow={blue!6}] (a) {问题三\\联合调度方案};
@@ -104,7 +104,7 @@ W(\mathcal D_\ell)\ge\beta\,W(\mathcal U)/K, & \ell=1,\dots,K
 
 两种分区的资源配置见\tabref{tab:q4config}，分区如\figref{fig:q4mapk2} 和\figref{fig:q4mapk3} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{任务分区与资源配置}
 \label{tab:q4config}
@@ -113,39 +113,39 @@ W(\mathcal D_\ell)\ge\beta\,W(\mathcal U)/K, & \ell=1,\dots,K
 \tabnote{注：工作量份额按运输无人机忙碌时长计；加粗为缺口数。}
 \end{table}
 
-\begin{figure}[htbp]
+K = 2 时，组 1 包括 S001、S002、S003、S006、S007、S009、S010、S011、S013、S015 共 10 个服务区，承担 73.6\% 的工作量；组 2 包括 S004、S005、S008、S012、S014，承担 26.4\%，不用 A 型无人机，只配 B 型 2 架、C 型 1 架。两组在地理上相互穿插，因为分组依据的是各类资源的占用能否在时间上错开，而不是距离远近：A 型无人机的架次全部划入组 1，B、C 型的架次分属两组。E、W、N 三个中继站都同时服务两组，每组都要配 2 架中继无人机。
+
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\textwidth]{Q4-01_分区地图K2}
+\includegraphics[width=0.70\textwidth]{Q4-01_分区地图K2}
 \caption{K = 2 时的任务分区}
 \label{fig:q4mapk2}
 \end{figure}
 
-\begin{figure}[htbp]
+K = 3 时，组 1 保留 9 个服务区，工作量份额 63.9\%；S005、S007、S011 划为组 2，份额 19.0\%；S008、S012、S014 划为组 3，份额 17.1\%。组 3 的三个区相距较远，但全部由 B 型无人机服务，合为一组只需 B 型无人机 2 架和 B 型电池 2 组，不占用其他机型。W 站同时服务三组，E 站服务组 1 和组 3，N 站只服务组 1。
+
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\textwidth]{Q4-02_分区地图K3}
+\includegraphics[width=0.70\textwidth]{Q4-02_分区地图K3}
 \caption{K = 3 时的任务分区}
 \label{fig:q4mapk3}
 \end{figure}
-
-K = 2 时，组 1 包括 S001、S002、S003、S006、S007、S009、S010、S011、S013、S015 共 10 个服务区，承担 73.6\% 的工作量；组 2 包括 S004、S005、S008、S012、S014，承担 26.4\%，不用 A 型无人机，只配 B 型 2 架、C 型 1 架。两组在地理上相互穿插，因为分组依据的是各类资源的占用能否在时间上错开，而不是距离远近：A 型无人机的架次全部划入组 1，B、C 型的架次分属两组。E、W、N 三个中继站都同时服务两组，每组都要配 2 架中继无人机。
-
-K = 3 时，组 1 保留 9 个服务区，工作量份额 63.9\%；S005、S007、S011 划为组 2，份额 19.0\%；S008、S012、S014 划为组 3，份额 17.1\%。组 3 的三个区相距较远，但全部由 B 型无人机服务，合为一组只需 B 型无人机 2 架和 B 型电池 2 组，不占用其他机型。W 站同时服务三组，E 站服务组 1 和组 3，N 站只服务组 1。
 
 \subsubsection{两种分区方式的比较}
 
 各类资源的需求与库存如\figref{fig:q4need} 所示，资源规模与工作量份额的变化如\figref{fig:q4slope} 所示。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.66\textwidth]{Q4-06_需求库存哑铃图}
+\includegraphics[width=0.52\textwidth]{Q4-06_需求库存哑铃图}
 \caption{两种分区的资源需求与库存}
 \label{fig:q4need}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\subfloat[资源合计、冗余与缺口]{\includegraphics[width=0.48\textwidth]{Q4-08a_资源规模斜率图}}\hfill
-\subfloat[各组工作量份额]{\includegraphics[width=0.48\textwidth]{Q4-08b_工作量份额斜率图}}
+\subfloat[资源合计、冗余与缺口]{\includegraphics[width=0.44\textwidth]{Q4-08a_资源规模斜率图}}\hfill
+\subfloat[各组工作量份额]{\includegraphics[width=0.44\textwidth]{Q4-08b_工作量份额斜率图}}
 \caption{K = 2 与 K = 3 的比较}
 \label{fig:q4slope}
 \end{figure}
@@ -160,7 +160,7 @@ K = 3 时，组 1 保留 9 个服务区，工作量份额 63.9\%；S005、S007�
 
 各类缺口按\eqnref{eq:q4decomp}、\eqnref{eq:q4gap} 的分解见\tabref{tab:q4gap} 与\figref{fig:q4waterfall}。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{冗余与缺口的分解}
 \label{tab:q4gap}
@@ -169,16 +169,16 @@ K = 3 时，组 1 保留 9 个服务区，工作量份额 63.9\%；S005、S007�
 \tabnote{注：只列冗余不为 0 的资源；冗余 = 峰值错位 + 共享复制，缺口 = max(0, 冗余 $-$ 库存富余)。}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q4-11_冗余分解瀑布图}
+\includegraphics[width=0.80\textwidth]{Q4-11_冗余分解瀑布图}
 \caption{冗余与缺口的分解}
 \label{fig:q4waterfall}
 \end{figure}
 
 K = 2 的 8 件冗余中，4 件是运输无人机与电池的峰值错位，4 件是中继无人机与能源组件的共享复制；能源组件有 4 个富余，吸收了 2 件，其余 6 件成为缺口。K = 3 的冗余增至 13 件（峰值错位 7 件、共享复制 6 件），富余只能吸收 3 件，缺口 10 件。运输类资源的冗余全部来自峰值错位，中继类全部来自共享复制，两种机理在占用剖面上的差别见\figref{fig:q4profile}，图中以 B 型无人机和中继无人机为例。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \subfloat[B 型无人机]{\includegraphics[width=0.49\textwidth]{Q4-10_占用剖面峰值错位图_K2_UB}}\hfill
 \subfloat[中继无人机]{\includegraphics[width=0.49\textwidth]{Q4-10_占用剖面峰值错位图_K2_R}}
@@ -188,20 +188,13 @@ K = 2 的 8 件冗余中，4 件是运输无人机与电池的峰值错位，4 �
 
 \figref{fig:q4profile}(a) 中，组 2 的 B 型无人机在 43–1870 s 和 3899–5618 s 两段用满 2 架，组 1 在 1966–3173 s 用满 2 架，两组高峰互不重叠。不分组时 2 架飞机可以在两组任务之间轮流使用；分组后资源不能跨组调配，两组各需 2 架，合计 4 架，比库存多 2 架。C 型无人机、C 型电池的情形相同。\figref{fig:q4profile}(b) 中，两组都引用全部 3 个中继架次（E 站 65–2483 s、W 站 1570–6225 s、N 站 3679–6232 s），高峰时段完全重合，没有错位；但同一个中继架次被两组各计一份，需求翻倍为 4 架。E、N 两站的架次时段不重叠，不分组时由 R01 先后执行，所以 2 架中继无人机正好够用。
 
-K = 3 的中继缺口还有一个结构性原因。组 1 使用全部 3 个中继架次，需 2 架；组 2 只用 W 站，需 1 架；组 3 使用 E、W 两站，两者在 1570–2483 s 重叠，需 2 架（\figref{fig:q4relay}）。三个组都要用中继无人机，而库存只有 2 架，无论怎样分配都会缺中继无人机。其根源在问题三的空间结构：需要中继的服务区分属 W、E、N 三个站，分成三组后每组都摊到了需要中继的服务区。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.66\textwidth]{Q4-05b_中继共享二部图K3}
-\caption{K = 3 时中继架次与任务组的使用关系}
-\label{fig:q4relay}
-\end{figure}
+K = 3 的中继缺口还有一个结构性原因。组 1 使用全部 3 个中继架次，需 2 架；组 2 只用 W 站，需 1 架；组 3 使用 E、W 两站，两者在 1570–2483 s 重叠，需 2 架。三个组都要用中继无人机，而库存只有 2 架，无论怎样分配都会缺中继无人机。其根源在问题三的空间结构：需要中继的服务区分属 W、E、N 三个站，分成三组后每组都摊到了需要中继的服务区。
 
 各超节点的 Shapley 值如\figref{fig:q4shapley} 所示。S002+S009+S010+S013 最高（1.59）：它由 5 个架次组成，引用全部 3 个中继架次，且在高峰时段同时占用 A、B、C 三型无人机，对运输和中继两类资源的需求贡献都最大；其次是物资需求最多的 S001（0.88）和 S006（0.78）。10 个超节点的 Shapley 值合计 7.33，等于按库存归一化的联合需求。各超节点单独执行所需是其分摊值的 2.0–3.8 倍，说明合在一起执行时大部分资源是在时间上共用的，分组切断的正是这种共用。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{Q4-12_Shapley归因堆叠条}
+\includegraphics[width=0.80\textwidth]{Q4-12_Shapley归因堆叠条}
 \caption{各超节点对联合需求的 Shapley 归因}
 \label{fig:q4shapley}
 \end{figure}
@@ -210,9 +203,9 @@ K = 3 的中继缺口还有一个结构性原因。组 1 使用全部 3 个中�
 
 \subsection{方案的最优性检验}
 
-三种规则下的方案见\tabref{tab:q4plans}，全部划分的目标值如\figref{fig:q4front} 和\figref{fig:q4hist} 所示。
+三种规则下的方案见\tabref{tab:q4plans}，全部划分的目标值如\figref{fig:q4front} 所示。
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{三种规则下的分区方案}
 \label{tab:q4plans}
@@ -220,19 +213,12 @@ K = 3 的中继缺口还有一个结构性原因。组 1 使用全部 3 个中�
 \input{tables/q4_plans}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \subfloat[K = 2]{\includegraphics[width=0.49\textwidth]{Q4-16_目标散点与精确前沿_K2}}\hfill
 \subfloat[K = 3]{\includegraphics[width=0.49\textwidth]{Q4-16_目标散点与精确前沿_K3}}
 \caption{全部划分的目标值与 Pareto 前沿}
 \label{fig:q4front}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.66\textwidth]{Q4-17_集合直方图}
-\caption{全部划分的缺口分布}
-\label{fig:q4hist}
 \end{figure}
 
 K = 2 的 511 种划分中，416 种满足均衡门槛；缺口低于 6 件的 15 种划分都让一组承担 78\% 以上的工作量，不满足门槛；满足门槛时缺口最小为 6 件，只有本文方案一种划分达到。沿\figref{fig:q4front}(a) 的前沿继续提高均衡度，缺口增到 8 件时最大组份额降到 0.532，完全均衡时缺口为 10 件。K = 3 的 9330 种划分中，4880 种满足门槛，缺口低于 10 件的 82 种划分全部不满足门槛，本文方案（缺口 10 件、资源 39 件）是满足门槛时的唯一最优；再多 1 件缺口可以把最大组份额降到 0.45 以下。缺口不超过本文方案的划分，K = 2 只占 4.9\%，K = 3 只占 1.8\%。

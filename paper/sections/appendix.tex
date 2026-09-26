@@ -1,3 +1,4 @@
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
 
 \section{支撑材料清单}\label{app:files}
@@ -22,16 +23,29 @@
 \end{tabularx}
 \end{center}
 
-\section{问题二的逐箱送达时刻}\label{app:q2deliv}
+\section{问题二的运输架次与逐箱送达时刻}
+
+\subsection{运输架次}\label{app:q2sorties}
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering\zihao{5}\renewcommand\arraystretch{1.02}\setlength{\tabcolsep}{3pt}
+\captionof{table}{问题二运输架次}\label{tab:q2sorties}
+\input{tables/q2_sorties}
+\end{minipage}
+\end{center}
+
+\clearpage
+\subsection{逐箱送达时刻}\label{app:q2deliv}
 
 \begin{center}
 \begin{minipage}{\textwidth}
 \centering\zihao{-5}\renewcommand\arraystretch{0.98}
 \captionof{table}{问题二逐箱送达时刻}\label{tab:q2deliv}
 \input{tables/q2_deliveries}
+\tabnote{注：货箱编号为“服务区-物资-序号”，MED、WAT、FOD、HYG 分别为医疗物资、饮用水、应急食品、生活卫生用品。}
 \end{minipage}
 \end{center}
-\tabnote{注：货箱编号为“服务区-物资-序号”，MED、WAT、FOD、HYG 分别为医疗物资、饮用水、应急食品、生活卫生用品。}
 
 \clearpage
 \section{问题三的运输架次与逐箱送达时刻}
@@ -39,11 +53,13 @@
 \subsection{运输架次}\label{app:q3sorties}
 
 \begin{center}
-\zihao{5}\renewcommand\arraystretch{1.02}\setlength{\tabcolsep}{3pt}
+\begin{minipage}{\textwidth}
+\centering\zihao{5}\renewcommand\arraystretch{1.02}\setlength{\tabcolsep}{3pt}
 \captionof{table}{问题三运输架次}\label{tab:q3sorties}
 \input{tables/q3_sorties}
-\end{center}
 \tabnote{注：最后一列为保障该架次的中继站，箭头表示途中切换。}
+\end{minipage}
+\end{center}
 
 \subsection{逐箱送达时刻}\label{app:q3deliv}
 
